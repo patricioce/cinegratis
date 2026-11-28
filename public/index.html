@@ -56,6 +56,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .list{margin-top:28px}
 .day-h{font:400 22px/1.2 Fraunces,serif;margin:26px 0 4px}
 .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.row.ph{grid-template-columns:64px minmax(0,1fr) 92px}
+.row .th{display:block;width:92px;height:66px;overflow:hidden;background:var(--line);clip-path:polygon(0 18%,100% 0,100% 100%,0 82%)}.row .th img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85)}
 .row .hr{font:400 26px/1 Fraunces,serif;white-space:nowrap}.row .hr small{font-size:14px}
 .row .hr.na{font-size:13px;line-height:1.3;color:var(--mute);font-family:Inter,sans-serif}
 .row h3{margin:0;font:400 19px/1.2 Fraunces,serif}
@@ -149,7 +151,7 @@ const ytId=u=>{const m=String(u||'').match(/(?:youtube\.com\/watch\?v=|youtu\.be
 const vimeoId=u=>{const m=String(u||'').match(/vimeo\.com\/(\d+)/);return m?m[1]:''};
 const hr=f=>f.hora?'<div class="hr">'+esc(f.hora.slice(0,2))+'<small>:'+esc(f.hora.slice(3))+'</small></div>':'<div class="hr na">Varios horarios</div>';
 const sub=f=>[f.director,f.extra,f.ciclo].filter(Boolean).join(' · ');
-const row=f=>{const s=sedeOf(f);return '<div class="row">'+hr(f)+'<div><h3><a href="#f-'+esc(f.id)+'">'+esc(f.titulo)+'</a></h3>'+(sub(f)?'<p>'+esc(sub(f))+'</p>':'')+'<p class="where">'+esc(s.n)+(s.b?' · '+esc(s.b):'')+'</p><div class="meta"><span class="badge b-'+esc(f.entrada)+'">'+esc(ENT[f.entrada]||f.entrada)+'</span><a class="cal" href="'+esc(gcal(f))+'" target="_blank" rel="noopener">+ calendario</a></div></div></div>'};
+const row=f=>{const s=sedeOf(f);const th=okUrl(f.foto)?'<a class="th" href="#f-'+esc(f.id)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(f.foto.replace('/w780/','/w300/'))+'" alt="" loading="lazy"></a>':'';return '<div class="row'+(th?' ph':'')+'">'+hr(f)+'<div><h3><a href="#f-'+esc(f.id)+'">'+esc(f.titulo)+'</a></h3>'+(sub(f)?'<p>'+esc(sub(f))+'</p>':'')+'<p class="where">'+esc(s.n)+(s.b?' · '+esc(s.b):'')+'</p><div class="meta"><span class="badge b-'+esc(f.entrada)+'">'+esc(ENT[f.entrada]||f.entrada)+'</span><a class="cal" href="'+esc(gcal(f))+'" target="_blank" rel="noopener">+ calendario</a></div></div>'+th+'</div>'};
 const beam='<svg class="beam" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true"><path class="cone" d="M18 120 L400 0 L400 240 Z" fill="#ffffff" fill-opacity=".07"/><path d="M18 116 L400 -4 M18 124 L400 244" stroke="#f5f1e8" stroke-opacity=".45" stroke-width="1" vector-effect="non-scaling-stroke"/><circle cx="14" cy="120" r="8" fill="#e5573f"/></svg>';
 const foto=f=>okUrl(f.foto)?'<img src="'+esc(f.foto)+'" alt="Fotograma de '+esc(f.titulo)+'" loading="lazy">':'';
 const app=document.getElementById('app');
