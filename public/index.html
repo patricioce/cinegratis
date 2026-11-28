@@ -260,6 +260,6 @@ Promise.all(['funciones','sedes','elegidas'].map(n=>fetch('/data/'+n+'.json',{ca
 .catch(()=>{app.innerHTML='<p class="lede" style="padding:40px 0">No se pudo cargar la cartelera. Recargá la página en un rato.</p>'});
 }
 </script>
-<!-- Métricas sin cookies: pegar acá el fragmento de Cloudflare Web Analytics con el token de la cuenta -->
+<!-- Cloudflare Web Analytics (sin cookies) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "50fcdabb482b44cfa82e944b955fbfc1"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
