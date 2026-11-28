@@ -1,0 +1,74 @@
+{
+ "pl": {
+  "n": "Palacio Libertad",
+  "b": "Centro",
+  "z": "CABA",
+  "d": "Sarmiento 151",
+  "e": "Sin reserva, por orden de llegada hasta llenar la sala.",
+  "u": "https://palaciolibertad.gob.ar"
+ },
+ "borges": {
+  "n": "Centro Cultural Borges",
+  "b": "Microcentro",
+  "z": "CABA",
+  "d": "Viamonte 525",
+  "e": "Gratis. Las entradas se retiran en persona.",
+  "u": "https://www.ccborges.org.ar"
+ },
+ "york": {
+  "n": "Cine York",
+  "b": "Olivos",
+  "z": "Conurbano",
+  "d": "Juan Bautista Alberdi 895, Olivos",
+  "e": "Entrada no arancelada, por orden de llegada.",
+  "u": "https://lumiton.ar/agenda-presencial/"
+ },
+ "munro": {
+  "n": "Centro Cultural Munro",
+  "b": "Munro",
+  "z": "Conurbano",
+  "d": "Vélez Sarsfield 4650, Munro",
+  "e": "Gratis, por orden de llegada.",
+  "u": "https://lumiton.ar/agenda-presencial/"
+ },
+ "cc25": {
+  "n": "Centro Cultural 25 de Mayo",
+  "b": "Villa Urquiza",
+  "z": "CABA",
+  "d": "Av. Triunvirato 4444",
+  "e": "Gratis. Reserva en la web del centro cultural o en boletería.",
+  "u": "https://buenosaires.gob.ar/cultura/centro-cultural-25-de-mayo"
+ },
+ "recoleta": {
+  "n": "Centro Cultural Recoleta",
+  "b": "Recoleta",
+  "z": "CABA",
+  "d": "Junín 1930",
+  "e": "Gratis para argentinos y residentes. Reserva en Entradas BA.",
+  "u": "https://www.centroculturalrecoleta.org"
+ },
+ "sarmiento": {
+  "n": "Museo Histórico Sarmiento",
+  "b": "Belgrano",
+  "z": "CABA",
+  "d": "Cuba 2079",
+  "e": "Sin reserva, por orden de llegada.",
+  "u": "https://www.argentina.gob.ar/noticias/cine-en-noviembre"
+ },
+ "florida": {
+  "n": "Cineclub Florida",
+  "b": "Centro",
+  "z": "CABA",
+  "d": "La dirección se pasa por WhatsApp",
+  "e": "Entrada libre. Funciones todos los días a las 20 (salvo durante festivales).",
+  "u": "https://buenosairesherald.com/?p=1086999"
+ },
+ "museocine": {
+  "n": "Museo del Cine Pablo Ducrós Hicken",
+  "b": "La Boca",
+  "z": "CABA",
+  "d": "Av. Agustín R. Caffarena 51",
+  "e": "Entrada libre y gratuita; las entradas se retiran minutos antes.",
+  "u": "https://buenosaires.gob.ar/museodelcine"
+ }
+}

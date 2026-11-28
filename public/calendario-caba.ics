@@ -1,0 +1,334 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CINE GRATIS//cinegratis.com.ar//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:CINE GRATIS · CABA
+X-WR-TIMEZONE:America/Argentina/Buenos_Aires
+BEGIN:VTIMEZONE
+TZID:America/Argentina/Buenos_Aires
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:-0300
+TZOFFSETTO:-0300
+TZNAME:-03
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:simon-1128@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261128T170000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261128T190000
+SUMMARY:Simón de la montaña · CINE GRATIS
+LOCATION:Palacio Libertad\, Sarmiento 151
+DESCRIPTION:Federico Luis · Miradas contemporáneas\nEntrada libre. Sin 
+ reserva\, por orden de llegada hasta llenar la sala.\nhttps://cinegratis
+ .com.ar/#f-simon-1128
+URL:https://cinegratis.com.ar/#f-simon-1128
+END:VEVENT
+BEGIN:VEVENT
+UID:mundo-brazos-1128@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261128T180000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261128T200000
+SUMMARY:El mundo en sus brazos · CINE GRATIS
+LOCATION:Centro Cultural Recoleta\, Junín 1930
+DESCRIPTION:Raoul Walsh\nCon reserva. Gratis para argentinos y residentes
+ . Reserva en Entradas BA.\nhttps://cinegratis.com.ar/#f-mundo-brazos-112
+ 8
+URL:https://cinegratis.com.ar/#f-mundo-brazos-1128
+END:VEVENT
+BEGIN:VEVENT
+UID:ivan-hadoum-1128@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261128T180000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261128T200000
+SUMMARY:Ivan & Hadoum · CINE GRATIS
+LOCATION:Centro Cultural 25 de Mayo\, Av. Triunvirato 4444
+DESCRIPTION:Ian de la Rosa · España · Muestra MASS: Málaga y San Seba
+ stián\nCon reserva. Gratis. Reserva en la web del centro cultural o en 
+ boletería.\nhttps://cinegratis.com.ar/#f-ivan-hadoum-1128
+URL:https://cinegratis.com.ar/#f-ivan-hadoum-1128
+END:VEVENT
+BEGIN:VEVENT
+UID:piazzolla-1128@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:Piazzolla\, los años del tiburón · CINE GRATIS
+LOCATION:Centro Cultural Borges\, Viamonte 525
+DESCRIPTION:Daniel Rosenfeld · Documental\nRetirar entrada. Gratis. Las 
+ entradas se retiran en persona.\nhttps://cinegratis.com.ar/#f-piazzolla-
+ 1128
+URL:https://cinegratis.com.ar/#f-piazzolla-1128
+END:VEVENT
+BEGIN:VEVENT
+UID:jockey-1128@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261128T190000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261128T210000
+SUMMARY:El jockey · CINE GRATIS
+LOCATION:Palacio Libertad\, Sarmiento 151
+DESCRIPTION:Luis Ortega · Miradas contemporáneas\nEntrada libre. Sin re
+ serva\, por orden de llegada hasta llenar la sala.\nhttps://cinegratis.c
+ om.ar/#f-jockey-1128
+URL:https://cinegratis.com.ar/#f-jockey-1128
+END:VEVENT
+BEGIN:VEVENT
+UID:florida-1128@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261128T200000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261128T220000
+SUMMARY:Función del día · CINE GRATIS
+LOCATION:Cineclub Florida\, La dirección se pasa por WhatsApp
+DESCRIPTION:Entrada libre. Entrada libre. Funciones todos los días a las
+  20 (salvo durante festivales).\nhttps://cinegratis.com.ar/#f-florida-11
+ 28
+URL:https://cinegratis.com.ar/#f-florida-1128
+END:VEVENT
+BEGIN:VEVENT
+UID:jaleos-1128@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261128T210000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261128T230000
+SUMMARY:Jaleos · CINE GRATIS
+LOCATION:Centro Cultural 25 de Mayo\, Av. Triunvirato 4444
+DESCRIPTION:Isaki Lacuesta · Documental · España · Muestra MASS: Mál
+ aga y San Sebastián\nCon reserva. Gratis. Reserva en la web del centro 
+ cultural o en boletería.\nhttps://cinegratis.com.ar/#f-jaleos-1128
+URL:https://cinegratis.com.ar/#f-jaleos-1128
+END:VEVENT
+BEGIN:VEVENT
+UID:grupo-1129-14@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261129T140000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261129T160000
+SUMMARY:Grupo de familia · CINE GRATIS
+LOCATION:Museo Histórico Sarmiento\, Cuba 2079
+DESCRIPTION:Luchino Visconti · Retrospectiva Visconti\, con charla\nEntr
+ ada libre. Sin reserva\, por orden de llegada.\nhttps://cinegratis.com.a
+ r/#f-grupo-1129-14
+URL:https://cinegratis.com.ar/#f-grupo-1129-14
+END:VEVENT
+BEGIN:VEVENT
+UID:grupo-1129-16@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261129T163000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261129T183000
+SUMMARY:Grupo de familia · CINE GRATIS
+LOCATION:Museo Histórico Sarmiento\, Cuba 2079
+DESCRIPTION:Luchino Visconti · Retrospectiva Visconti\, con charla\nEntr
+ ada libre. Sin reserva\, por orden de llegada.\nhttps://cinegratis.com.a
+ r/#f-grupo-1129-16
+URL:https://cinegratis.com.ar/#f-grupo-1129-16
+END:VEVENT
+BEGIN:VEVENT
+UID:nino-1129@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261129T150000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261129T170000
+SUMMARY:Nino · CINE GRATIS
+LOCATION:Palacio Libertad\, Sarmiento 151
+DESCRIPTION:Pauline Loquès · 97 min · Cine francés\nEntrada libre. Si
+ n reserva\, por orden de llegada hasta llenar la sala.\nhttps://cinegrat
+ is.com.ar/#f-nino-1129
+URL:https://cinegratis.com.ar/#f-nino-1129
+END:VEVENT
+BEGIN:VEVENT
+UID:acusado-1129@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261129T173000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261129T193000
+SUMMARY:El acusado · CINE GRATIS
+LOCATION:Palacio Libertad\, Sarmiento 151
+DESCRIPTION:Daniel Auteuil · 115 min · Cine francés\nEntrada libre. Si
+ n reserva\, por orden de llegada hasta llenar la sala.\nhttps://cinegrat
+ is.com.ar/#f-acusado-1129
+URL:https://cinegratis.com.ar/#f-acusado-1129
+END:VEVENT
+BEGIN:VEVENT
+UID:host-1129@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261129T180000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261129T200000
+SUMMARY:The Host · CINE GRATIS
+LOCATION:Palacio Libertad\, Sarmiento 151
+DESCRIPTION:Bong Joon-ho · 2006 · 120 min · Cine coreano\nEntrada libr
+ e. Sin reserva\, por orden de llegada hasta llenar la sala.\nhttps://cin
+ egratis.com.ar/#f-host-1129
+URL:https://cinegratis.com.ar/#f-host-1129
+END:VEVENT
+BEGIN:VEVENT
+UID:piazzolla-1129@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:Piazzolla\, los años del tiburón · CINE GRATIS
+LOCATION:Centro Cultural Borges\, Viamonte 525
+DESCRIPTION:Daniel Rosenfeld · Documental\nRetirar entrada. Gratis. Las 
+ entradas se retiran en persona.\nhttps://cinegratis.com.ar/#f-piazzolla-
+ 1129
+URL:https://cinegratis.com.ar/#f-piazzolla-1129
+END:VEVENT
+BEGIN:VEVENT
+UID:huye-dia-1129@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261129T190000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261129T210000
+SUMMARY:Cuando huye el día · CINE GRATIS
+LOCATION:Centro Cultural Borges\, Viamonte 525
+DESCRIPTION:Ingmar Bergman · 1957 · Ingmar Bergman: seis ensayos\nRetir
+ ar entrada. Gratis. Las entradas se retiran en persona.\nhttps://cinegra
+ tis.com.ar/#f-huye-dia-1129
+URL:https://cinegratis.com.ar/#f-huye-dia-1129
+END:VEVENT
+BEGIN:VEVENT
+UID:birmania-1129@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:Objetivo: Birmania · CINE GRATIS
+LOCATION:Centro Cultural Recoleta\, Junín 1930
+DESCRIPTION:Raoul Walsh · 1945\nCon reserva. Gratis para argentinos y re
+ sidentes. Reserva en Entradas BA.\nhttps://cinegratis.com.ar/#f-birmania
+ -1129
+URL:https://cinegratis.com.ar/#f-birmania-1129
+END:VEVENT
+BEGIN:VEVENT
+UID:florida-1129@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261129T200000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261129T220000
+SUMMARY:Función del día · CINE GRATIS
+LOCATION:Cineclub Florida\, La dirección se pasa por WhatsApp
+DESCRIPTION:Entrada libre. Entrada libre. Funciones todos los días a las
+  20 (salvo durante festivales).\nhttps://cinegratis.com.ar/#f-florida-11
+ 29
+URL:https://cinegratis.com.ar/#f-florida-1129
+END:VEVENT
+BEGIN:VEVENT
+UID:florida-1130@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261130T200000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261130T220000
+SUMMARY:Función del día · CINE GRATIS
+LOCATION:Cineclub Florida\, La dirección se pasa por WhatsApp
+DESCRIPTION:Entrada libre. Entrada libre. Funciones todos los días a las
+  20 (salvo durante festivales).\nhttps://cinegratis.com.ar/#f-florida-11
+ 30
+URL:https://cinegratis.com.ar/#f-florida-1130
+END:VEVENT
+BEGIN:VEVENT
+UID:nanawa-1201@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261201T180000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261201T200000
+SUMMARY:El príncipe de Nanawa · CINE GRATIS
+LOCATION:Centro Cultural 25 de Mayo\, Av. Triunvirato 4444
+DESCRIPTION:Documental · Identidades en tránsito: cine dirigido por muj
+ eres\nCon reserva. Gratis. Reserva en la web del centro cultural o en bo
+ letería.\nhttps://cinegratis.com.ar/#f-nanawa-1201
+URL:https://cinegratis.com.ar/#f-nanawa-1201
+END:VEVENT
+BEGIN:VEVENT
+UID:florida-1201@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261201T200000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261201T220000
+SUMMARY:Función del día · CINE GRATIS
+LOCATION:Cineclub Florida\, La dirección se pasa por WhatsApp
+DESCRIPTION:Entrada libre. Entrada libre. Funciones todos los días a las
+  20 (salvo durante festivales).\nhttps://cinegratis.com.ar/#f-florida-12
+ 01
+URL:https://cinegratis.com.ar/#f-florida-1201
+END:VEVENT
+BEGIN:VEVENT
+UID:florida-1202@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261202T200000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261202T220000
+SUMMARY:Función del día · CINE GRATIS
+LOCATION:Cineclub Florida\, La dirección se pasa por WhatsApp
+DESCRIPTION:Entrada libre. Entrada libre. Funciones todos los días a las
+  20 (salvo durante festivales).\nhttps://cinegratis.com.ar/#f-florida-12
+ 02
+URL:https://cinegratis.com.ar/#f-florida-1202
+END:VEVENT
+BEGIN:VEVENT
+UID:buda-1203@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261203T190000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261203T210000
+SUMMARY:Encuentro con un Buda · CINE GRATIS
+LOCATION:Centro Cultural 25 de Mayo\, Av. Triunvirato 4444
+DESCRIPTION:Identidades en tránsito: cine dirigido por mujeres\nCon rese
+ rva. Gratis. Reserva en la web del centro cultural o en boletería.\nhtt
+ ps://cinegratis.com.ar/#f-buda-1203
+URL:https://cinegratis.com.ar/#f-buda-1203
+END:VEVENT
+BEGIN:VEVENT
+UID:noche-1203@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261203T190000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261203T210000
+SUMMARY:La noche está marchándose ya · CINE GRATIS
+LOCATION:Centro Cultural Borges\, Viamonte 525
+DESCRIPTION:Ezequiel Salinas y Ramiro Sonzini\nRetirar entrada. Gratis. L
+ as entradas se retiran en persona.\nhttps://cinegratis.com.ar/#f-noche-1
+ 203
+URL:https://cinegratis.com.ar/#f-noche-1203
+END:VEVENT
+BEGIN:VEVENT
+UID:festivalito-1-1205@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261205T160000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261205T180000
+SUMMARY:Festivalito de cine para infancias I · CINE GRATIS
+LOCATION:Museo del Cine Pablo Ducrós Hicken\, Av. Agustín R. Caffarena 
+ 51
+DESCRIPTION:Varios · 57 min · Semana de Cine Latinoamericano\nEntrada l
+ ibre. Entrada libre y gratuita\; las entradas se retiran minutos antes.\
+ nhttps://cinegratis.com.ar/#f-festivalito-1-1205
+URL:https://cinegratis.com.ar/#f-festivalito-1-1205
+END:VEVENT
+BEGIN:VEVENT
+UID:rodrigo-d-1205@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261205T180000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261205T200000
+SUMMARY:Rodrigo D: No futuro · CINE GRATIS
+LOCATION:Museo del Cine Pablo Ducrós Hicken\, Av. Agustín R. Caffarena 
+ 51
+DESCRIPTION:Víctor Gaviria · Colombia · 1990 · 93 min · Semana de Ci
+ ne Latinoamericano\nEntrada libre. Entrada libre y gratuita\; las entrad
+ as se retiran minutos antes.\nhttps://cinegratis.com.ar/#f-rodrigo-d-120
+ 5
+URL:https://cinegratis.com.ar/#f-rodrigo-d-1205
+END:VEVENT
+BEGIN:VEVENT
+UID:festivalito-2-1206@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261206T160000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261206T180000
+SUMMARY:Festivalito de cine para infancias II · CINE GRATIS
+LOCATION:Museo del Cine Pablo Ducrós Hicken\, Av. Agustín R. Caffarena 
+ 51
+DESCRIPTION:Varios · 55 min · Semana de Cine Latinoamericano\nEntrada l
+ ibre. Entrada libre y gratuita\; las entradas se retiran minutos antes.\
+ nhttps://cinegratis.com.ar/#f-festivalito-2-1206
+URL:https://cinegratis.com.ar/#f-festivalito-2-1206
+END:VEVENT
+BEGIN:VEVENT
+UID:guemes-1206@cinegratis.com.ar
+DTSTAMP:20261128T142102Z
+DTSTART;TZID=America/Argentina/Buenos_Aires:20261206T180000
+DTEND;TZID=America/Argentina/Buenos_Aires:20261206T200000
+SUMMARY:Güemes\, la tierra en armas · CINE GRATIS
+LOCATION:Museo del Cine Pablo Ducrós Hicken\, Av. Agustín R. Caffarena 
+ 51
+DESCRIPTION:Leopoldo Torre Nilsson · 140 min · 35 mm · Semana de Cine 
+ Latinoamericano\nEntrada libre. Entrada libre y gratuita\; las entradas 
+ se retiran minutos antes.\nhttps://cinegratis.com.ar/#f-guemes-1206
+URL:https://cinegratis.com.ar/#f-guemes-1206
+END:VEVENT
+END:VCALENDAR

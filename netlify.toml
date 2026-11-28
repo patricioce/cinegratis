@@ -1,0 +1,14 @@
+[build]
+  publish = "public"
+  command = "python3 scripts/fotos.py && python3 scripts/build.py"
+
+[[headers]]
+  for = "/*.ics"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=600"
