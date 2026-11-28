@@ -119,6 +119,7 @@ form.f textarea{min-height:90px}
 <main class="wrap" id="app"><p class="lede" style="padding:40px 0">Cargando la cartelera…</p></main>
 <script>
 {
+const BREVO='https://c1a74b14.sibforms.com/serve/MUIFADYSBNu0MZ0tgSG4dI0rDqScPvK3yTKwLsilNwqH2RHDL8lVmjcBFbC04U87Fq1mJae1CaBvXzdgVI0ZyK5svlvJhpURsUAUdk_jSfK824SU0dUnReYuJRpss3pr-lGnsk2mG0RVJo53UZ1WdtPYK62NIgj4itXnNIuUCi9iDC5Qr2I_x7zbPkFVsvcRyx6O3zWysm5o3-mg';
 const CONTACTO='hola@cinegratis.com.ar', IG='cinegratisok';
 const ENT={libre:'Entrada libre',reserva:'Con reserva',retiro:'Retirar entrada',gorra:'A la gorra'};
 const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -189,7 +190,7 @@ const nl=app.querySelector('#nl'),er=app.querySelector('#nl-err');
 nl.querySelector('#mail').oninput=()=>{er.textContent=''};
 nl.onsubmit=async e=>{e.preventDefault();const v=nl.querySelector('#mail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){er.textContent='Escribí un correo válido.';return}
 const btn=nl.querySelector('button');btn.disabled=true;btn.textContent='Enviando…';
-try{await post('newsletter',{email:v,'bot-field':nl.querySelector('[name=bot-field]').value});nl.hidden=true;const ok=app.querySelector('#nl-ok');ok.hidden=false;ok.textContent='Listo, quedaste anotado. Te llega la próxima carta.'}catch(x){btn.disabled=false;btn.textContent='Suscribirme';er.textContent='No se pudo enviar. Probá de nuevo en un rato.'}};
+try{if(nl.querySelector('[name=bot-field]').value)throw new Error('bot');await fetch(BREVO,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({EMAIL:v,email_address_check:'',locale:'es'}).toString()});post('newsletter',{email:v,'bot-field':''}).catch(()=>{});nl.hidden=true;const ok=app.querySelector('#nl-ok');ok.hidden=false;ok.textContent='Listo. Cada jueves te llega lo gratis de la semana.'}catch(x){btn.disabled=false;btn.textContent='Suscribirme';er.textContent='No se pudo enviar. Probá de nuevo en un rato.'}};
 }
 function detalle(id){
 const f=F.find(x=>x.id===id);if(!f){location.hash='';return}
