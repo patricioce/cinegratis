@@ -1,0 +1,2 @@
+Tipografías usadas solo para generar las imágenes para compartir (scripts/og.py).
+Crimson Text (Sebastian Kosch) e Inter (Rasmus Andersson): SIL Open Font License 1.1, https://openfontlicense.org
