@@ -1,6 +1,34 @@
 [build]
   publish = "public"
   command = "python3 scripts/fotos.py && python3 scripts/build.py"
+  functions = "netlify/functions"
+
+# Si alguna página no se llegó a armar, la web igual la muestra con JavaScript.
+# (Netlify sirve primero el archivo si existe; esto solo aplica cuando falta.)
+[[redirects]]
+  from = "/f/*"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/sede/*"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/sedes/"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/calendario/"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/sumar/"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/como-funciona/"
+  to = "/index.html"
+  status = 200
 
 [[headers]]
   for = "/*.ics"
@@ -12,3 +40,8 @@
   for = "/data/*"
   [headers.values]
     Cache-Control = "public, max-age=600"
+
+[[headers]]
+  for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
