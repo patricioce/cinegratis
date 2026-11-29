@@ -1,2 +1,13 @@
 __pycache__/
 .DS_Store
+# Lo arma scripts/build.py al publicar
+public/index.html
+public/404.html
+public/sitemap.xml
+public/og/
+public/f/
+public/sede/
+public/sedes/
+public/calendario/
+public/sumar/
+public/como-funciona/
