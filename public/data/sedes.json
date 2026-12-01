@@ -1,132 +1,132 @@
 [
- {
-  "id": "bcn",
-  "n": "Biblioteca del Congreso (Auditorio Leonardo Favio)",
-  "b": "Congreso",
-  "z": "CABA",
-  "d": "Alsina 1835",
-  "e": "Gratis, con reserva previa. Hay que llevar DNI o pasaporte.",
-  "u": "https://bcn.gob.ar/agenda/cine",
-  "oculta": false
- },
- {
-  "id": "bicentenario",
-  "n": "Casa Nacional del Bicentenario",
-  "b": "Recoleta",
-  "z": "CABA",
-  "d": "Riobamba 985",
-  "e": "Gratis, sin reserva, por orden de llegada hasta llenar la sala.",
-  "u": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
-  "oculta": false
- },
- {
-  "id": "cc25",
-  "n": "Centro Cultural 25 de Mayo",
-  "b": "Villa Urquiza",
-  "z": "CABA",
-  "d": "Av. Triunvirato 4444",
-  "e": "Gratis. Reserva en la web del centro cultural o en boletería.",
-  "u": "https://buenosaires.gob.ar/cultura/centro-cultural-25-de-mayo",
-  "oculta": false
- },
- {
-  "id": "borges",
-  "n": "Centro Cultural Borges",
-  "b": "Microcentro",
-  "z": "CABA",
-  "d": "Viamonte 525",
-  "e": "Gratis. Las entradas se retiran en persona.",
-  "u": "https://www.ccborges.org.ar",
-  "oculta": false
- },
- {
-  "id": "munro",
-  "n": "Centro Cultural Munro",
-  "b": "Munro",
-  "z": "Conurbano",
-  "d": "Vélez Sarsfield 4650, Munro",
-  "e": "Gratis, por orden de llegada.",
-  "u": "https://lumiton.ar/agenda-presencial/",
-  "oculta": false
- },
- {
-  "id": "recoleta",
-  "n": "Centro Cultural Recoleta",
-  "b": "Recoleta",
-  "z": "CABA",
-  "d": "Junín 1930",
-  "e": "Gratis para argentinos y residentes. Reserva en Entradas BA.",
-  "u": "https://www.centroculturalrecoleta.org",
-  "oculta": false
- },
- {
-  "id": "york",
-  "n": "Cine York",
-  "b": "Olivos",
-  "z": "Conurbano",
-  "d": "Juan Bautista Alberdi 895, Olivos",
-  "e": "Entrada no arancelada, por orden de llegada.",
-  "u": "https://lumiton.ar/agenda-presencial/",
-  "oculta": false
- },
- {
-  "id": "florida",
-  "n": "Cineclub Florida",
-  "b": "Centro",
-  "z": "CABA",
-  "d": "La dirección se pasa por WhatsApp",
-  "e": "Entrada libre. Funciones todos los días a las 20 (salvo durante festivales).",
-  "u": "https://buenosairesherald.com/?p=1086999",
-  "oculta": true
- },
- {
-  "id": "manzana",
-  "n": "Manzana de las Luces (Sala de Representantes)",
-  "b": "Monserrat",
-  "z": "CABA",
-  "d": "Perú 272",
-  "e": "Gratis, por orden de llegada hasta llenar la sala.",
-  "u": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
-  "oculta": false
- },
- {
-  "id": "sarmiento",
-  "n": "Museo Histórico Sarmiento",
-  "b": "Belgrano",
-  "z": "CABA",
-  "d": "Cuba 2079",
-  "e": "Sin reserva, por orden de llegada.",
-  "u": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
-  "oculta": false
- },
- {
-  "id": "museocine",
-  "n": "Museo del Cine Pablo Ducrós Hicken",
-  "b": "La Boca",
-  "z": "CABA",
-  "d": "Av. Agustín R. Caffarena 51",
-  "e": "Entrada libre y gratuita; las entradas se retiran minutos antes.",
-  "u": "https://buenosaires.gob.ar/museodelcine",
-  "oculta": false
- },
- {
-  "id": "pl",
-  "n": "Palacio Libertad",
-  "b": "Centro",
-  "z": "CABA",
-  "d": "Sarmiento 151",
-  "e": "Sin reserva, por orden de llegada hasta llenar la sala.",
-  "u": "https://palaciolibertad.gob.ar",
-  "oculta": false
- },
- {
-  "id": "lugones",
-  "n": "Sala Leopoldo Lugones (Teatro San Martín)",
-  "b": "Centro",
-  "z": "CABA",
-  "d": "Av. Corrientes 1530",
-  "e": "Según el ciclo. En las funciones gratuitas, las entradas se retiran en boletería desde dos horas antes.",
-  "u": "https://complejoteatral.gob.ar",
-  "oculta": false
- }
+  {
+    "id": "bcn",
+    "n": "Biblioteca del Congreso (Auditorio Leonardo Favio)",
+    "b": "Congreso",
+    "z": "CABA",
+    "d": "Alsina 1835",
+    "e": "Gratis, con reserva previa. Hay que llevar DNI o pasaporte.",
+    "u": "https://bcn.gob.ar/agenda/cine",
+    "oculta": false
+  },
+  {
+    "id": "bicentenario",
+    "n": "Casa Nacional del Bicentenario",
+    "b": "Recoleta",
+    "z": "CABA",
+    "d": "Riobamba 985",
+    "e": "Gratis, sin reserva, por orden de llegada hasta llenar la sala.",
+    "u": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
+    "oculta": false
+  },
+  {
+    "id": "cc25",
+    "n": "Centro Cultural 25 de Mayo",
+    "b": "Villa Urquiza",
+    "z": "CABA",
+    "d": "Av. Triunvirato 4444",
+    "e": "Gratis. Reserva en la web del centro cultural o en boletería.",
+    "u": "https://buenosaires.gob.ar/cultura/centro-cultural-25-de-mayo",
+    "oculta": false
+  },
+  {
+    "id": "borges",
+    "n": "Centro Cultural Borges",
+    "b": "Microcentro",
+    "z": "CABA",
+    "d": "Viamonte 525",
+    "e": "Gratis. Las entradas se retiran en persona.",
+    "u": "https://www.ccborges.org.ar",
+    "oculta": false
+  },
+  {
+    "id": "munro",
+    "n": "Centro Cultural Munro",
+    "b": "Munro",
+    "z": "Conurbano",
+    "d": "Vélez Sarsfield 4650, Munro",
+    "e": "Gratis, por orden de llegada.",
+    "u": "https://lumiton.ar/agenda-presencial/",
+    "oculta": false
+  },
+  {
+    "id": "recoleta",
+    "n": "Centro Cultural Recoleta",
+    "b": "Recoleta",
+    "z": "CABA",
+    "d": "Junín 1930",
+    "e": "Gratis para argentinos y residentes. Reserva en Entradas BA.",
+    "u": "https://www.centroculturalrecoleta.org",
+    "oculta": false
+  },
+  {
+    "id": "york",
+    "n": "Cine York",
+    "b": "Olivos",
+    "z": "Conurbano",
+    "d": "Juan Bautista Alberdi 895, Olivos",
+    "e": "Entrada no arancelada, por orden de llegada.",
+    "u": "https://lumiton.ar/agenda-presencial/",
+    "oculta": false
+  },
+  {
+    "id": "florida",
+    "n": "Cineclub Florida",
+    "b": "Centro",
+    "z": "CABA",
+    "d": "La dirección se pasa por WhatsApp",
+    "e": "Entrada libre. Funciones todos los días a las 20 (salvo durante festivales).",
+    "u": "https://buenosairesherald.com/?p=1086999",
+    "oculta": false
+  },
+  {
+    "id": "manzana",
+    "n": "Manzana de las Luces (Sala de Representantes)",
+    "b": "Monserrat",
+    "z": "CABA",
+    "d": "Perú 272",
+    "e": "Gratis, por orden de llegada hasta llenar la sala.",
+    "u": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
+    "oculta": false
+  },
+  {
+    "id": "sarmiento",
+    "n": "Museo Histórico Sarmiento",
+    "b": "Belgrano",
+    "z": "CABA",
+    "d": "Cuba 2079",
+    "e": "Sin reserva, por orden de llegada.",
+    "u": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
+    "oculta": false
+  },
+  {
+    "id": "museocine",
+    "n": "Museo del Cine Pablo Ducrós Hicken",
+    "b": "La Boca",
+    "z": "CABA",
+    "d": "Av. Agustín R. Caffarena 51",
+    "e": "Entrada libre y gratuita; las entradas se retiran minutos antes.",
+    "u": "https://buenosaires.gob.ar/museodelcine",
+    "oculta": false
+  },
+  {
+    "id": "pl",
+    "n": "Palacio Libertad",
+    "b": "Centro",
+    "z": "CABA",
+    "d": "Sarmiento 151",
+    "e": "Sin reserva, por orden de llegada hasta llenar la sala.",
+    "u": "https://palaciolibertad.gob.ar",
+    "oculta": false
+  },
+  {
+    "id": "lugones",
+    "n": "Sala Leopoldo Lugones (Teatro San Martín)",
+    "b": "Centro",
+    "z": "CABA",
+    "d": "Av. Corrientes 1530",
+    "e": "Según el ciclo. En las funciones gratuitas, las entradas se retiran en boletería desde dos horas antes.",
+    "u": "https://complejoteatral.gob.ar",
+    "oculta": false
+  }
 ]
