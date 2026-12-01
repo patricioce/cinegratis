@@ -482,6 +482,12 @@
           "name": "u",
           "label": "Web de la sede",
           "type": "string"
+        },
+        {
+          "name": "oculta",
+          "label": "Apagar la sede",
+          "type": "boolean",
+          "description": "Oculta la sede y todas sus funciones del sitio, sin borrarlas."
         }
       ]
     }

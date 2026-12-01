@@ -125,6 +125,7 @@ sedes = {
         F('d', 'Dirección'),
         F('e', 'Cómo es la entrada', 'text'),
         F('u', 'Web de la sede'),
+        B('oculta', 'Apagar la sede', description='Oculta la sede y todas sus funciones del sitio, sin borrarlas.'),
     ],
 }
 

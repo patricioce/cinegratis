@@ -16,7 +16,8 @@ def _slug(t):
 for _f in F:  # funciones cargadas a mano desde el panel pueden venir sin id
     if not _f.get('id'):
         _f['id'] = _slug(_f.get('titulo')) + '-' + (_f.get('fecha') or '')[5:].replace('-', '')
-F = [f for f in F if not f.get('oculta') and f.get('fecha') and f.get('titulo')]
+S = {k: v for k, v in S.items() if not v.get('oculta')}
+F = [f for f in F if not f.get('oculta') and f.get('fecha') and f.get('titulo') and f.get('sede') in S]
 ENT = {'libre': 'Entrada libre', 'reserva': 'Con reserva', 'retiro': 'Retirar entrada', 'gorra': 'A la gorra'}
 STAMP = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 

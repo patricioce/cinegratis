@@ -271,6 +271,7 @@ Promise.all([...['funciones','sedes','elegidas'].map(n=>fetch('/data/'+n+'.json'
 T=merge(DEF,si||{});CONTACTO=T.contacto||DEF.contacto;IG=String(T.instagram||DEF.instagram).replace(/^@/,'');
 F=(Array.isArray(f)?f:[]).filter(x=>x&&!x.oculta&&x.fecha&&x.titulo).map(x=>({...x,fecha:String(x.fecha).slice(0,10),id:x.id||slug(x.titulo)+'-'+String(x.fecha).slice(5,10).replace('-','')}));
 SEDES=Array.isArray(s)?Object.fromEntries(s.filter(x=>x&&x.id).map(x=>[x.id,x])):(s||{});
+const OFF=new Set(Object.keys(SEDES).filter(k=>SEDES[k].oculta));OFF.forEach(k=>delete SEDES[k]);F=F.filter(x=>!OFF.has(x.sede));
 PICK=Array.isArray(e)?Object.fromEntries(e.filter(x=>x&&x.fecha&&x.funcion).map(x=>[String(x.fecha).slice(0,10),[x.funcion,x.texto||'']])):(e||{});
 const m=document.getElementById('menu');if(m)m.innerHTML=[ON('sedes')&&'<a class="opt" href="#sedes">Sedes</a>',ON('calendarios')&&'<a class="opt" href="#calendario">Calendario</a>',ON('sumar')&&'<a href="#sumar">Sumá tu función</a>'].filter(Boolean).join('');
 render()})
