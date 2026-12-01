@@ -5,6 +5,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, 'public')
 F = json.load(open(os.path.join(PUB, 'data', 'funciones.json'), encoding='utf-8'))
 S = json.load(open(os.path.join(PUB, 'data', 'sedes.json'), encoding='utf-8'))
+if isinstance(S, list):  # el panel guarda las sedes como lista
+    S = {x['id']: x for x in S if x.get('id')}
+
+def _slug(t):
+    import re, unicodedata
+    t = unicodedata.normalize('NFKD', t or '').encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:40] or 'funcion'
+
+for _f in F:  # funciones cargadas a mano desde el panel pueden venir sin id
+    if not _f.get('id'):
+        _f['id'] = _slug(_f.get('titulo')) + '-' + (_f.get('fecha') or '')[5:].replace('-', '')
+F = [f for f in F if not f.get('oculta') and f.get('fecha') and f.get('titulo')]
 ENT = {'libre': 'Entrada libre', 'reserva': 'Con reserva', 'retiro': 'Retirar entrada', 'gorra': 'A la gorra'}
 STAMP = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 

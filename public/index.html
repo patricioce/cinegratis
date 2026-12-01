@@ -100,6 +100,7 @@ form.f textarea{min-height:90px}
 .sede{padding:16px 0;border-top:1px solid var(--line)}.sede h3{margin:0;font:400 20px/1.2 Fraunces,serif}.sede p{margin:4px 0 0;font-size:14px;color:var(--mute)}
 .feeds a{display:flex;justify-content:space-between;min-height:48px;align-items:center;border-top:1px solid var(--line);text-decoration:none}
 .hp{position:absolute;left:-9999px}
+.aviso{margin-top:16px;padding:12px 14px;border:1px solid var(--acc);font-size:15px;line-height:1.4}.aviso a{color:var(--acc)}
 @media(max-width:420px){nav.menu a.opt{display:none}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.beam path.cone{animation:flick 6s ease-in-out infinite}@keyframes flick{0%,100%{opacity:1}50%{opacity:.6}}}
 </style>
@@ -114,13 +115,18 @@ form.f textarea{min-height:90px}
 
 <header class="top"><div class="wrap">
 <a class="logo" href="#" aria-label="CINE GRATIS, inicio"><svg width="22" height="34" viewBox="0 0 70 110" aria-hidden="true"><circle cx="10" cy="55" r="9" fill="var(--acc)"/><path d="M18 52 L68 6 M18 58 L68 104" stroke="currentColor" stroke-width="4" fill="none"/></svg><span><i>cine</i> <b>gratis</b></span></a>
-<nav class="menu"><a class="opt" href="#sedes">Sedes</a><a class="opt" href="#calendario">Calendario</a><a href="#sumar">Sumá tu función</a></nav>
+<nav class="menu" id="menu"><a class="opt" href="#sedes">Sedes</a><a class="opt" href="#calendario">Calendario</a><a href="#sumar">Sumá tu función</a></nav>
 </div></header>
 <main class="wrap" id="app"><p class="lede" style="padding:40px 0">Cargando la cartelera…</p></main>
 <script>
 {
 const BREVO='https://c1a74b14.sibforms.com/serve/MUIFADYSBNu0MZ0tgSG4dI0rDqScPvK3yTKwLsilNwqH2RHDL8lVmjcBFbC04U87Fq1mJae1CaBvXzdgVI0ZyK5svlvJhpURsUAUdk_jSfK824SU0dUnReYuJRpss3pr-lGnsk2mG0RVJo53UZ1WdtPYK62NIgj4itXnNIuUCi9iDC5Qr2I_x7zbPkFVsvcRyx6O3zWysm5o3-mg';
-const CONTACTO='hola@cinegratis.com.ar', IG='cinegratisok';
+const DEF={contacto:'hola@cinegratis.com.ar',instagram:'cinegratisok',aviso:{activo:false,texto:'',link:'',hasta:''},mostrar:{elegida:true,newsletter:true,sumar:true,calendarios:true,sedes:true,aviso_cambio:true,fotos:true,trailers:true},portada:{bajada:'En la ciudad y el conurbano, de la siesta a la noche.',vacio:'Nada con esos filtros. Probá con otra zona, con cualquier entrada o mirá la semana.'},newsletter:{titulo:'Lo gratis de la semana, en tu correo',texto:'Una carta corta con las funciones que vienen y la elegida de cada día.',boton:'Suscribirme',exito:'Listo. Cada jueves te llega lo gratis de la semana.'},sumar:{titulo:'Sumá tu función',bajada:'Para cineclubes, centros culturales y quien proyecte gratis o a la gorra.',exito:'Recibido. La revisamos y, si está todo bien, aparece en la agenda en unos días.'},calendario:{titulo:'Todo esto en tu calendario',bajada:'Suscribite una vez y las funciones aparecen solas en tu calendario, y se actualizan cada semana.'},pie:{texto:'cinegratis.com.ar · Todo el cine gratis de Buenos Aires y el conurbano. Antes de ir, confirmá con cada sede: los horarios pueden cambiar.',creditos:'Afiches y fotogramas: de las sedes, de las distribuidoras y de The Movie Database (TMDB). Este sitio usa la API de TMDB, pero no está avalado ni certificado por TMDB.'}};
+let T=DEF;
+const KEEP_EMPTY=['texto','link','hasta'];
+const merge=(a,b)=>{const o={...a};for(const k in (b||{})){const v=b[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&a[k]&&typeof a[k]==='object')o[k]=merge(a[k],v);else if((v===''||v==null)&&typeof a[k]==='string'&&!KEEP_EMPTY.includes(k))o[k]=a[k];else o[k]=v}return o};
+const ON=k=>T.mostrar[k]!==false;
+let CONTACTO=DEF.contacto, IG=DEF.instagram;
 const ENT={libre:'Entrada libre',reserva:'Con reserva',retiro:'Retirar entrada',gorra:'A la gorra'};
 const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const NUM=['ninguna','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince'];
@@ -152,12 +158,13 @@ const ytId=u=>{const m=String(u||'').match(/(?:youtube\.com\/watch\?v=|youtu\.be
 const vimeoId=u=>{const m=String(u||'').match(/vimeo\.com\/(\d+)/);return m?m[1]:''};
 const hr=f=>f.hora?'<div class="hr">'+esc(f.hora.slice(0,2))+'<small>:'+esc(f.hora.slice(3))+'</small></div>':'<div class="hr na">Varios horarios</div>';
 const sub=f=>[f.director,f.extra,f.ciclo].filter(Boolean).join(' · ');
-const row=f=>{const s=sedeOf(f);const th=okUrl(f.foto)?'<a class="th" href="#f-'+esc(f.id)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(f.foto.replace('/w780/','/w300/'))+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>':'';return '<div class="row'+(th?' ph':'')+'">'+hr(f)+'<div><h3><a href="#f-'+esc(f.id)+'">'+esc(f.titulo)+'</a></h3>'+(sub(f)?'<p>'+esc(sub(f))+'</p>':'')+'<p class="where">'+esc(s.n)+(s.b?' · '+esc(s.b):'')+'</p><div class="meta"><span class="badge b-'+esc(f.entrada)+'">'+esc(ENT[f.entrada]||f.entrada)+'</span><a class="cal" href="'+esc(gcal(f))+'" target="_blank" rel="noopener">+ calendario</a></div></div>'+th+'</div>'};
+const row=f=>{const s=sedeOf(f);const th=ON('fotos')&&okUrl(f.foto)?'<a class="th" href="#f-'+esc(f.id)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(f.foto.replace('/w780/','/w300/'))+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>':'';return '<div class="row'+(th?' ph':'')+'">'+hr(f)+'<div><h3><a href="#f-'+esc(f.id)+'">'+esc(f.titulo)+'</a></h3>'+(sub(f)?'<p>'+esc(sub(f))+'</p>':'')+'<p class="where">'+esc(s.n)+(s.b?' · '+esc(s.b):'')+'</p><div class="meta"><span class="badge b-'+esc(f.entrada)+'">'+esc(ENT[f.entrada]||f.entrada)+'</span>'+(ON('calendarios')?'<a class="cal" href="'+esc(gcal(f))+'" target="_blank" rel="noopener">+ calendario</a>':'')+'</div></div>'+th+'</div>'};
 const beam='<svg class="beam" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true"><path class="cone" d="M18 120 L400 0 L400 240 Z" fill="#ffffff" fill-opacity=".07"/><path d="M18 116 L400 -4 M18 124 L400 244" stroke="#f5f1e8" stroke-opacity=".45" stroke-width="1" vector-effect="non-scaling-stroke"/><circle cx="14" cy="120" r="8" fill="#e5573f"/></svg>';
-const foto=f=>okUrl(f.foto)?'<img src="'+esc(f.foto)+'" alt="Fotograma de '+esc(f.titulo)+'" loading="lazy">':'';
+const foto=f=>ON('fotos')&&okUrl(f.foto)?'<img src="'+esc(f.foto)+'" alt="Fotograma de '+esc(f.titulo)+'" loading="lazy">':'';
 const app=document.getElementById('app');
+const aviso=()=>{const a=T.aviso||{};if(!a.activo||!a.texto||(a.hasta&&String(a.hasta).slice(0,10)<HOY))return '';return '<div class="aviso" role="status">'+esc(a.texto)+(okUrl(a.link)?' <a href="'+esc(a.link)+'" target="_blank" rel="noopener">Más info</a>':'')+'</div>'};
 const sedeOpts=()=>'<option value="todas">Todas las sedes</option>'+Object.keys(SEDES).sort((a,b)=>SEDES[a].n.localeCompare(SEDES[b].n)).map(k=>'<option value="'+esc(k)+'"'+(st.sede===k?' selected':'')+'>'+esc(SEDES[k].n)+'</option>').join('');
-const footer=()=>'<footer>cinegratis.com.ar · Todo el cine gratis de Buenos Aires y el conurbano. Antes de ir, confirmá con cada sede: los horarios pueden cambiar.<div class="small">Escribinos a '+CONTACTO+' · <a href="https://instagram.com/'+IG+'" target="_blank" rel="noopener">@'+IG+'</a> en Instagram</div><div class="small">Afiches y fotogramas: de las sedes, de las distribuidoras y de The Movie Database (TMDB). Este sitio usa la API de TMDB, pero no está avalado ni certificado por TMDB.</div></footer>';
+const footer=()=>'<footer>'+esc(T.pie.texto)+'<div class="small">Escribinos a '+CONTACTO+' · <a href="https://instagram.com/'+IG+'" target="_blank" rel="noopener">@'+IG+'</a> en Instagram</div><div class="small">'+esc(T.pie.creditos)+'</div></footer>';
 async function post(name,data){const body=new URLSearchParams({'form-name':name,...data}).toString();const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});if(!r.ok)throw new Error(r.status)}
 function agenda(){
 const view=st.view;
@@ -168,52 +175,53 @@ else if(view==='todo'){list=F.filter(f=>f.fecha>=HOY&&pass(f)).sort(sortF);kicke
 else{list=byDay(d);kicker=cap(dLong(d));const q=d===HOY?'Hoy':(d===addDays(HOY,1)?'Mañana':cap(dLong(d)));title=list.length?q+' hay '+numero(list.length,'función gratis','funciones gratis'):q+' no hay funciones con esos filtros'}
 const multi=view==='semana'||view==='todo';
 const p=PICK[d];const pf=!multi&&p&&F.find(f=>f.id===p[0]);
-let h='<div style="padding-top:24px"><p class="kicker">'+esc(kicker)+'</p><h1>'+esc(title)+'</h1><p class="lede">En la ciudad y el conurbano, de la siesta a la noche.</p>';
+let h=aviso()+'<div style="padding-top:24px"><p class="kicker">'+esc(kicker)+'</p><h1>'+esc(title)+'</h1><p class="lede">'+esc(T.portada.bajada)+'</p>';
 h+='<div class="tabs" role="group" aria-label="Período">'+[['hoy','Hoy'],['manana','Mañana'],['semana','Semana'],['todo','Todo']].map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(view===k)+'">'+l+'</button>').join('')+'</div>';
 h+='<div class="filters"><span role="group" aria-label="Zona" style="display:flex;gap:6px">'+[['todas','CABA y conurbano'],['CABA','CABA'],['Conurbano','Conurbano']].map(([k,l])=>'<button class="chip" data-z="'+k+'" aria-pressed="'+(st.zona===k)+'">'+l+'</button>').join('')+'</span><label class="sr" for="fe">Entrada</label><select id="fe"><option value="todas">Cualquier entrada</option><option value="libre"'+(st.ent==='libre'?' selected':'')+'>Solo entrada libre</option><option value="reserva"'+(st.ent==='reserva'?' selected':'')+'>Con reserva o retiro</option></select><label class="sr" for="fs">Sede</label><select id="fs">'+sedeOpts()+'</select></div>';
 h+='<div class="days" aria-label="Próximos siete días">'+DAYS.map(x=>'<button data-d="'+x+'" aria-current="'+(!multi&&x===d)+'">'+dShort(x)+'<b>'+dt(x).getDate()+'</b><span>'+byDay(x).length+'</span></button>').join('')+'</div><p class="note">El número es la cantidad de funciones de cada día, con tus filtros.</p></div>';
-if(pf&&pass(pf)){const s=sedeOf(pf);h+='<section class="pick"><p class="kicker">LA ELEGIDA</p><a class="poster" href="#f-'+esc(pf.id)+'">'+foto(pf)+beam+'<p class="pt">'+esc(pf.titulo)+'</p><p class="pm">'+esc([pf.hora,s.n].filter(Boolean).join(' · '))+'</p></a><p class="why">'+esc(p[1])+'</p></section>'}
+if(ON('elegida')&&pf&&pass(pf)){const s=sedeOf(pf);h+='<section class="pick"><p class="kicker">LA ELEGIDA</p><a class="poster" href="#f-'+esc(pf.id)+'">'+foto(pf)+beam+'<p class="pt">'+esc(pf.titulo)+'</p><p class="pm">'+esc([pf.hora,s.n].filter(Boolean).join(' · '))+'</p></a><p class="why">'+esc(p[1])+'</p></section>'}
 h+='<section class="list">';
-if(!list.length)h+='<div class="empty">Nada con esos filtros. Probá con otra zona, con cualquier entrada o mirá la semana.</div>';
+if(!list.length)h+='<div class="empty">'+esc(T.portada.vacio)+'</div>';
 else if(multi){[...new Set(list.map(f=>f.fecha))].forEach(x=>{h+='<h2 class="day-h">'+esc(cap(dLong(x)))+'</h2>'+list.filter(f=>f.fecha===x).map(row).join('')})}
 else h+=list.map(row).join('');
 h+='</section>';
-h+='<section class="box"><h2>Lo gratis de la semana, en tu correo</h2><p>Una carta corta con las funciones que vienen y la elegida de cada día.</p><form id="nl" novalidate><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true"><label for="mail">Tu correo</label><input id="mail" type="email" autocomplete="email" placeholder="nombre@correo.com"><p class="err" id="nl-err" style="color:inherit"></p><button>Suscribirme</button></form><p id="nl-ok" hidden></p></section>';
-h+='<section class="links" style="margin-top:20px"><a href="#calendario"><span>Todo esto en tu calendario</span><span aria-hidden="true">→</span></a><a href="#sumar"><span>¿Tenés un cineclub? Sumá tu función</span><span aria-hidden="true">→</span></a><a href="#sedes"><span>Las sedes</span><span aria-hidden="true">→</span></a></section>'+footer();
+if(ON('newsletter'))h+='<section class="box"><h2>'+esc(T.newsletter.titulo)+'</h2><p>'+esc(T.newsletter.texto)+'</p><form id="nl" novalidate><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true"><label for="mail">Tu correo</label><input id="mail" type="email" autocomplete="email" placeholder="nombre@correo.com"><p class="err" id="nl-err" style="color:inherit"></p><button>'+esc(T.newsletter.boton)+'</button></form><p id="nl-ok" hidden></p></section>';
+const L=[ON('calendarios')&&['#calendario',T.calendario.titulo],ON('sumar')&&['#sumar','¿Tenés un cineclub? '+T.sumar.titulo],ON('sedes')&&['#sedes','Las sedes']].filter(Boolean);
+h+=(L.length?'<section class="links" style="margin-top:20px">'+L.map(([u,t])=>'<a href="'+u+'"><span>'+esc(t)+'</span><span aria-hidden="true">→</span></a>').join('')+'</section>':'')+footer();
 app.innerHTML=h;
 app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{st.view=b.dataset.v;render()});
 app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st.day=b.dataset.d;st.view=b.dataset.d===HOY?'hoy':'dia';render()});
 app.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{st.zona=b.dataset.z;save();render()});
 app.querySelector('#fe').onchange=e=>{st.ent=e.target.value;save();render()};
 app.querySelector('#fs').onchange=e=>{st.sede=e.target.value;save();render()};
-const nl=app.querySelector('#nl'),er=app.querySelector('#nl-err');
+const nl=app.querySelector('#nl'),er=app.querySelector('#nl-err');if(!nl)return;
 nl.querySelector('#mail').oninput=()=>{er.textContent=''};
 nl.onsubmit=async e=>{e.preventDefault();const v=nl.querySelector('#mail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){er.textContent='Escribí un correo válido.';return}
 const btn=nl.querySelector('button');btn.disabled=true;btn.textContent='Enviando…';
-try{if(nl.querySelector('[name=bot-field]').value)throw new Error('bot');await fetch(BREVO,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({EMAIL:v,email_address_check:'',locale:'es'}).toString()});post('newsletter',{email:v,'bot-field':''}).catch(()=>{});nl.hidden=true;const ok=app.querySelector('#nl-ok');ok.hidden=false;ok.textContent='Listo. Cada jueves te llega lo gratis de la semana.'}catch(x){btn.disabled=false;btn.textContent='Suscribirme';er.textContent='No se pudo enviar. Probá de nuevo en un rato.'}};
+try{if(nl.querySelector('[name=bot-field]').value)throw new Error('bot');await fetch(BREVO,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({EMAIL:v,email_address_check:'',locale:'es'}).toString()});post('newsletter',{email:v,'bot-field':''}).catch(()=>{});nl.hidden=true;const ok=app.querySelector('#nl-ok');ok.hidden=false;ok.textContent=T.newsletter.exito}catch(x){btn.disabled=false;btn.textContent=T.newsletter.boton;er.textContent='No se pudo enviar. Probá de nuevo en un rato.'}};
 }
 function detalle(id){
 const f=F.find(x=>x.id===id);if(!f){location.hash='';return}
 const s=sedeOf(f);const p=PICK[f.fecha]&&PICK[f.fecha][0]===f.id?PICK[f.fecha][1]:'';
 const otras=F.filter(x=>x.fecha===f.fecha&&x.id!==f.id&&x.titulo!==f.titulo).sort(sortF).slice(0,4);
-const yt=ytId(f.trailer),vm=vimeoId(f.trailer);
+const trOn=ON('trailers'),yt=trOn?ytId(f.trailer):'',vm=trOn?vimeoId(f.trailer):'',trUrl=trOn&&okUrl(f.trailer);
 let h='<a class="back" href="#">← Volver a la agenda</a>';
 h+='<div class="poster" style="min-height:250px;margin-top:4px">'+foto(f)+beam+'<p class="pt">'+esc(f.titulo)+'</p>'+(f.ciclo?'<p class="pm">'+esc(f.ciclo)+'</p>':'')+'</div>';
 if(f.credito_foto)h+='<p class="note">Imagen: '+esc(f.credito_foto)+'</p>';
 h+='<h1 style="font-size:clamp(30px,7vw,42px);margin-top:20px">'+esc(f.titulo)+'</h1>'+([f.director,f.extra].filter(Boolean).length?'<p class="note" style="font-size:14px;color:var(--ink)">'+esc([f.director,f.extra].filter(Boolean).join(' · '))+'</p>':'');
 h+='<div class="facts"><div><p class="kicker">CUÁNDO</p><p class="big">'+esc(cap(dLong(f.fecha)))+'<br>'+esc(f.hora||'Varios horarios')+'</p></div><div><p class="kicker">ENTRADA</p><p style="margin:8px 0 0"><span class="badge b-'+esc(f.entrada)+'">'+esc(ENT[f.entrada]||f.entrada)+'</span></p><p class="note">'+esc(s.e)+'</p></div></div>';
-h+='<div class="btns">'+((yt||vm||okUrl(f.trailer))?'<a class="btn solid" href="#trailer" id="go-tr">▶ Ver tráiler</a>':'')+'<a class="btn'+((yt||vm||okUrl(f.trailer))?'':' solid')+'" href="'+esc(gcal(f))+'" target="_blank" rel="noopener">Agregar a Google Calendar</a><button class="btn" id="dl-ics">Descargar para otro calendario (.ics)</button><a class="btn" href="'+esc(maps(f))+'" target="_blank" rel="noopener">Cómo llegar</a></div>';
-h+='<section class="sec"><p class="kicker">DE QUÉ VA</p><p class="txt">'+esc(f.sinopsis)+'</p>'+(p?'<p class="txt" style="font-style:italic;color:var(--mute)">'+esc(p)+'</p>':'')+'</section>';
+h+='<div class="btns">'+((yt||vm||trUrl)?'<a class="btn solid" href="#trailer" id="go-tr">▶ Ver tráiler</a>':'')+(ON('calendarios')?'<a class="btn'+((yt||vm||trUrl)?'':' solid')+'" href="'+esc(gcal(f))+'" target="_blank" rel="noopener">Agregar a Google Calendar</a><button class="btn" id="dl-ics">Descargar para otro calendario (.ics)</button>':'')+'<a class="btn" href="'+esc(maps(f))+'" target="_blank" rel="noopener">Cómo llegar</a></div>';
+h+=(f.sinopsis||p)?'<section class="sec"><p class="kicker">DE QUÉ VA</p><p class="txt">'+esc(f.sinopsis)+'</p>'+(p?'<p class="txt" style="font-style:italic;color:var(--mute)">'+esc(p)+'</p>':'')+'</section>':'';
 if(yt||vm)h+='<section class="sec" id="trailer"><p class="kicker">TRÁILER</p><div class="video"><iframe src="'+(yt?'https://www.youtube-nocookie.com/embed/'+yt:'https://player.vimeo.com/video/'+vm)+'" title="Tráiler de '+esc(f.titulo)+'" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div></section>';
-else if(okUrl(f.trailer))h+='<section class="sec" id="trailer"><p class="kicker">TRÁILER</p><p class="txt"><a href="'+esc(f.trailer)+'" target="_blank" rel="noopener">Ver el tráiler oficial</a></p></section>';
+else if(trUrl)h+='<section class="sec" id="trailer"><p class="kicker">TRÁILER</p><p class="txt"><a href="'+esc(f.trailer)+'" target="_blank" rel="noopener">Ver el tráiler oficial</a></p></section>';
 h+='<section class="sec"><p class="kicker">DÓNDE</p><p class="txt" style="font-size:20px">'+esc(s.n)+'</p><p class="note">'+esc(s.d)+(s.b?' · '+esc(s.b):'')+(s.z==='Conurbano'?' · Conurbano':'')+'</p></section>';
 if(otras.length)h+='<section class="sec"><p class="kicker">TAMBIÉN GRATIS ESE DÍA</p>'+otras.map(row).join('')+'</section>';
-h+='<section class="sec"><p class="kicker">¿ALGO CAMBIÓ?</p><form class="f" id="av" novalidate style="margin-top:10px"><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Contanos qué cambió (horario, sala, cancelación)<textarea id="av-m"></textarea></label><label>Tu contacto, si querés que te respondamos<input id="av-c"></label><p class="err" id="av-e"></p><button class="btn">Avisar</button></form><div id="av-ok"></div></section>';
+if(ON('aviso_cambio'))h+='<section class="sec"><p class="kicker">¿ALGO CAMBIÓ?</p><form class="f" id="av" novalidate style="margin-top:10px"><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Contanos qué cambió (horario, sala, cancelación)<textarea id="av-m"></textarea></label><label>Tu contacto, si querés que te respondamos<input id="av-c"></label><p class="err" id="av-e"></p><button class="btn">Avisar</button></form><div id="av-ok"></div></section>';
 h+='<p class="note" style="margin-top:24px">Fuente: '+(okUrl(f.fuente)?'<a href="'+esc(f.fuente)+'" target="_blank" rel="noopener">'+esc(new URL(f.fuente).hostname.replace('www.',''))+'</a>':'')+'</p>'+footer();
 app.innerHTML=h;window.scrollTo(0,0);
-app.querySelector('#dl-ics').onclick=()=>bajarIcs(f);
+const dl=app.querySelector('#dl-ics');if(dl)dl.onclick=()=>bajarIcs(f);
 const tr=app.querySelector('#go-tr');if(tr)tr.onclick=e=>{e.preventDefault();const t=document.getElementById('trailer');if(t)t.scrollIntoView({behavior:'smooth'})};
-const av=app.querySelector('#av');av.onsubmit=async e=>{e.preventDefault();const m=app.querySelector('#av-m').value.trim(),er=app.querySelector('#av-e');if(!m){er.textContent='Escribí qué cambió.';return}
+const av=app.querySelector('#av');if(av)av.onsubmit=async e=>{e.preventDefault();const m=app.querySelector('#av-m').value.trim(),er=app.querySelector('#av-e');if(!m){er.textContent='Escribí qué cambió.';return}
 try{await post('aviso-cambio',{funcion:f.id+' · '+f.titulo+' · '+f.fecha,mensaje:m,contacto:app.querySelector('#av-c').value.trim(),'bot-field':av.querySelector('[name=bot-field]').value});av.hidden=true;const ok=app.querySelector('#av-ok');ok.className='ok-msg';ok.textContent='Gracias. Lo revisamos y corregimos la agenda.'}catch(x){er.textContent='No se pudo enviar. Probá de nuevo o escribinos a '+CONTACTO+'.'}};
 }
 function sedes(){
@@ -223,7 +231,7 @@ app.querySelectorAll('[data-s]').forEach(a=>a.onclick=e=>{e.preventDefault();st.
 }
 function calendario(){
 const base='cinegratis.com.ar';
-app.innerHTML='<a class="back" href="#">← Volver a la agenda</a><h1>Todo esto en tu calendario</h1><p class="lede">Suscribite una vez y las funciones aparecen solas en tu calendario, y se actualizan cada semana.</p>'+
+app.innerHTML='<a class="back" href="#">← Volver a la agenda</a><h1>'+esc(T.calendario.titulo)+'</h1><p class="lede">'+esc(T.calendario.bajada)+'</p>'+
 '<section class="sec"><p class="kicker">ELEGÍ UN CALENDARIO</p><div class="feeds" style="margin-top:8px">'+[['calendario.ics','Todo'],['calendario-caba.ics','Solo CABA'],['calendario-conurbano.ics','Solo conurbano']].map(([f,l])=>'<a href="webcal://'+base+'/'+f+'"><span>'+l+'</span><span aria-hidden="true">Suscribirme →</span></a>').join('')+'</div></section>'+
 '<section class="sec"><p class="kicker">EN GOOGLE CALENDAR</p><p class="txt">En la compu: Google Calendar → "Otros calendarios" → "+" → "Desde URL", y pegá esta dirección:</p><p class="note" style="font-size:15px;color:var(--ink);overflow-wrap:anywhere">https://'+base+'/calendario.ics</p><button class="btn" id="cp" style="margin-top:10px">Copiar dirección</button></section>'+
 '<section class="sec"><p class="kicker">DE A UNA</p><p class="txt">Cada función tiene su botón "+ calendario" para agregarla sola.</p></section>'+footer();
@@ -231,7 +239,7 @@ window.scrollTo(0,0);
 const cp=app.querySelector('#cp');cp.onclick=async()=>{try{await navigator.clipboard.writeText('https://'+base+'/calendario.ics');cp.textContent='Copiada'}catch(e){cp.textContent='Copiala a mano'}};
 }
 function sumar(){
-app.innerHTML='<a class="back" href="#">← Volver a la agenda</a><h1>Sumá tu función</h1><p class="lede">Para cineclubes, centros culturales y quien proyecte gratis o a la gorra.</p><form class="f" id="sf" novalidate><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+app.innerHTML='<a class="back" href="#">← Volver a la agenda</a><h1>'+esc(T.sumar.titulo)+'</h1><p class="lede">'+esc(T.sumar.bajada)+'</p><form class="f" id="sf" novalidate><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">'+
 '<label>Nombre del espacio *<input id="s-espacio" autocomplete="organization"></label>'+
 '<label>Contacto (correo o Instagram) *<input id="s-contacto"></label>'+
 '<label>Película *<input id="s-pelicula"></label>'+
@@ -251,13 +259,21 @@ const miss=Object.keys(req).filter(k=>!g(k));if(miss.length){er.textContent='Fal
 const u=g('link');if(u&&!/^https?:\/\//.test(u)){er.textContent='El link tiene que empezar con https://';return}
 const btn=fm.querySelector('button.btn');btn.disabled=true;btn.textContent='Enviando…';
 const data={};['espacio','contacto','pelicula','direccion_pelicula','fecha','hora','lugar','entrada','link','notas'].forEach(k=>data[k]=g(k));data['bot-field']=fm.querySelector('[name=bot-field]').value;
-try{await post('sumar-funcion',data);fm.hidden=true;const ok=app.querySelector('#s-ok');ok.className='ok-msg';ok.textContent='Recibido. La revisamos y, si está todo bien, aparece en la agenda en unos días.'}
+try{await post('sumar-funcion',data);fm.hidden=true;const ok=app.querySelector('#s-ok');ok.className='ok-msg';ok.textContent=T.sumar.exito}
 catch(x){btn.disabled=false;btn.textContent='Enviar función';er.textContent='No se pudo enviar. Probá de nuevo o escribinos a '+CONTACTO+'.'}};
 }
-function render(){const h=location.hash.slice(1);if(h.startsWith('f-'))detalle(h.slice(2));else if(h==='sedes')sedes();else if(h==='sumar')sumar();else if(h==='calendario')calendario();else agenda()}
+function render(){const h=location.hash.slice(1);if(h.startsWith('f-'))detalle(h.slice(2));else if(h==='sedes'&&ON('sedes'))sedes();else if(h==='sumar'&&ON('sumar'))sumar();else if(h==='calendario'&&ON('calendarios'))calendario();else agenda()}
 window.addEventListener('hashchange',render);
-Promise.all(['funciones','sedes','elegidas'].map(n=>fetch('/data/'+n+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(n);return r.json()})))
-.then(([f,s,e])=>{F=Array.isArray(f)?f:[];SEDES=s||{};PICK=e||{};render()})
+const slug=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'funcion';
+const sitioP=fetch('/data/sitio.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+Promise.all([...['funciones','sedes','elegidas'].map(n=>fetch('/data/'+n+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(n);return r.json()})),sitioP])
+.then(([f,s,e,si])=>{
+T=merge(DEF,si||{});CONTACTO=T.contacto||DEF.contacto;IG=String(T.instagram||DEF.instagram).replace(/^@/,'');
+F=(Array.isArray(f)?f:[]).filter(x=>x&&!x.oculta&&x.fecha&&x.titulo).map(x=>({...x,fecha:String(x.fecha).slice(0,10),id:x.id||slug(x.titulo)+'-'+String(x.fecha).slice(5,10).replace('-','')}));
+SEDES=Array.isArray(s)?Object.fromEntries(s.filter(x=>x&&x.id).map(x=>[x.id,x])):(s||{});
+PICK=Array.isArray(e)?Object.fromEntries(e.filter(x=>x&&x.fecha&&x.funcion).map(x=>[String(x.fecha).slice(0,10),[x.funcion,x.texto||'']])):(e||{});
+const m=document.getElementById('menu');if(m)m.innerHTML=[ON('sedes')&&'<a class="opt" href="#sedes">Sedes</a>',ON('calendarios')&&'<a class="opt" href="#calendario">Calendario</a>',ON('sumar')&&'<a href="#sumar">Sumá tu función</a>'].filter(Boolean).join('');
+render()})
 .catch(()=>{app.innerHTML='<p class="lede" style="padding:40px 0">No se pudo cargar la cartelera. Recargá la página en un rato.</p>'});
 }
 </script>

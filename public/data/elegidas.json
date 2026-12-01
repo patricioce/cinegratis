@@ -1,78 +1,116 @@
-{
- "2026-11-28": [
-  "alas-deseo-1128",
-  "Ángeles que escuchan lo que piensa una ciudad entera, en una sala municipal de Olivos."
- ],
- "2026-11-29": [
-  "huye-dia-1129",
-  "Un viejo profesor viaja a recibir un homenaje y se le cruza toda su vida. Bergman un domingo a las siete."
- ],
- "2026-11-30": [
-  "florida-1130",
-  "Lunes. Casi todo cerrado, salvo una oficina del centro donde alguien prende el proyector a las ocho."
- ],
- "2026-12-01": [
-  "nanawa-1201",
-  "Empieza un ciclo de películas dirigidas por mujeres en Villa Urquiza. Reservá en la web del centro cultural."
- ],
- "2026-12-02": [
-  "florida-1202",
-  "Miércoles de cineclub: no se sabe qué película va hasta que la anuncian en el grupo. Ese es el juego."
- ],
- "2026-12-03": [
-  "noche-1203",
-  "Un proyectorista se muda a un cine que van a cerrar. Una película sobre lo mismo que hace esta agenda."
- ],
- "2026-12-04": [
-  "fitzcarraldo-1204",
-  "Un barco cruzando una montaña. El Cine York arranca su fin de semana Herzog con la imagen más loca del ciclo."
- ],
- "2026-12-05": [
-  "rodrigo-d-1205",
-  "Medellín, punk y una juventud sin salida. Gaviria filmó con chicos de los barrios y nunca se olvidó."
- ],
- "2026-12-06": [
-  "guemes-1206",
-  "Torre Nilsson en 35 mm, en el Museo del Cine, para cerrar la Semana de Cine Latinoamericano. Cine grande y gratis."
- ],
- "2026-12-09": [
-  "despabilate-1209",
-  "Subiela en 35 mm: amigos que se reencuentran veinticinco años después, en la noche de un miércoles."
- ],
- "2026-12-10": [
-  "hornos-1210",
-  "Cuatro horas que cambiaron el cine político. Gratis y en sala, como se vio por primera vez: entre muchos."
- ],
- "2026-12-11": [
-  "nube-1211",
-  "Una Buenos Aires donde no para de llover y un teatro que no quiere cerrar. Solanas en 35 mm."
- ],
- "2026-12-12": [
-  "viaje-1212",
-  "De Ushuaia al norte en bicicleta: Solanas atraviesa el continente con humor y bronca."
- ],
- "2026-12-13": [
-  "castillo-1213",
-  "Miyazaki para el domingo en familia: un castillo que camina y una chica que se anima a todo."
- ],
- "2026-12-16": [
-  "invierno-1216",
-  "Jazmín López, con su corto en 35 mm antes de la película. Doble programa en Olivos."
- ],
- "2026-12-17": [
-  "memoria-1217",
-  "Un fotógrafo que perdió las ganas de mirar. Cine argentino nuevo en el York."
- ],
- "2026-12-18": [
-  "vencedores-1218",
-  "Qué quedó de Malvinas en los que volvieron. Un documental para ver y conversar a la salida."
- ],
- "2026-12-19": [
-  "tren-fluvial-1219",
-  "Un chico de nueve años que sueña con el malambo. Cine argentino chico y enorme."
- ],
- "2026-12-20": [
-  "harry-sally-1220",
-  "Para cerrar el año del York con la pregunta de siempre: ¿se puede ser amigos?"
- ]
-}
+[
+ {
+  "fecha": "2026-11-28",
+  "funcion": "alas-deseo-1128",
+  "texto": "Ángeles que escuchan lo que piensa una ciudad entera, en una sala municipal de Olivos.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-11-29",
+  "funcion": "huye-dia-1129",
+  "texto": "Un viejo profesor viaja a recibir un homenaje y se le cruza toda su vida. Bergman un domingo a las siete.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-11-30",
+  "funcion": "florida-1130",
+  "texto": "Lunes. Casi todo cerrado, salvo una oficina del centro donde alguien prende el proyector a las ocho.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-01",
+  "funcion": "nanawa-1201",
+  "texto": "Empieza un ciclo de películas dirigidas por mujeres en Villa Urquiza. Reservá en la web del centro cultural.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-02",
+  "funcion": "florida-1202",
+  "texto": "Miércoles de cineclub: no se sabe qué película va hasta que la anuncian en el grupo. Ese es el juego.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-03",
+  "funcion": "noche-1203",
+  "texto": "Un proyectorista se muda a un cine que van a cerrar. Una película sobre lo mismo que hace esta agenda.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-04",
+  "funcion": "fitzcarraldo-1204",
+  "texto": "Un barco cruzando una montaña. El Cine York arranca su fin de semana Herzog con la imagen más loca del ciclo.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-05",
+  "funcion": "rodrigo-d-1205",
+  "texto": "Medellín, punk y una juventud sin salida. Gaviria filmó con chicos de los barrios y nunca se olvidó.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-06",
+  "funcion": "guemes-1206",
+  "texto": "Torre Nilsson en 35 mm, en el Museo del Cine, para cerrar la Semana de Cine Latinoamericano. Cine grande y gratis.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-09",
+  "funcion": "despabilate-1209",
+  "texto": "Subiela en 35 mm: amigos que se reencuentran veinticinco años después, en la noche de un miércoles.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-10",
+  "funcion": "hornos-1210",
+  "texto": "Cuatro horas que cambiaron el cine político. Gratis y en sala, como se vio por primera vez: entre muchos.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-11",
+  "funcion": "nube-1211",
+  "texto": "Una Buenos Aires donde no para de llover y un teatro que no quiere cerrar. Solanas en 35 mm.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-12",
+  "funcion": "viaje-1212",
+  "texto": "De Ushuaia al norte en bicicleta: Solanas atraviesa el continente con humor y bronca.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-13",
+  "funcion": "castillo-1213",
+  "texto": "Miyazaki para el domingo en familia: un castillo que camina y una chica que se anima a todo.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-16",
+  "funcion": "invierno-1216",
+  "texto": "Jazmín López, con su corto en 35 mm antes de la película. Doble programa en Olivos.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-17",
+  "funcion": "memoria-1217",
+  "texto": "Un fotógrafo que perdió las ganas de mirar. Cine argentino nuevo en el York.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-18",
+  "funcion": "vencedores-1218",
+  "texto": "Qué quedó de Malvinas en los que volvieron. Un documental para ver y conversar a la salida.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-19",
+  "funcion": "tren-fluvial-1219",
+  "texto": "Un chico de nueve años que sueña con el malambo. Cine argentino chico y enorme.",
+  "fijada": false
+ },
+ {
+  "fecha": "2026-12-20",
+  "funcion": "harry-sally-1220",
+  "texto": "Para cerrar el año del York con la pregunta de siempre: ¿se puede ser amigos?",
+  "fijada": false
+ }
+]

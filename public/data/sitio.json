@@ -1,0 +1,46 @@
+{
+ "contacto": "hola@cinegratis.com.ar",
+ "instagram": "cinegratisok",
+ "aviso": {
+  "activo": false,
+  "texto": "",
+  "link": "",
+  "hasta": ""
+ },
+ "mostrar": {
+  "elegida": true,
+  "newsletter": true,
+  "sumar": true,
+  "calendarios": true,
+  "sedes": true,
+  "aviso_cambio": true,
+  "fotos": true,
+  "trailers": true
+ },
+ "automatico": {
+  "fotos_tmdb": true
+ },
+ "portada": {
+  "bajada": "En la ciudad y el conurbano, de la siesta a la noche.",
+  "vacio": "Nada con esos filtros. Probá con otra zona, con cualquier entrada o mirá la semana."
+ },
+ "newsletter": {
+  "titulo": "Lo gratis de la semana, en tu correo",
+  "texto": "Una carta corta con las funciones que vienen y la elegida de cada día.",
+  "boton": "Suscribirme",
+  "exito": "Listo. Cada jueves te llega lo gratis de la semana."
+ },
+ "sumar": {
+  "titulo": "Sumá tu función",
+  "bajada": "Para cineclubes, centros culturales y quien proyecte gratis o a la gorra.",
+  "exito": "Recibido. La revisamos y, si está todo bien, aparece en la agenda en unos días."
+ },
+ "calendario": {
+  "titulo": "Todo esto en tu calendario",
+  "bajada": "Suscribite una vez y las funciones aparecen solas en tu calendario, y se actualizan cada semana."
+ },
+ "pie": {
+  "texto": "cinegratis.com.ar · Todo el cine gratis de Buenos Aires y el conurbano. Antes de ir, confirmá con cada sede: los horarios pueden cambiar.",
+  "creditos": "Afiches y fotogramas: de las sedes, de las distribuidoras y de The Movie Database (TMDB). Este sitio usa la API de TMDB, pero no está avalado ni certificado por TMDB."
+ }
+}

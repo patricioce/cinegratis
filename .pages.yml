@@ -1,0 +1,489 @@
+# Panel de control de CINE GRATIS (Pages CMS: https://app.pagescms.org)
+# Generado por scripts/panel.py. Para sumar sedes a la lista desplegable,
+# editá public/data/sedes.json y corré: python3 scripts/panel.py
+{
+  "content": [
+    {
+      "name": "sitio",
+      "label": "Textos y secciones",
+      "type": "file",
+      "path": "public/data/sitio.json",
+      "fields": [
+        {
+          "name": "contacto",
+          "label": "Correo de contacto",
+          "type": "string"
+        },
+        {
+          "name": "instagram",
+          "label": "Usuario de Instagram (sin @)",
+          "type": "string"
+        },
+        {
+          "name": "aviso",
+          "label": "Aviso destacado arriba de todo",
+          "type": "object",
+          "fields": [
+            {
+              "name": "activo",
+              "label": "Mostrar el aviso",
+              "type": "boolean"
+            },
+            {
+              "name": "texto",
+              "label": "Texto del aviso",
+              "type": "text",
+              "description": "Una o dos oraciones. Ej.: Esta semana no hay funciones en el Borges por obras."
+            },
+            {
+              "name": "link",
+              "label": "Link para más info (opcional)",
+              "type": "string",
+              "description": "Tiene que empezar con https://"
+            },
+            {
+              "name": "hasta",
+              "label": "Mostrar hasta (opcional)",
+              "type": "date",
+              "default": "",
+              "options": {
+                "format": "yyyy-MM-dd"
+              },
+              "description": "El aviso se apaga solo después de esta fecha."
+            }
+          ]
+        },
+        {
+          "name": "mostrar",
+          "label": "Secciones (prender y apagar)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "elegida",
+              "label": "La elegida del día",
+              "type": "boolean"
+            },
+            {
+              "name": "newsletter",
+              "label": "Recuadro de suscripción a la newsletter",
+              "type": "boolean"
+            },
+            {
+              "name": "sumar",
+              "label": "Formulario \"Sumá tu función\"",
+              "type": "boolean"
+            },
+            {
+              "name": "calendarios",
+              "label": "Calendarios y botones \"+ calendario\"",
+              "type": "boolean"
+            },
+            {
+              "name": "sedes",
+              "label": "Página de sedes",
+              "type": "boolean"
+            },
+            {
+              "name": "aviso_cambio",
+              "label": "Formulario \"¿Algo cambió?\" en cada película",
+              "type": "boolean"
+            },
+            {
+              "name": "fotos",
+              "label": "Fotos y miniaturas",
+              "type": "boolean"
+            },
+            {
+              "name": "trailers",
+              "label": "Tráileres",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "name": "automatico",
+          "label": "Automatismos",
+          "type": "object",
+          "fields": [
+            {
+              "name": "fotos_tmdb",
+              "label": "Buscar fotos y tráileres en TMDB al publicar",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "name": "portada",
+          "label": "Portada",
+          "type": "object",
+          "fields": [
+            {
+              "name": "bajada",
+              "label": "Bajada debajo del título",
+              "type": "string"
+            },
+            {
+              "name": "vacio",
+              "label": "Mensaje cuando no hay funciones con los filtros elegidos",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "newsletter",
+          "label": "Newsletter",
+          "type": "object",
+          "fields": [
+            {
+              "name": "titulo",
+              "label": "Título",
+              "type": "string"
+            },
+            {
+              "name": "texto",
+              "label": "Texto",
+              "type": "text"
+            },
+            {
+              "name": "boton",
+              "label": "Texto del botón",
+              "type": "string"
+            },
+            {
+              "name": "exito",
+              "label": "Mensaje al suscribirse",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "sumar",
+          "label": "Sumá tu función",
+          "type": "object",
+          "fields": [
+            {
+              "name": "titulo",
+              "label": "Título",
+              "type": "string"
+            },
+            {
+              "name": "bajada",
+              "label": "Bajada",
+              "type": "text"
+            },
+            {
+              "name": "exito",
+              "label": "Mensaje al enviar",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "calendario",
+          "label": "Página de calendarios",
+          "type": "object",
+          "fields": [
+            {
+              "name": "titulo",
+              "label": "Título",
+              "type": "string"
+            },
+            {
+              "name": "bajada",
+              "label": "Bajada",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "pie",
+          "label": "Pie de página",
+          "type": "object",
+          "fields": [
+            {
+              "name": "texto",
+              "label": "Texto",
+              "type": "text"
+            },
+            {
+              "name": "creditos",
+              "label": "Créditos de imágenes",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "funciones",
+      "label": "Funciones",
+      "type": "file",
+      "path": "public/data/funciones.json",
+      "list": true,
+      "fields": [
+        {
+          "name": "fecha",
+          "label": "Fecha",
+          "type": "date",
+          "required": true,
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "hora",
+          "label": "Hora",
+          "type": "string",
+          "description": "Formato 18:30. Vacío si la sede no la anunció."
+        },
+        {
+          "name": "titulo",
+          "label": "Película",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "director",
+          "label": "Dirección",
+          "type": "string"
+        },
+        {
+          "name": "extra",
+          "label": "Datos extra",
+          "type": "string",
+          "description": "Año · país · duración · formato. Ej.: 1970 · Italia · 35 mm"
+        },
+        {
+          "name": "ciclo",
+          "label": "Ciclo o festival",
+          "type": "string"
+        },
+        {
+          "name": "sede",
+          "label": "Sede",
+          "type": "select",
+          "required": true,
+          "description": "Si la sede no está en la lista, agregala primero en \"Sedes\".",
+          "options": {
+            "values": [
+              {
+                "value": "bcn",
+                "label": "Biblioteca del Congreso (Auditorio Leonardo Favio)"
+              },
+              {
+                "value": "bicentenario",
+                "label": "Casa Nacional del Bicentenario"
+              },
+              {
+                "value": "cc25",
+                "label": "Centro Cultural 25 de Mayo"
+              },
+              {
+                "value": "borges",
+                "label": "Centro Cultural Borges"
+              },
+              {
+                "value": "munro",
+                "label": "Centro Cultural Munro"
+              },
+              {
+                "value": "recoleta",
+                "label": "Centro Cultural Recoleta"
+              },
+              {
+                "value": "york",
+                "label": "Cine York"
+              },
+              {
+                "value": "florida",
+                "label": "Cineclub Florida"
+              },
+              {
+                "value": "manzana",
+                "label": "Manzana de las Luces (Sala de Representantes)"
+              },
+              {
+                "value": "sarmiento",
+                "label": "Museo Histórico Sarmiento"
+              },
+              {
+                "value": "museocine",
+                "label": "Museo del Cine Pablo Ducrós Hicken"
+              },
+              {
+                "value": "pl",
+                "label": "Palacio Libertad"
+              },
+              {
+                "value": "lugones",
+                "label": "Sala Leopoldo Lugones (Teatro San Martín)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "entrada",
+          "label": "Entrada",
+          "type": "select",
+          "required": true,
+          "options": {
+            "values": [
+              {
+                "value": "libre",
+                "label": "Entrada libre"
+              },
+              {
+                "value": "reserva",
+                "label": "Con reserva"
+              },
+              {
+                "value": "retiro",
+                "label": "Retirar entrada"
+              },
+              {
+                "value": "gorra",
+                "label": "A la gorra"
+              }
+            ]
+          }
+        },
+        {
+          "name": "sinopsis",
+          "label": "Sinopsis",
+          "type": "text",
+          "description": "Una o dos oraciones propias, sin copiar."
+        },
+        {
+          "name": "fuente",
+          "label": "Fuente (link)",
+          "type": "string"
+        },
+        {
+          "name": "foto",
+          "label": "Foto (link)",
+          "type": "string",
+          "description": "Vacío: el sitio la busca solo en TMDB al publicar."
+        },
+        {
+          "name": "credito_foto",
+          "label": "Crédito de la foto",
+          "type": "string"
+        },
+        {
+          "name": "trailer",
+          "label": "Tráiler (link de YouTube o Vimeo)",
+          "type": "string"
+        },
+        {
+          "name": "oculta",
+          "label": "Ocultar del sitio",
+          "type": "boolean",
+          "description": "La función queda guardada pero no se muestra."
+        },
+        {
+          "name": "manual",
+          "label": "Editada a mano",
+          "type": "boolean",
+          "description": "La revisión automática de los jueves no la toca ni la vuelve a mostrar."
+        },
+        {
+          "name": "id",
+          "label": "Código",
+          "type": "string",
+          "description": "Se usa en el link de la película (cinegratis.com.ar/#f-CÓDIGO). Si lo dejás vacío se arma solo. No lo cambies en funciones ya publicadas."
+        }
+      ]
+    },
+    {
+      "name": "elegidas",
+      "label": "La elegida del día",
+      "type": "file",
+      "path": "public/data/elegidas.json",
+      "list": true,
+      "fields": [
+        {
+          "name": "fecha",
+          "label": "Día",
+          "type": "date",
+          "required": true,
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "funcion",
+          "label": "Código de la función",
+          "type": "string",
+          "required": true,
+          "description": "El código está en el link de la película: cinegratis.com.ar/#f-CÓDIGO"
+        },
+        {
+          "name": "texto",
+          "label": "Texto",
+          "type": "text",
+          "description": "Una o dos oraciones."
+        },
+        {
+          "name": "fijada",
+          "label": "Fijada a mano",
+          "type": "boolean",
+          "description": "La revisión automática no la reemplaza."
+        }
+      ]
+    },
+    {
+      "name": "sedes",
+      "label": "Sedes",
+      "type": "file",
+      "path": "public/data/sedes.json",
+      "list": true,
+      "fields": [
+        {
+          "name": "id",
+          "label": "Código",
+          "type": "string",
+          "required": true,
+          "description": "Corto, sin espacios ni acentos (ej.: bcn). No lo cambies en sedes que ya tienen funciones."
+        },
+        {
+          "name": "n",
+          "label": "Nombre",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "b",
+          "label": "Barrio o localidad",
+          "type": "string"
+        },
+        {
+          "name": "z",
+          "label": "Zona",
+          "type": "select",
+          "required": true,
+          "options": {
+            "values": [
+              "CABA",
+              "Conurbano"
+            ]
+          }
+        },
+        {
+          "name": "d",
+          "label": "Dirección",
+          "type": "string"
+        },
+        {
+          "name": "e",
+          "label": "Cómo es la entrada",
+          "type": "text"
+        },
+        {
+          "name": "u",
+          "label": "Web de la sede",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}

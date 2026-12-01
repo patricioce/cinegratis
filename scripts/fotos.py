@@ -75,6 +75,13 @@ def main():
     if not (TOKEN or KEY):
         print('fotos.py: sin TMDB_TOKEN, no busco imágenes.')
         return
+    try:
+        sitio = json.load(open(os.path.join(ROOT, 'public', 'data', 'sitio.json'), encoding='utf-8'))
+        if not sitio.get('automatico', {}).get('fotos_tmdb', True):
+            print('fotos.py: las fotos automáticas están apagadas en el panel.')
+            return
+    except (OSError, ValueError):
+        pass
     F = json.load(open(PATH, encoding='utf-8'))
     cache, n_foto, n_tr = {}, 0, 0
     for f in F:

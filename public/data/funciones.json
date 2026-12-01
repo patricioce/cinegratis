@@ -13,7 +13,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "pappo-1128",
@@ -29,7 +31,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "mundo-brazos-1128",
@@ -45,7 +49,9 @@
   "fuente": "https://norteenlinea.com/el-mejor-cine-tango-y-mate-diez-dias-de-cultura-en-la-ciudad/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "ivan-hadoum-1128",
@@ -61,7 +67,9 @@
   "fuente": "https://norteenlinea.com/el-mejor-cine-tango-y-mate-diez-dias-de-cultura-en-la-ciudad/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "jockey-1128",
@@ -77,7 +85,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "florida-1128",
@@ -93,7 +103,9 @@
   "fuente": "https://buenosairesherald.com/?p=1086999",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "alas-deseo-1128",
@@ -109,7 +121,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "jaleos-1128",
@@ -125,7 +139,9 @@
   "fuente": "https://norteenlinea.com/el-mejor-cine-tango-y-mate-diez-dias-de-cultura-en-la-ciudad/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "piazzolla-1128",
@@ -141,7 +157,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "grupo-1129-14",
@@ -157,7 +175,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "nino-1129",
@@ -173,7 +193,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "grupo-1129-16",
@@ -189,7 +211,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "coyote-1129",
@@ -205,7 +229,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "acusado-1129",
@@ -221,7 +247,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "host-1129",
@@ -237,7 +265,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "vida-bella-1129",
@@ -253,7 +283,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "subi-1129",
@@ -269,7 +301,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "huye-dia-1129",
@@ -285,7 +319,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "florida-1129",
@@ -301,7 +337,9 @@
   "fuente": "https://buenosairesherald.com/?p=1086999",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "dracula-1129",
@@ -317,7 +355,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "piazzolla-1129",
@@ -333,7 +373,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "birmania-1129",
@@ -349,7 +391,9 @@
   "fuente": "https://norteenlinea.com/el-mejor-cine-tango-y-mate-diez-dias-de-cultura-en-la-ciudad/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "florida-1130",
@@ -365,7 +409,9 @@
   "fuente": "https://buenosairesherald.com/?p=1086999",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "nanawa-1201",
@@ -381,7 +427,9 @@
   "fuente": "https://norteenlinea.com/el-mejor-cine-tango-y-mate-diez-dias-de-cultura-en-la-ciudad/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "estrategia-arana-1201",
@@ -397,7 +445,9 @@
   "fuente": "https://bcn.gob.ar/ciclo-borges-ficciones-y-artificios/la-estrategia-de-la-arana-2",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "florida-1201",
@@ -413,7 +463,9 @@
   "fuente": "https://buenosairesherald.com/?p=1086999",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "florida-1202",
@@ -429,7 +481,9 @@
   "fuente": "https://buenosairesherald.com/?p=1086999",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "hacer-libro-1203",
@@ -445,7 +499,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "one-piece-1203",
@@ -461,7 +517,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "ensayo-vejez-1203",
@@ -477,7 +535,9 @@
   "fuente": "https://bcn.gob.ar/eventos/ensayo-sobre-la-vejez",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "buda-1203",
@@ -493,7 +553,9 @@
   "fuente": "https://norteenlinea.com/el-mejor-cine-tango-y-mate-diez-dias-de-cultura-en-la-ciudad/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "noche-1203",
@@ -509,7 +571,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "mejor-enemigo-1203",
@@ -525,7 +589,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "cobra-verde-1204",
@@ -541,7 +607,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "vida-hilo-1204",
@@ -557,7 +625,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "emi-1204",
@@ -573,7 +643,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "fitzcarraldo-1204",
@@ -589,7 +661,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "gummy-1204",
@@ -605,7 +679,9 @@
   "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "festivalito-1-1205",
@@ -621,7 +697,9 @@
   "fuente": "https://otroscines.com/post/toda-la-programacion-de-la-7a-semana-de-cine-latinoamericano-en-buenos-aires",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "olimpia-1205",
@@ -637,7 +715,9 @@
   "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "woyzeck-1205",
@@ -653,7 +733,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "rodrigo-d-1205",
@@ -669,7 +751,9 @@
   "fuente": "https://otroscines.com/post/toda-la-programacion-de-la-7a-semana-de-cine-latinoamericano-en-buenos-aires",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "dante-1205",
@@ -685,7 +769,9 @@
   "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "circo-1205",
@@ -701,7 +787,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "very-voraz-1205",
@@ -717,7 +805,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "chicas-tristes-1205",
@@ -733,7 +823,9 @@
   "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "nosferatu-1205",
@@ -749,7 +841,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "sanguine-1205",
@@ -765,7 +859,9 @@
   "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "nadador-1206",
@@ -781,7 +877,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "festivalito-2-1206",
@@ -797,7 +895,9 @@
   "fuente": "https://otroscines.com/post/toda-la-programacion-de-la-7a-semana-de-cine-latinoamericano-en-buenos-aires",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "kiki-1206",
@@ -813,7 +913,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "cortos-vl-1-1206",
@@ -829,7 +931,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "sonata-otono-1206",
@@ -845,7 +949,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "hechizo-luna-1206",
@@ -861,7 +967,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "guemes-1206",
@@ -877,7 +985,9 @@
   "fuente": "https://otroscines.com/post/toda-la-programacion-de-la-7a-semana-de-cine-latinoamericano-en-buenos-aires",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "julio-felices-1206",
@@ -893,7 +1003,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "no-salgas-1206",
@@ -909,7 +1021,9 @@
   "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "muchacho-1206",
@@ -925,7 +1039,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "biarritz-cortos-1206",
@@ -941,7 +1057,9 @@
   "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "aguirre-1206",
@@ -957,7 +1075,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "las-hijas-1206",
@@ -973,7 +1093,9 @@
   "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "cuento-latino-1209",
@@ -989,7 +1111,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "despabilate-1209",
@@ -1005,7 +1129,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "hornos-1210",
@@ -1021,7 +1147,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "perfume-1210",
@@ -1037,7 +1165,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "amantes-polar-1210",
@@ -1053,7 +1183,9 @@
   "fuente": "https://bcn.gob.ar/ciclo-borges-ficciones-y-artificios/los-amantes-del-circulo-polar-1",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "nube-1211",
@@ -1069,7 +1201,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "mundos-posibles-1211",
@@ -1085,7 +1219,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "emi-1211",
@@ -1101,7 +1237,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "sur-1211",
@@ -1117,7 +1255,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "tres-deriva-1212",
@@ -1133,7 +1273,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "mundos-posibles-1212",
@@ -1149,7 +1291,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "circo-1212",
@@ -1165,7 +1309,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "viaje-1212",
@@ -1181,7 +1327,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "rutas-febrero-1213",
@@ -1197,7 +1345,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "castillo-1213",
@@ -1213,7 +1363,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "cortos-vl-2-1213",
@@ -1229,7 +1381,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "verano-monica-1213",
@@ -1245,7 +1399,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "cuatro-bodas-1213",
@@ -1261,7 +1417,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "nadador-1213",
@@ -1277,7 +1435,9 @@
   "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "estacion-zombie-1213",
@@ -1293,7 +1453,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "beastie-1213",
@@ -1309,7 +1471,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "invierno-1216",
@@ -1325,7 +1489,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "leones-1216",
@@ -1341,7 +1507,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "memoria-1217",
@@ -1357,7 +1525,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "orgullo-1217",
@@ -1373,7 +1543,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "machado-1217",
@@ -1389,7 +1561,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "vencedores-1218",
@@ -1405,7 +1579,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "modelo73-1218",
@@ -1421,7 +1597,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "pin-fartie-1219",
@@ -1437,7 +1615,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "tren-fluvial-1219",
@@ -1453,7 +1633,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "toy-story-1220",
@@ -1469,7 +1651,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "harry-sally-1220",
@@ -1485,7 +1669,9 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  },
  {
   "id": "godzilla-1220",
@@ -1501,6 +1687,8 @@
   "fuente": "https://lumiton.ar/agenda-presencial/",
   "foto": "",
   "credito_foto": "",
-  "trailer": ""
+  "trailer": "",
+  "oculta": false,
+  "manual": false
  }
 ]

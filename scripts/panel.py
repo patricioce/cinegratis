@@ -1,0 +1,136 @@
+"""Genera .pages.yml, la configuración del panel de control (Pages CMS).
+
+Correlo cada vez que se agregue una sede a public/data/sedes.json, para que
+aparezca en la lista desplegable de sedes del panel:
+
+    python3 scripts/panel.py
+
+El archivo se escribe en JSON, que también es YAML válido.
+"""
+import json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SEDES = json.load(open(os.path.join(ROOT, 'public', 'data', 'sedes.json'), encoding='utf-8'))
+if isinstance(SEDES, dict):
+    SEDES = [dict(id=k, **v) for k, v in SEDES.items()]
+
+
+def F(name, label, type_='string', **kw):
+    d = {'name': name, 'label': label, 'type': type_}
+    d.update(kw)
+    return d
+
+
+def B(name, label, **kw):
+    return F(name, label, 'boolean', **kw)
+
+
+def obj(name, label, fields):
+    return {'name': name, 'label': label, 'type': 'object', 'fields': fields}
+
+
+DATE = {'format': 'yyyy-MM-dd'}
+
+sitio = {
+    'name': 'sitio', 'label': 'Textos y secciones', 'type': 'file', 'path': 'public/data/sitio.json',
+    'fields': [
+        F('contacto', 'Correo de contacto'),
+        F('instagram', 'Usuario de Instagram (sin @)'),
+        obj('aviso', 'Aviso destacado arriba de todo', [
+            B('activo', 'Mostrar el aviso'),
+            F('texto', 'Texto del aviso', 'text', description='Una o dos oraciones. Ej.: Esta semana no hay funciones en el Borges por obras.'),
+            F('link', 'Link para más info (opcional)', description='Tiene que empezar con https://'),
+            F('hasta', 'Mostrar hasta (opcional)', 'date', default='', options=DATE,
+              description='El aviso se apaga solo después de esta fecha.'),
+        ]),
+        obj('mostrar', 'Secciones (prender y apagar)', [
+            B('elegida', 'La elegida del día'),
+            B('newsletter', 'Recuadro de suscripción a la newsletter'),
+            B('sumar', 'Formulario "Sumá tu función"'),
+            B('calendarios', 'Calendarios y botones "+ calendario"'),
+            B('sedes', 'Página de sedes'),
+            B('aviso_cambio', 'Formulario "¿Algo cambió?" en cada película'),
+            B('fotos', 'Fotos y miniaturas'),
+            B('trailers', 'Tráileres'),
+        ]),
+        obj('automatico', 'Automatismos', [
+            B('fotos_tmdb', 'Buscar fotos y tráileres en TMDB al publicar'),
+        ]),
+        obj('portada', 'Portada', [
+            F('bajada', 'Bajada debajo del título'),
+            F('vacio', 'Mensaje cuando no hay funciones con los filtros elegidos', 'text'),
+        ]),
+        obj('newsletter', 'Newsletter', [
+            F('titulo', 'Título'), F('texto', 'Texto', 'text'),
+            F('boton', 'Texto del botón'), F('exito', 'Mensaje al suscribirse'),
+        ]),
+        obj('sumar', 'Sumá tu función', [
+            F('titulo', 'Título'), F('bajada', 'Bajada', 'text'), F('exito', 'Mensaje al enviar', 'text'),
+        ]),
+        obj('calendario', 'Página de calendarios', [
+            F('titulo', 'Título'), F('bajada', 'Bajada', 'text'),
+        ]),
+        obj('pie', 'Pie de página', [
+            F('texto', 'Texto', 'text'), F('creditos', 'Créditos de imágenes', 'text'),
+        ]),
+    ],
+}
+
+funciones = {
+    'name': 'funciones', 'label': 'Funciones', 'type': 'file', 'path': 'public/data/funciones.json', 'list': True,
+    'fields': [
+        F('fecha', 'Fecha', 'date', required=True, options=DATE),
+        F('hora', 'Hora', description='Formato 18:30. Vacío si la sede no la anunció.'),
+        F('titulo', 'Película', required=True),
+        F('director', 'Dirección'),
+        F('extra', 'Datos extra', description='Año · país · duración · formato. Ej.: 1970 · Italia · 35 mm'),
+        F('ciclo', 'Ciclo o festival'),
+        F('sede', 'Sede', 'select', required=True,
+          description='Si la sede no está en la lista, agregala primero en "Sedes".',
+          options={'values': [{'value': s['id'], 'label': s['n']} for s in sorted(SEDES, key=lambda s: s['n'])]}),
+        F('entrada', 'Entrada', 'select', required=True, options={'values': [
+            {'value': 'libre', 'label': 'Entrada libre'}, {'value': 'reserva', 'label': 'Con reserva'},
+            {'value': 'retiro', 'label': 'Retirar entrada'}, {'value': 'gorra', 'label': 'A la gorra'}]}),
+        F('sinopsis', 'Sinopsis', 'text', description='Una o dos oraciones propias, sin copiar.'),
+        F('fuente', 'Fuente (link)'),
+        F('foto', 'Foto (link)', description='Vacío: el sitio la busca solo en TMDB al publicar.'),
+        F('credito_foto', 'Crédito de la foto'),
+        F('trailer', 'Tráiler (link de YouTube o Vimeo)'),
+        B('oculta', 'Ocultar del sitio', description='La función queda guardada pero no se muestra.'),
+        B('manual', 'Editada a mano', description='La revisión automática de los jueves no la toca ni la vuelve a mostrar.'),
+        F('id', 'Código', description='Se usa en el link de la película (cinegratis.com.ar/#f-CÓDIGO). '
+          'Si lo dejás vacío se arma solo. No lo cambies en funciones ya publicadas.'),
+    ],
+}
+
+elegidas = {
+    'name': 'elegidas', 'label': 'La elegida del día', 'type': 'file', 'path': 'public/data/elegidas.json', 'list': True,
+    'fields': [
+        F('fecha', 'Día', 'date', required=True, options=DATE),
+        F('funcion', 'Código de la función', required=True,
+          description='El código está en el link de la película: cinegratis.com.ar/#f-CÓDIGO'),
+        F('texto', 'Texto', 'text', description='Una o dos oraciones.'),
+        B('fijada', 'Fijada a mano', description='La revisión automática no la reemplaza.'),
+    ],
+}
+
+sedes = {
+    'name': 'sedes', 'label': 'Sedes', 'type': 'file', 'path': 'public/data/sedes.json', 'list': True,
+    'fields': [
+        F('id', 'Código', required=True,
+          description='Corto, sin espacios ni acentos (ej.: bcn). No lo cambies en sedes que ya tienen funciones.'),
+        F('n', 'Nombre', required=True),
+        F('b', 'Barrio o localidad'),
+        F('z', 'Zona', 'select', required=True, options={'values': ['CABA', 'Conurbano']}),
+        F('d', 'Dirección'),
+        F('e', 'Cómo es la entrada', 'text'),
+        F('u', 'Web de la sede'),
+    ],
+}
+
+conf = {'content': [sitio, funciones, elegidas, sedes]}
+head = ('# Panel de control de CINE GRATIS (Pages CMS: https://app.pagescms.org)\n'
+        '# Generado por scripts/panel.py. Para sumar sedes a la lista desplegable,\n'
+        '# editá public/data/sedes.json y corré: python3 scripts/panel.py\n')
+open(os.path.join(ROOT, '.pages.yml'), 'w', encoding='utf-8').write(head + json.dumps(conf, ensure_ascii=False, indent=2) + '\n')
+print('.pages.yml generado con %d sedes' % len(SEDES))

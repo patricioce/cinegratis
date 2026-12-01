@@ -14,3 +14,12 @@ Los jueves, la tarea programada de Claude revisa las fuentes, actualiza la plani
 
 ## Formularios
 Netlify Forms: `sumar-funcion` (sedes), `newsletter` (suscripciones, hasta pasarlas a Brevo) y `aviso-cambio` (correcciones). Se ven en Netlify → Forms.
+
+## Panel de control
+
+El sitio se edita desde Pages CMS (https://app.pagescms.org, entrando con GitHub). La configuración está en `.pages.yml`, que se genera con `python3 scripts/panel.py` (correrlo cada vez que se agrega una sede).
+
+- `public/data/sitio.json`: textos, aviso destacado e interruptores de cada sección.
+- `public/data/funciones.json`: lista de funciones. `oculta: true` la saca del sitio; `manual: true` hace que la revisión automática no la toque.
+- `public/data/elegidas.json`: lista de elegidas (`fecha`, `funcion`, `texto`, `fijada`).
+- `public/data/sedes.json`: lista de sedes (`id`, `n`, `b`, `z`, `d`, `e`, `u`).
