@@ -67,7 +67,7 @@
     "d": "Juan Bautista Alberdi 895, Olivos",
     "e": "Entrada no arancelada, por orden de llegada.",
     "u": "https://lumiton.ar/agenda-presencial/",
-    "oculta": true
+    "oculta": false
   },
   {
     "id": "florida",
@@ -77,7 +77,7 @@
     "d": "La dirección se pasa por WhatsApp",
     "e": "Entrada libre. Funciones todos los días a las 20 (salvo durante festivales).",
     "u": "https://buenosairesherald.com/?p=1086999",
-    "oculta": false
+    "oculta": true
   },
   {
     "id": "manzana",
