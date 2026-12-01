@@ -70,5 +70,37 @@
   "d": "Av. Agustín R. Caffarena 51",
   "e": "Entrada libre y gratuita; las entradas se retiran minutos antes.",
   "u": "https://buenosaires.gob.ar/museodelcine"
+ },
+ "bcn": {
+  "n": "Biblioteca del Congreso (Auditorio Leonardo Favio)",
+  "b": "Congreso",
+  "z": "CABA",
+  "d": "Alsina 1835",
+  "e": "Gratis, con reserva previa. Hay que llevar DNI o pasaporte.",
+  "u": "https://bcn.gob.ar/agenda/cine"
+ },
+ "bicentenario": {
+  "n": "Casa Nacional del Bicentenario",
+  "b": "Recoleta",
+  "z": "CABA",
+  "d": "Riobamba 985",
+  "e": "Gratis, sin reserva, por orden de llegada hasta llenar la sala.",
+  "u": "https://www.argentina.gob.ar/noticias/cine-en-diciembre"
+ },
+ "manzana": {
+  "n": "Manzana de las Luces (Sala de Representantes)",
+  "b": "Monserrat",
+  "z": "CABA",
+  "d": "Perú 272",
+  "e": "Gratis, por orden de llegada hasta llenar la sala.",
+  "u": "https://www.argentina.gob.ar/noticias/cine-en-diciembre"
+ },
+ "lugones": {
+  "n": "Sala Leopoldo Lugones (Teatro San Martín)",
+  "b": "Centro",
+  "z": "CABA",
+  "d": "Av. Corrientes 1530",
+  "e": "Según el ciclo. En las funciones gratuitas, las entradas se retiran en boletería desde dos horas antes.",
+  "u": "https://complejoteatral.gob.ar"
  }
 }

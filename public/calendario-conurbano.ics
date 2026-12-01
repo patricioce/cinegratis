@@ -16,7 +16,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:pappo-1128@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261128T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261128T200000
 SUMMARY:Algo ha cambiado: un viaje quijotesco al Pappo’s Blues · CINE 
@@ -28,7 +28,7 @@ URL:https://cinegratis.com.ar/#f-pappo-1128
 END:VEVENT
 BEGIN:VEVENT
 UID:alas-deseo-1128@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261128T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261128T223000
 SUMMARY:Las alas del deseo · CINE GRATIS
@@ -39,7 +39,7 @@ URL:https://cinegratis.com.ar/#f-alas-deseo-1128
 END:VEVENT
 BEGIN:VEVENT
 UID:coyote-1129@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261129T163000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261129T183000
 SUMMARY:Coyote vs. Acme · CINE GRATIS
@@ -50,7 +50,7 @@ URL:https://cinegratis.com.ar/#f-coyote-1129
 END:VEVENT
 BEGIN:VEVENT
 UID:vida-bella-1129@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261129T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261129T200000
 SUMMARY:La vida es bella · CINE GRATIS
@@ -61,7 +61,7 @@ URL:https://cinegratis.com.ar/#f-vida-bella-1129
 END:VEVENT
 BEGIN:VEVENT
 UID:subi-1129@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261129T183000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261129T203000
 SUMMARY:Subí que te llevo · CINE GRATIS
@@ -72,7 +72,7 @@ URL:https://cinegratis.com.ar/#f-subi-1129
 END:VEVENT
 BEGIN:VEVENT
 UID:dracula-1129@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261129T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261129T223000
 SUMMARY:Drácula · CINE GRATIS
@@ -83,7 +83,7 @@ URL:https://cinegratis.com.ar/#f-dracula-1129
 END:VEVENT
 BEGIN:VEVENT
 UID:hacer-libro-1203@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261203T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261203T200000
 SUMMARY:Hacer un libro · CINE GRATIS
@@ -94,7 +94,7 @@ URL:https://cinegratis.com.ar/#f-hacer-libro-1203
 END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-1203@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261203T183000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261203T203000
 SUMMARY:One Piece: la película · CINE GRATIS
@@ -105,7 +105,7 @@ URL:https://cinegratis.com.ar/#f-one-piece-1203
 END:VEVENT
 BEGIN:VEVENT
 UID:mejor-enemigo-1203@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261203T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261203T223000
 SUMMARY:Mi mejor enemigo · CINE GRATIS
@@ -117,7 +117,7 @@ URL:https://cinegratis.com.ar/#f-mejor-enemigo-1203
 END:VEVENT
 BEGIN:VEVENT
 UID:cobra-verde-1204@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261204T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261204T200000
 SUMMARY:Cobra Verde · CINE GRATIS
@@ -129,7 +129,7 @@ URL:https://cinegratis.com.ar/#f-cobra-verde-1204
 END:VEVENT
 BEGIN:VEVENT
 UID:fitzcarraldo-1204@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261204T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261204T223000
 SUMMARY:Fitzcarraldo · CINE GRATIS
@@ -141,7 +141,7 @@ URL:https://cinegratis.com.ar/#f-fitzcarraldo-1204
 END:VEVENT
 BEGIN:VEVENT
 UID:woyzeck-1205@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261205T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261205T200000
 SUMMARY:Woyzeck · CINE GRATIS
@@ -153,7 +153,7 @@ URL:https://cinegratis.com.ar/#f-woyzeck-1205
 END:VEVENT
 BEGIN:VEVENT
 UID:nosferatu-1205@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261205T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261205T223000
 SUMMARY:Nosferatu\, el vampiro · CINE GRATIS
@@ -165,7 +165,7 @@ URL:https://cinegratis.com.ar/#f-nosferatu-1205
 END:VEVENT
 BEGIN:VEVENT
 UID:kiki-1206@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261206T163000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261206T183000
 SUMMARY:Kiki: entregas a domicilio · CINE GRATIS
@@ -176,7 +176,7 @@ URL:https://cinegratis.com.ar/#f-kiki-1206
 END:VEVENT
 BEGIN:VEVENT
 UID:cortos-vl-1-1206@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261206T170000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261206T190000
 SUMMARY:Programa de cortos I · CINE GRATIS
@@ -187,7 +187,7 @@ URL:https://cinegratis.com.ar/#f-cortos-vl-1-1206
 END:VEVENT
 BEGIN:VEVENT
 UID:hechizo-luna-1206@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261206T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261206T200000
 SUMMARY:Hechizo de luna · CINE GRATIS
@@ -198,7 +198,7 @@ URL:https://cinegratis.com.ar/#f-hechizo-luna-1206
 END:VEVENT
 BEGIN:VEVENT
 UID:muchacho-1206@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261206T183000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261206T203000
 SUMMARY:Muchacho · CINE GRATIS
@@ -209,7 +209,7 @@ URL:https://cinegratis.com.ar/#f-muchacho-1206
 END:VEVENT
 BEGIN:VEVENT
 UID:aguirre-1206@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261206T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261206T223000
 SUMMARY:Aguirre\, la ira de Dios · CINE GRATIS
@@ -221,7 +221,7 @@ URL:https://cinegratis.com.ar/#f-aguirre-1206
 END:VEVENT
 BEGIN:VEVENT
 UID:cuento-latino-1209@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261209T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261209T200000
 SUMMARY:Un cuento latinoamericano · CINE GRATIS
@@ -232,7 +232,7 @@ URL:https://cinegratis.com.ar/#f-cuento-latino-1209
 END:VEVENT
 BEGIN:VEVENT
 UID:despabilate-1209@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261209T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261209T223000
 SUMMARY:Despabilate amor · CINE GRATIS
@@ -244,7 +244,7 @@ URL:https://cinegratis.com.ar/#f-despabilate-1209
 END:VEVENT
 BEGIN:VEVENT
 UID:hornos-1210@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261210T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261210T200000
 SUMMARY:La hora de los hornos · CINE GRATIS
@@ -256,7 +256,7 @@ URL:https://cinegratis.com.ar/#f-hornos-1210
 END:VEVENT
 BEGIN:VEVENT
 UID:perfume-1210@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261210T183000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261210T203000
 SUMMARY:Perfume\, una película de María Gabriela Epumer · CINE GRATIS
@@ -267,7 +267,7 @@ URL:https://cinegratis.com.ar/#f-perfume-1210
 END:VEVENT
 BEGIN:VEVENT
 UID:nube-1211@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261211T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261211T200000
 SUMMARY:La nube · CINE GRATIS
@@ -279,7 +279,7 @@ URL:https://cinegratis.com.ar/#f-nube-1211
 END:VEVENT
 BEGIN:VEVENT
 UID:sur-1211@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261211T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261211T223000
 SUMMARY:Sur · CINE GRATIS
@@ -290,7 +290,7 @@ URL:https://cinegratis.com.ar/#f-sur-1211
 END:VEVENT
 BEGIN:VEVENT
 UID:tres-deriva-1212@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261212T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261212T200000
 SUMMARY:Tres en la deriva del acto creativo · CINE GRATIS
@@ -301,7 +301,7 @@ URL:https://cinegratis.com.ar/#f-tres-deriva-1212
 END:VEVENT
 BEGIN:VEVENT
 UID:viaje-1212@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261212T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261212T223000
 SUMMARY:El viaje · CINE GRATIS
@@ -312,7 +312,7 @@ URL:https://cinegratis.com.ar/#f-viaje-1212
 END:VEVENT
 BEGIN:VEVENT
 UID:castillo-1213@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261213T163000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261213T183000
 SUMMARY:El castillo ambulante · CINE GRATIS
@@ -323,7 +323,7 @@ URL:https://cinegratis.com.ar/#f-castillo-1213
 END:VEVENT
 BEGIN:VEVENT
 UID:cortos-vl-2-1213@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261213T170000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261213T190000
 SUMMARY:Programa de cortos II · CINE GRATIS
@@ -334,7 +334,7 @@ URL:https://cinegratis.com.ar/#f-cortos-vl-2-1213
 END:VEVENT
 BEGIN:VEVENT
 UID:cuatro-bodas-1213@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261213T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261213T200000
 SUMMARY:Cuatro bodas y un funeral · CINE GRATIS
@@ -345,7 +345,7 @@ URL:https://cinegratis.com.ar/#f-cuatro-bodas-1213
 END:VEVENT
 BEGIN:VEVENT
 UID:estacion-zombie-1213@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261213T183000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261213T203000
 SUMMARY:Estación zombie · CINE GRATIS
@@ -356,7 +356,7 @@ URL:https://cinegratis.com.ar/#f-estacion-zombie-1213
 END:VEVENT
 BEGIN:VEVENT
 UID:beastie-1213@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261213T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261213T223000
 SUMMARY:Beastie Boys · CINE GRATIS
@@ -367,7 +367,7 @@ URL:https://cinegratis.com.ar/#f-beastie-1213
 END:VEVENT
 BEGIN:VEVENT
 UID:invierno-1216@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261216T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261216T200000
 SUMMARY:Si yo fuera el invierno mismo · CINE GRATIS
@@ -378,7 +378,7 @@ URL:https://cinegratis.com.ar/#f-invierno-1216
 END:VEVENT
 BEGIN:VEVENT
 UID:leones-1216@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261216T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261216T223000
 SUMMARY:Leones · CINE GRATIS
@@ -389,7 +389,7 @@ URL:https://cinegratis.com.ar/#f-leones-1216
 END:VEVENT
 BEGIN:VEVENT
 UID:memoria-1217@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261217T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261217T200000
 SUMMARY:Memoria fotográfica · CINE GRATIS
@@ -400,7 +400,7 @@ URL:https://cinegratis.com.ar/#f-memoria-1217
 END:VEVENT
 BEGIN:VEVENT
 UID:orgullo-1217@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261217T183000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261217T203000
 SUMMARY:Orgullo y prejuicio · CINE GRATIS
@@ -411,7 +411,7 @@ URL:https://cinegratis.com.ar/#f-orgullo-1217
 END:VEVENT
 BEGIN:VEVENT
 UID:machado-1217@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261217T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261217T223000
 SUMMARY:Machado · CINE GRATIS
@@ -422,7 +422,7 @@ URL:https://cinegratis.com.ar/#f-machado-1217
 END:VEVENT
 BEGIN:VEVENT
 UID:vencedores-1218@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261218T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261218T200000
 SUMMARY:Los vencedores · CINE GRATIS
@@ -433,7 +433,7 @@ URL:https://cinegratis.com.ar/#f-vencedores-1218
 END:VEVENT
 BEGIN:VEVENT
 UID:modelo73-1218@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261218T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261218T223000
 SUMMARY:Modelo 73 · CINE GRATIS
@@ -444,7 +444,7 @@ URL:https://cinegratis.com.ar/#f-modelo73-1218
 END:VEVENT
 BEGIN:VEVENT
 UID:pin-fartie-1219@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261219T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261219T200000
 SUMMARY:Pin de fartie · CINE GRATIS
@@ -455,7 +455,7 @@ URL:https://cinegratis.com.ar/#f-pin-fartie-1219
 END:VEVENT
 BEGIN:VEVENT
 UID:tren-fluvial-1219@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261219T203000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261219T223000
 SUMMARY:El tren fluvial · CINE GRATIS
@@ -466,7 +466,7 @@ URL:https://cinegratis.com.ar/#f-tren-fluvial-1219
 END:VEVENT
 BEGIN:VEVENT
 UID:toy-story-1220@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261220T163000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261220T183000
 SUMMARY:Toy Story 5 · CINE GRATIS
@@ -477,7 +477,7 @@ URL:https://cinegratis.com.ar/#f-toy-story-1220
 END:VEVENT
 BEGIN:VEVENT
 UID:harry-sally-1220@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261220T180000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261220T200000
 SUMMARY:Cuando Harry conoció a Sally · CINE GRATIS
@@ -488,7 +488,7 @@ URL:https://cinegratis.com.ar/#f-harry-sally-1220
 END:VEVENT
 BEGIN:VEVENT
 UID:godzilla-1220@cinegratis.com.ar
-DTSTAMP:20261128T142102Z
+DTSTAMP:20261201T142608Z
 DTSTART;TZID=America/Argentina/Buenos_Aires:20261220T183000
 DTEND;TZID=America/Argentina/Buenos_Aires:20261220T203000
 SUMMARY:Godzilla Minus Zero · CINE GRATIS
