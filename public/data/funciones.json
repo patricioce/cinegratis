@@ -321,7 +321,7 @@
     "entrada": "reserva",
     "sinopsis": "Primera película del ciclo de directoras en Villa Urquiza.",
     "fuente": "https://norteenlinea.com/el-mejor-cine-tango-y-mate-diez-dias-de-cultura-en-la-ciudad/",
-    "oculta": true,
+    "oculta": false,
     "manual": false,
     "id": "nanawa-1201"
   },
