@@ -97,6 +97,67 @@
               "name": "trailers",
               "label": "Tráileres",
               "type": "boolean"
+            },
+            {
+              "name": "proyector",
+              "label": "Efecto del proyector y modo oscuro",
+              "type": "boolean",
+              "description": "Apagado: la web queda siempre en la versión clara, sin haz de luz."
+            },
+            {
+              "name": "cola",
+              "label": "Cuenta regresiva al entrar (una vez por día)",
+              "type": "boolean"
+            },
+            {
+              "name": "en_vivo",
+              "label": "Estados en vivo: \"Proyectando ahora\", \"en 40 min\", \"Terminó\"",
+              "type": "boolean"
+            },
+            {
+              "name": "rollos",
+              "label": "Cambio de rollo entre días",
+              "type": "boolean"
+            },
+            {
+              "name": "fin",
+              "label": "\"Fin\" y créditos al final de cada página",
+              "type": "boolean",
+              "description": "Apagado: vuelve el pie de página de texto."
+            },
+            {
+              "name": "compartir",
+              "label": "Botón \"Compartir\" en cada película",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "name": "proyector",
+          "label": "Proyector",
+          "type": "object",
+          "fields": [
+            {
+              "name": "arranque",
+              "label": "Cómo arranca la luz",
+              "type": "select",
+              "options": {
+                "values": [
+                  {
+                    "value": "auto",
+                    "label": "Automático: se apaga la sala cuando aparece la primera película"
+                  },
+                  {
+                    "value": "prendido",
+                    "label": "Prendido: la web arranca en versión oscura"
+                  },
+                  {
+                    "value": "apagado",
+                    "label": "Apagado: la web arranca en versión clara"
+                  }
+                ]
+              },
+              "description": "Quien visita puede prender o apagar el proyector con un click; esa elección queda guardada en su navegador."
             }
           ]
         },
@@ -126,6 +187,11 @@
               "name": "vacio",
               "label": "Mensaje cuando no hay funciones con los filtros elegidos",
               "type": "text"
+            },
+            {
+              "name": "guia",
+              "label": "Frase que explica el proyector",
+              "type": "text"
             }
           ]
         },
@@ -152,6 +218,11 @@
             {
               "name": "exito",
               "label": "Mensaje al suscribirse",
+              "type": "string"
+            },
+            {
+              "name": "talon",
+              "label": "Texto del talón de la entrada",
               "type": "string"
             }
           ]
@@ -192,6 +263,67 @@
               "name": "bajada",
               "label": "Bajada",
               "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "sedes",
+          "label": "Página de sedes",
+          "type": "object",
+          "fields": [
+            {
+              "name": "titulo",
+              "label": "Título",
+              "type": "string"
+            },
+            {
+              "name": "bajada",
+              "label": "Bajada",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "fin",
+          "label": "\"Fin\" y créditos",
+          "type": "object",
+          "fields": [
+            {
+              "name": "titulo",
+              "label": "Palabra final",
+              "type": "string"
+            },
+            {
+              "name": "programacion",
+              "label": "Línea de programación",
+              "type": "text"
+            },
+            {
+              "name": "antes",
+              "label": "Línea \"Antes de ir\"",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "error",
+          "label": "Página de error (link roto)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "titulo",
+              "label": "Título",
+              "type": "string"
+            },
+            {
+              "name": "texto",
+              "label": "Texto",
+              "type": "text"
+            },
+            {
+              "name": "boton",
+              "label": "Texto del botón",
+              "type": "string"
             }
           ]
         },
@@ -373,6 +505,18 @@
           "name": "trailer",
           "label": "Tráiler (link de YouTube o Vimeo)",
           "type": "string"
+        },
+        {
+          "name": "duracion",
+          "label": "Duración (minutos)",
+          "type": "number",
+          "description": "Para saber cuándo termina. Vacío: 110 minutos, o la que figure en \"Datos extra\"."
+        },
+        {
+          "name": "suspendida",
+          "label": "Función suspendida",
+          "type": "boolean",
+          "description": "Queda en la agenda, en negro y con el sello \"Suspendida\"."
         },
         {
           "name": "oculta",

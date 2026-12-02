@@ -12,20 +12,31 @@
     "sedes": true,
     "aviso_cambio": true,
     "fotos": true,
-    "trailers": true
+    "trailers": true,
+    "proyector": true,
+    "cola": true,
+    "en_vivo": true,
+    "rollos": true,
+    "fin": true,
+    "compartir": true
+  },
+  "proyector": {
+    "arranque": "auto"
   },
   "automatico": {
     "fotos_tmdb": true
   },
   "portada": {
     "bajada": "¡Gran Cine! ¡Gratis!",
-    "vacio": "Nada con esos filtros. Probá con otra zona, con cualquier entrada o mirá la semana."
+    "vacio": "Nada con esos filtros. Probá con otra zona, con cualquier entrada o mirá la semana.",
+    "guia": "Bajá y empieza la función. Tocá el punto de luz, arriba a la derecha, para prender o apagar el proyector."
   },
   "newsletter": {
     "titulo": "Lo gratis de la semana, en tu correo",
     "texto": "Una carta corta con las funciones que vienen y la elegida de cada día.",
     "boton": "Suscribirme",
-    "exito": "Listo. Cada jueves te llega lo gratis de la semana."
+    "exito": "Listo. Cada jueves te llega lo gratis de la semana.",
+    "talon": "ADMITE UNO · $0"
   },
   "sumar": {
     "titulo": "Sumá tu función",
@@ -35,6 +46,20 @@
   "calendario": {
     "titulo": "Todo esto en tu calendario",
     "bajada": "Suscribite una vez y las funciones aparecen solas en tu calendario, y se actualizan cada semana."
+  },
+  "sedes": {
+    "titulo": "Las salas",
+    "bajada": "Los lugares con funciones anunciadas."
+  },
+  "fin": {
+    "titulo": "Fin",
+    "programacion": "Las sedes, los cineclubes y quien proyecta gratis",
+    "antes": "Confirmá con cada sede: los horarios pueden cambiar."
+  },
+  "error": {
+    "titulo": "Se cortó la película.",
+    "texto": "La página que buscás no existe o se movió. Pasa en las mejores salas.",
+    "boton": "Volver a la sala"
   },
   "pie": {
     "texto": "cinegratis.com.ar · Todo el cine gratis de Buenos Aires y el conurbano. Antes de ir, confirmá con cada sede: los horarios pueden cambiar.",

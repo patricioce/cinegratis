@@ -52,6 +52,19 @@ sitio = {
             B('aviso_cambio', 'Formulario "¿Algo cambió?" en cada película'),
             B('fotos', 'Fotos y miniaturas'),
             B('trailers', 'Tráileres'),
+            B('proyector', 'Efecto del proyector y modo oscuro', description='Apagado: la web queda siempre en la versión clara, sin haz de luz.'),
+            B('cola', 'Cuenta regresiva al entrar (una vez por día)'),
+            B('en_vivo', 'Estados en vivo: "Proyectando ahora", "en 40 min", "Terminó"'),
+            B('rollos', 'Cambio de rollo entre días'),
+            B('fin', '"Fin" y créditos al final de cada página', description='Apagado: vuelve el pie de página de texto.'),
+            B('compartir', 'Botón "Compartir" en cada película'),
+        ]),
+        obj('proyector', 'Proyector', [
+            F('arranque', 'Cómo arranca la luz', 'select', options={'values': [
+                {'value': 'auto', 'label': 'Automático: se apaga la sala cuando aparece la primera película'},
+                {'value': 'prendido', 'label': 'Prendido: la web arranca en versión oscura'},
+                {'value': 'apagado', 'label': 'Apagado: la web arranca en versión clara'}]},
+              description='Quien visita puede prender o apagar el proyector con un click; esa elección queda guardada en su navegador.'),
         ]),
         obj('automatico', 'Automatismos', [
             B('fotos_tmdb', 'Buscar fotos y tráileres en TMDB al publicar'),
@@ -59,16 +72,28 @@ sitio = {
         obj('portada', 'Portada', [
             F('bajada', 'Bajada debajo del título'),
             F('vacio', 'Mensaje cuando no hay funciones con los filtros elegidos', 'text'),
+            F('guia', 'Frase que explica el proyector', 'text'),
         ]),
         obj('newsletter', 'Newsletter', [
             F('titulo', 'Título'), F('texto', 'Texto', 'text'),
             F('boton', 'Texto del botón'), F('exito', 'Mensaje al suscribirse'),
+            F('talon', 'Texto del talón de la entrada'),
         ]),
         obj('sumar', 'Sumá tu función', [
             F('titulo', 'Título'), F('bajada', 'Bajada', 'text'), F('exito', 'Mensaje al enviar', 'text'),
         ]),
         obj('calendario', 'Página de calendarios', [
             F('titulo', 'Título'), F('bajada', 'Bajada', 'text'),
+        ]),
+        obj('sedes', 'Página de sedes', [
+            F('titulo', 'Título'), F('bajada', 'Bajada', 'text'),
+        ]),
+        obj('fin', '"Fin" y créditos', [
+            F('titulo', 'Palabra final'), F('programacion', 'Línea de programación', 'text'),
+            F('antes', 'Línea "Antes de ir"', 'text'),
+        ]),
+        obj('error', 'Página de error (link roto)', [
+            F('titulo', 'Título'), F('texto', 'Texto', 'text'), F('boton', 'Texto del botón'),
         ]),
         obj('pie', 'Pie de página', [
             F('texto', 'Texto', 'text'), F('creditos', 'Créditos de imágenes', 'text'),
@@ -96,6 +121,8 @@ funciones = {
         F('foto', 'Foto (link)', description='Vacío: el sitio la busca solo en TMDB al publicar.'),
         F('credito_foto', 'Crédito de la foto'),
         F('trailer', 'Tráiler (link de YouTube o Vimeo)'),
+        F('duracion', 'Duración (minutos)', 'number', description='Para saber cuándo termina. Vacío: 110 minutos, o la que figure en "Datos extra".'),
+        B('suspendida', 'Función suspendida', description='Queda en la agenda, en negro y con el sello "Suspendida".'),
         B('oculta', 'Ocultar del sitio', description='La función queda guardada pero no se muestra.'),
         B('manual', 'Editada a mano', description='La revisión automática de los jueves no la toca ni la vuelve a mostrar.'),
         F('id', 'Código', description='Se usa en el link de la película (cinegratis.com.ar/#f-CÓDIGO). '

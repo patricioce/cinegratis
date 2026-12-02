@@ -55,7 +55,9 @@ def event(f):
         lines += ['DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + nxt]
     desc = ' · '.join(x for x in [f.get('director'), f.get('extra'), f.get('ciclo')] if x)
     desc = (desc + '\n' if desc else '') + ENT.get(f['entrada'], '') + '. ' + s.get('e', '') + '\nhttps://cinegratis.com.ar/#f-' + f['id']
-    lines += ['SUMMARY:' + esc(f['titulo'] + ' · CINE GRATIS'),
+    if f.get('suspendida'):
+        lines.append('STATUS:CANCELLED')
+    lines += ['SUMMARY:' + esc(('SUSPENDIDA · ' if f.get('suspendida') else '') + f['titulo'] + ' · CINE GRATIS'),
               'LOCATION:' + esc(s.get('n', '') + ', ' + s.get('d', '')),
               'DESCRIPTION:' + esc(desc),
               'URL:https://cinegratis.com.ar/#f-' + f['id'], 'END:VEVENT']
@@ -77,3 +79,44 @@ write('calendario.ics', 'CINE GRATIS', F)
 write('calendario-caba.ics', 'CINE GRATIS · CABA', [f for f in F if S.get(f['sede'], {}).get('z') == 'CABA'])
 write('calendario-conurbano.ics', 'CINE GRATIS · Conurbano', [f for f in F if S.get(f['sede'], {}).get('z') == 'Conurbano'])
 print('Calendarios generados:', len(F), 'funciones')
+
+
+# Páginas para compartir: cinegratis.com.ar/f/CÓDIGO/ muestra la vista previa
+# de la película (título, fecha, foto) en WhatsApp y redes, y lleva a la ficha.
+import html, shutil
+SH = os.path.join(PUB, 'f')
+shutil.rmtree(SH, ignore_errors=True)
+DN = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
+MN = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+hoy = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime('%Y-%m-%d')
+n = 0
+for f in F:
+    if f['fecha'] < hoy:
+        continue
+    s = S.get(f['sede'], {})
+    d = datetime.datetime.strptime(f['fecha'], '%Y-%m-%d')
+    cuando = DN[d.weekday()].capitalize() + ' ' + str(d.day) + ' de ' + MN[d.month - 1] + (', ' + f['hora'] if f.get('hora') else '')
+    desc = ('Suspendida. ' if f.get('suspendida') else '') + cuando + ' en ' + s.get('n', '') + '. ' + ENT.get(f['entrada'], 'Gratis') + '.'
+    foto = f.get('foto') if str(f.get('foto') or '').startswith('https://') else 'https://cinegratis.com.ar/og.png'
+    url = 'https://cinegratis.com.ar/f/' + f['id'] + '/'
+    dest = '/#f-' + f['id']
+    e = lambda x: html.escape(str(x), quote=True)
+    page = ('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
+            '<title>' + e(f['titulo']) + ' · CINE GRATIS</title>'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<meta property="og:site_name" content="CINE GRATIS">'
+            '<meta property="og:title" content="' + e(f['titulo'] + ' · CINE GRATIS') + '">'
+            '<meta property="og:description" content="' + e(desc) + '">'
+            '<meta property="og:image" content="' + e(foto) + '">'
+            '<meta property="og:url" content="' + e(url) + '">'
+            '<meta property="og:type" content="website">'
+            '<meta name="twitter:card" content="summary_large_image">'
+            '<link rel="canonical" href="' + e(url) + '">'
+            '<meta http-equiv="refresh" content="0;url=' + e(dest) + '">'
+            '<script>location.replace(' + json.dumps(dest) + ')</script>'
+            '</head><body><a href="' + e(dest) + '">Ver la función en CINE GRATIS</a></body></html>\n')
+    os.makedirs(os.path.join(SH, f['id']), exist_ok=True)
+    with open(os.path.join(SH, f['id'], 'index.html'), 'w', encoding='utf-8') as fh:
+        fh.write(page)
+    n += 1
+print('Páginas para compartir:', n)
