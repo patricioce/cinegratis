@@ -372,10 +372,13 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Un laboratorio editorial hecho en 2025 por Ediciones Hora Mágica y el Centro de Día Senderos del Sembrador.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/hacer-un-libro/",
     "oculta": false,
     "manual": false,
-    "id": "hacer-libro-1203"
+    "id": "hacer-libro-1203",
+    "director": "Fernando Berdecio e Ignacio Allende",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USAR_ESTA_Copia-de-HacerUnLibro_Foto2-Fernando-Berdecio-scaled-e1794842397935.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-03",
@@ -385,10 +388,13 @@
     "sede": "munro",
     "entrada": "libre",
     "sinopsis": "La tripulación del Sombrero de Paja conoce a Tobio, un chico que sueña con encontrar un tesoro.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/one-piece-la-pelicula/",
     "oculta": false,
     "manual": false,
-    "id": "one-piece-1203"
+    "id": "one-piece-1203",
+    "director": "Junji Shimizu",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/ONE-PIECE-LA-PELICULA-e1794853577439.jpg",
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-03",
@@ -402,7 +408,10 @@
     "fuente": "https://bcn.gob.ar/eventos/ensayo-sobre-la-vejez",
     "oculta": false,
     "manual": false,
-    "id": "ensayo-vejez-1203"
+    "id": "ensayo-vejez-1203",
+    "director": "Valeria Sampedro y Daniel Raichijk",
+    "foto": "https://bcn.gob.ar/images/principales/450x0_ensayosobrelavejez.jpg",
+    "credito_foto": "Biblioteca del Congreso"
   },
   {
     "fecha": "2026-12-03",
@@ -440,10 +449,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "La relación de amor y odio entre Werner Herzog y Klaus Kinski.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/mi-mejor-enemigo/",
     "oculta": false,
     "manual": false,
-    "id": "mejor-enemigo-1203"
+    "id": "mejor-enemigo-1203",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/MEIN_LIEBSTER_FEIND_KLAUS_KINSKI_Foto_01-e1794838667359.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-04",
@@ -455,10 +466,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Un aventurero brasileño sin un peso termina como traficante de esclavos en la costa africana.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/cobra-verde-4/",
     "oculta": false,
     "manual": false,
-    "id": "cobra-verde-1204"
+    "id": "cobra-verde-1204",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/COBRA_VERDE_Foto_02-e1794839217334.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-04",
@@ -497,10 +510,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Un fanático de la ópera quiere construir un teatro en plena selva y para eso arrastra un barco por una montaña.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/fitzcarraldo-4/",
     "oculta": false,
     "manual": false,
-    "id": "fitzcarraldo-1204"
+    "id": "fitzcarraldo-1204",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USAR-ESTA_Fitzcarraldo-scaled-e1794839610868.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-04",
@@ -554,10 +569,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Un soldado pobre y frágil, humillado por todos, se hunde en los celos.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/woyzeck/",
     "oculta": false,
     "manual": false,
-    "id": "woyzeck-1205"
+    "id": "woyzeck-1205",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/WOYZECK_Foto_01-e1794841000100.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-05",
@@ -638,10 +655,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Herzog vuelve sobre el clásico mudo de Murnau con Klaus Kinski como el conde.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/nosferatu-el-vampiro/",
     "oculta": false,
     "manual": false,
-    "id": "nosferatu-1205"
+    "id": "nosferatu-1205",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USAR-ESTA_Nosferatu-e1794841526748.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-05",
@@ -694,10 +713,12 @@
     "sede": "munro",
     "entrada": "libre",
     "sinopsis": "Una bruja de trece años se muda sola a una ciudad junto al mar y abre un servicio de reparto en escoba.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/kiki-entregas-a-domicilio-5/",
     "oculta": false,
     "manual": false,
-    "id": "kiki-1206"
+    "id": "kiki-1206",
+    "foto": "https://lumiton.ar/wp-content/uploads/2025/12/Kiki_Entregas_a_domicilio-fotograma-e1766168257734.jpg",
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-06",
@@ -707,10 +728,13 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Cortos de realizadores de Vicente López.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/programa-de-cortos-i/",
     "oculta": false,
     "manual": false,
-    "id": "cortos-vl-1-1206"
+    "id": "cortos-vl-1-1206",
+    "extra": "Argentina · 46 min",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USAR-ESTA_Copia-de-LibranosDelMal_Foto1-Nicolas-Weyland-scaled-e1795029273895.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-06",
@@ -735,10 +759,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Una contadora de Brooklyn se enamora del hermano de su prometido.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/hechizo-de-luna/",
     "oculta": false,
     "manual": false,
-    "id": "hechizo-luna-1206"
+    "id": "hechizo-luna-1206",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Hechizo-de-luna-e1794844705979.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-06",
@@ -789,10 +815,14 @@
     "sede": "munro",
     "entrada": "libre",
     "sinopsis": "Una chica de la alta sociedad se enamora de un muchacho pobre de las islas.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/muchacho/",
     "oculta": false,
     "manual": false,
-    "id": "muchacho-1206"
+    "id": "muchacho-1206",
+    "director": "Leo Fleider",
+    "extra": "1970 · Argentina · 100 min",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/10/Muchacho-6-e1793028407437.jpg",
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-06",
@@ -818,10 +848,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "En 1560, una expedición española baja de los Andes por el Amazonas buscando El Dorado y se pierde en la locura de su jefe.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/aguirre-la-ira-de-dios/",
     "oculta": false,
     "manual": false,
-    "id": "aguirre-1206"
+    "id": "aguirre-1206",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Portada_AGUIRRE_Foto_03-e1794837995913.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-06",
@@ -843,10 +875,14 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Un experimento social de la época de Perón en un pueblo pensado como ideal.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/un-cuento-latinoamericano/",
     "oculta": false,
     "manual": false,
-    "id": "cuento-latino-1209"
+    "id": "cuento-latino-1209",
+    "director": "Juan Manuel Rampoldi",
+    "extra": "2015 · Argentina · 88 min",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USARESTA_Copia-de-UnCuentoLatinoamericano_Foto1-Maria-Luini-e1795018849136.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-09",
@@ -857,10 +893,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Un hombre reúne a sus amigos de juventud veinticinco años después. En 35 mm.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/despabilate-amor/",
     "oculta": false,
     "manual": false,
-    "id": "despabilate-1209"
+    "id": "despabilate-1209",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USARESTA_Copia-de-Despabilate2-Eliseo-Subiela-Moglia-scaled-e1795019106362.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-10",
@@ -871,10 +909,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "El documental político sobre neocolonialismo, violencia y liberación que marcó a una generación.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/la-hora-de-los-hornos-notas-y-testimonios-sobre-el-neocolonialismo-la-violencia-y-la-liberacion/",
     "oculta": false,
     "manual": false,
-    "id": "hornos-1210"
+    "id": "hornos-1210",
+    "foto": "https://lumiton.ar/wp-content/uploads/2024/01/Copia-de-LA-HORA2-e1705940407710.bmp",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-10",
@@ -884,10 +924,13 @@
     "sede": "munro",
     "entrada": "libre",
     "sinopsis": "Retrato de la guitarrista que atravesó el rock argentino de los ochenta y noventa.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/perfume-una-pelicula-de-maria-gabriela-epumer/",
     "oculta": false,
     "manual": false,
-    "id": "perfume-1210"
+    "id": "perfume-1210",
+    "director": "Lucía S. Ruiz y Andrea Testa",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Perfume-una-pelicula-de-Maria-Gabriela-Epumer-e1794938352823.jpg",
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-10",
@@ -902,7 +945,9 @@
     "fuente": "https://bcn.gob.ar/ciclo-borges-ficciones-y-artificios/los-amantes-del-circulo-polar-1",
     "oculta": false,
     "manual": false,
-    "id": "amantes-polar-1210"
+    "id": "amantes-polar-1210",
+    "foto": "https://bcn.gob.ar/images/principales/450x0_amantescirculopolar.jpg",
+    "credito_foto": "Biblioteca del Congreso"
   },
   {
     "fecha": "2026-12-11",
@@ -913,10 +958,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "En una Buenos Aires donde llueve hace más de 1.600 días, un grupo de actores resiste el cierre de su teatro. En 35 mm.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/la-nube/",
     "oculta": false,
     "manual": false,
-    "id": "nube-1211"
+    "id": "nube-1211",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USARESTA_Copia-de-LA-NUBE-2-Victoria-Solanas-scaled-e1794850511313.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-11",
@@ -954,10 +1001,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "En 1983, al final de la dictadura, un hombre sale de la cárcel y recorre la noche de su barrio.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/sur-7/",
     "oculta": false,
     "manual": false,
-    "id": "sur-1211"
+    "id": "sur-1211",
+    "foto": "https://lumiton.ar/wp-content/uploads/2023/11/Copia-de-Photo-Sur-1-scaled-e1701205006524.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-12",
@@ -966,10 +1015,14 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Tres figuras de la cultura latinoamericana se encuentran como viejos amigos.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/tres-en-la-deriva-del-acto-creativo-6/",
     "oculta": false,
     "manual": false,
-    "id": "tres-deriva-1212"
+    "id": "tres-deriva-1212",
+    "director": "Fernando Solanas",
+    "extra": "2021 · Argentina · 96 min",
+    "foto": "https://lumiton.ar/wp-content/uploads/2023/11/Copia-de-3-TRES_EN_LA_DERIVA_DEL_ACTO_CREATIVO-©CINESUR-e1700582631842.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-12",
@@ -1008,10 +1061,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Un chico de Tierra del Fuego sale a recorrer el continente en busca de su padre.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/el-viaje-4/",
     "oculta": false,
     "manual": false,
-    "id": "viaje-1212"
+    "id": "viaje-1212",
+    "foto": "https://lumiton.ar/wp-content/uploads/2023/11/Copia-de-Photo02_1-scaled-e1701205673711.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-13",
@@ -1036,10 +1091,12 @@
     "sede": "munro",
     "entrada": "libre",
     "sinopsis": "Una joven hechizada con el cuerpo de una anciana busca refugio en el castillo de un mago.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/el-castillo-ambulante/",
     "oculta": false,
     "manual": false,
-    "id": "castillo-1213"
+    "id": "castillo-1213",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/El_castillo_ambulante.jpg",
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-13",
@@ -1049,10 +1106,13 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Cortos de realizadores de Vicente López.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/programa-de-cortos-ii/",
     "oculta": false,
     "manual": false,
-    "id": "cortos-vl-2-1213"
+    "id": "cortos-vl-2-1213",
+    "extra": "Argentina, España · 60 min",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Copia-de-No-Necesitamos-Explicarlo-1-Juli-Maccarino-e1795029403636.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-13",
@@ -1077,10 +1137,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Un grupo de amigos solteros llega a la edad de los casamientos.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/cuatro-bodas-y-un-funeral/",
     "oculta": false,
     "manual": false,
-    "id": "cuatro-bodas-1213"
+    "id": "cuatro-bodas-1213",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Cuatro-bodas-y-un-funeral-e1794844813315.jpeg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-13",
@@ -1105,10 +1167,12 @@
     "sede": "munro",
     "entrada": "libre",
     "sinopsis": "Un brote zombie a bordo de un tren de Seúl a Busan.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/estacion-zombie/",
     "oculta": false,
     "manual": false,
-    "id": "estacion-zombie-1213"
+    "id": "estacion-zombie-1213",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/ESTACION-ZOMBIE-e1794853934595.jpg",
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-13",
@@ -1118,10 +1182,13 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Documental sobre los tres integrantes de la banda.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/beastie-boys/",
     "oculta": false,
     "manual": false,
-    "id": "beastie-1213"
+    "id": "beastie-1213",
+    "director": "Varios (Spike Jonze, Adam Yauch y otros)",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Beastie-Boys-scaled-e1794852722372.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-16",
@@ -1131,10 +1198,13 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Cuatro amigos en una casa de campo apartada. Antes, el corto Juego vivo, filmado en 35 mm.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/si-yo-fuera-el-invierno-mismo-2/",
     "oculta": false,
     "manual": false,
-    "id": "invierno-1216"
+    "id": "invierno-1216",
+    "extra": "2020 · Argentina · 90 min · antes, el corto Juego vivo (2008, 35 mm)",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USARESTA_Copia-de-MQV_Still_EscBaile_01b-e1795021627204.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-16",
@@ -1144,10 +1214,13 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Cinco amigos deambulan por un bosque. Antes, el corto Juego vivo, filmado en 35 mm.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/leones/",
     "oculta": false,
     "manual": false,
-    "id": "leones-1216"
+    "id": "leones-1216",
+    "extra": "2012 · Argentina, Francia, Holanda · 82 min · antes, el corto Juego vivo",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Leones-e1795022016365.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-17",
@@ -1157,10 +1230,13 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Un fotógrafo intenta recuperar su pasión. Antes, el corto En el andén, de Mateo Garimberti.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/memoria-fotografica-3/",
     "oculta": false,
     "manual": false,
-    "id": "memoria-1217"
+    "id": "memoria-1217",
+    "extra": "2020 · Argentina · 77 min · antes, el corto En el andén (Mateo Garimberti)",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USAR_ESTA_Copia-de-MemoriaFotografica_foto01-pablo-painter-scaled-e1795022505597.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-17",
@@ -1171,10 +1247,12 @@
     "sede": "munro",
     "entrada": "libre",
     "sinopsis": "Elizabeth Bennet conoce al rico y reservado señor Darcy.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/orgullo-y-prejuicio/",
     "oculta": false,
     "manual": false,
-    "id": "orgullo-1217"
+    "id": "orgullo-1217",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/ORGULLO-Y-PREJUICO-scaled-e1794939601433.jpg",
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-17",
@@ -1183,10 +1261,14 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Un cineasta filma a familiares que fueron actores en los años noventa.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/machado/",
     "oculta": false,
     "manual": false,
-    "id": "machado-1217"
+    "id": "machado-1217",
+    "director": "Julián Tagle",
+    "extra": "2026 · Argentina · 72 min",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Machado-scaled-e1795024433461.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-18",
@@ -1196,10 +1278,13 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Un director argentino busca las huellas que dejó la guerra de 1982.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/los-vencedores/",
     "oculta": false,
     "manual": false,
-    "id": "vencedores-1218"
+    "id": "vencedores-1218",
+    "director": "Pablo Aparo",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Los-vencedores-e1795027539764.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-18",
@@ -1209,10 +1294,13 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "La búsqueda de un verano divertido. Antes, el corto Leo 16.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/modelo-73/",
     "oculta": false,
     "manual": false,
-    "id": "modelo73-1218"
+    "id": "modelo73-1218",
+    "extra": "2001 · Argentina · 75 min · antes, el corto Leo 16",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USARESTA_Copia-de-Modelo.73_foto1-Rodrigo-Moscoso-e1795028173131.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-19",
@@ -1221,10 +1309,14 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Dos actores ensayan una obra vieja a la orilla de un lago.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/pin-de-fartie/",
     "oculta": false,
     "manual": false,
-    "id": "pin-fartie-1219"
+    "id": "pin-fartie-1219",
+    "director": "Alejo Moguillansky",
+    "extra": "2025 · Argentina · 106 min",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USARESTA_Copia-de-Still-Photo-1-PIN-DE-FARTIE-Fernanda-Gimenez-Serur-scaled-e1795028355190.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-19",
@@ -1233,10 +1325,14 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Un chico de nueve años del interior se prepara como bailarín de malambo.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/el-tren-fluvial/",
     "oculta": false,
     "manual": false,
-    "id": "tren-fluvial-1219"
+    "id": "tren-fluvial-1219",
+    "director": "Lorenzo Ferro y Lucas A. Vignale",
+    "extra": "2026 · Argentina · 75 min",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Copia-de-Eltrenfluvial_Foto-2-Dante-Calissano-e1795028618736.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-20",
@@ -1246,10 +1342,13 @@
     "sede": "munro",
     "entrada": "libre",
     "sinopsis": "Buzz, Woody y sus amigos enfrentan un nuevo desafío.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/toy-story-5/",
     "oculta": false,
     "manual": false,
-    "id": "toy-story-1220"
+    "id": "toy-story-1220",
+    "director": "Andrew Stanton y McKenna Harris",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Toy-Story-5-scaled-e1794931059331.jpg",
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-20",
@@ -1260,10 +1359,12 @@
     "sede": "york",
     "entrada": "libre",
     "sinopsis": "Dos amigos temen que acostarse juntos arruine la amistad.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/cuando-harry-conocio-a-sally-2/",
     "oculta": false,
     "manual": false,
-    "id": "harry-sally-1220"
+    "id": "harry-sally-1220",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Cuando-Harry-conicio-a-Sally-scaled-e1794844437150.jpg",
+    "credito_foto": "Cine York (Municipio de Vicente López)"
   },
   {
     "fecha": "2026-12-20",
@@ -1272,9 +1373,13 @@
     "sede": "munro",
     "entrada": "libre",
     "sinopsis": "En 1949, la familia Shikishima enfrenta una nueva amenaza.",
-    "fuente": "https://lumiton.ar/agenda-presencial/",
+    "fuente": "https://lumiton.ar/evento/godzilla-minus-zero/",
     "oculta": false,
     "manual": false,
-    "id": "godzilla-1220"
+    "id": "godzilla-1220",
+    "director": "Takashi Yamazaki",
+    "extra": "2026 · Japón · 135 min",
+    "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Portada_Apocalipsis-scaled-e1794853323559.jpg",
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
   }
 ]
