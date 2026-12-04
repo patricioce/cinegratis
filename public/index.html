@@ -181,13 +181,6 @@ form.f textarea{min-height:90px}
 </style>
 </head>
 <body>
-<!-- Formularios que Netlify detecta al publicar (los visibles se arman con JavaScript) -->
-<form name="sumar-funcion" data-netlify="true" netlify-honeypot="bot-field" hidden>
-<input name="espacio"><input name="contacto"><input name="pelicula"><input name="direccion_pelicula"><input name="fecha"><input name="hora"><input name="lugar"><input name="entrada"><input name="link"><textarea name="notas"></textarea><input name="bot-field">
-</form>
-<form name="newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="email"><input name="bot-field"></form>
-<form name="aviso-cambio" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="funcion"><textarea name="mensaje"></textarea><input name="contacto"><input name="bot-field"></form>
-
 <div id="app"><p style="padding:40px 20px;font:italic 17px Fraunces,serif">Cargando la cartelera…</p></div>
 <script>
 {
@@ -236,7 +229,7 @@ const bajarIcs=f=>{const b=new Blob([ics(f)],{type:'text/calendar'}),a=document.
 const maps=f=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(sede(f).n+' '+sede(f).d+' Buenos Aires');
 const ytId=u=>{const m=String(u||'').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/);return m?m[1]:''};
 const vimeoId=u=>{const m=String(u||'').match(/vimeo\.com\/(\d+)/);return m?m[1]:''};
-async function post(name,data){const body=new URLSearchParams({'form-name':name,...data}).toString();const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});if(!r.ok)throw new Error(r.status)}
+async function post(name,data){const body=new URLSearchParams({'form-name':name,...data}).toString();const r=await fetch('/api/form',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});if(!r.ok)throw new Error(r.status)}
 const hasFoto=f=>ON('fotos')&&okUrl(f.foto);
 
 const LOGO='<svg width="22" height="34" viewBox="0 0 70 110" aria-hidden="true"><circle cx="10" cy="55" r="9" style="fill:var(--dot);transition:fill .9s"/><path d="M18 52 L68 6 M18 58 L68 104" stroke="currentColor" stroke-width="4" fill="none"/></svg>';
@@ -360,7 +353,7 @@ app.querySelector('#fs').onchange=e=>{st.sede=e.target.value;saveF();render(true
 const nl=app.querySelector('#nl');if(!nl)return;const er=app.querySelector('#nle'),ml=app.querySelector('#mail');ml.oninput=()=>er.textContent='';
 nl.onsubmit=async e=>{e.preventDefault();const v=ml.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){er.textContent='Escribí un correo válido.';return}
 const btn=nl.querySelector('button');btn.disabled=true;btn.textContent='Enviando…';
-try{if(nl.querySelector('[name=bot-field]').value)throw new Error('bot');await fetch(BREVO,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({EMAIL:v,email_address_check:'',locale:'es'}).toString()});post('newsletter',{email:v,'bot-field':''}).catch(()=>{});
+try{if(nl.querySelector('[name=bot-field]').value)throw new Error('bot');await fetch(BREVO,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({EMAIL:v,email_address_check:'',locale:'es'}).toString()});
 nl.hidden=true;const ok=app.querySelector('#nlok');ok.hidden=false;ok.textContent=T.newsletter.exito;app.querySelector('#tk').classList.add('torn')}
 catch(x){btn.disabled=false;btn.textContent=T.newsletter.boton;er.textContent='No se pudo enviar. Probá de nuevo en un rato.'}};
 }

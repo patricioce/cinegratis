@@ -1,6 +1,6 @@
 """Completa foto y tráiler de cada función con datos de TMDB.
 
-Lo corre Netlify antes de build.py. Necesita la variable de entorno
+Lo corre Cloudflare Pages antes de build.py. Necesita la variable de entorno
 TMDB_TOKEN (el "token de lectura de la API" de themoviedb.org) o TMDB_API_KEY.
 Sin esa variable, o si TMDB no responde, no hace nada y la publicación sigue.
 

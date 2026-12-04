@@ -1,5 +1,5 @@
 """Genera los calendarios .ics a partir de public/data/funciones.json.
-Lo corre Netlify en cada publicación (ver netlify.toml)."""
+Lo corre Cloudflare Pages en cada publicación (ver README)."""
 import json, datetime, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, 'public')

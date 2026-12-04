@@ -7,14 +7,21 @@ Agenda de cine gratis en Buenos Aires y el conurbano.
 - `public/data/funciones.json`: las funciones. Cada una: `id`, `fecha` (AAAA-MM-DD), `hora` (HH:MM o vacío), `titulo`, `director`, `extra`, `ciclo`, `sede` (clave de sedes.json), `entrada` (`libre`, `reserva`, `retiro` o `gorra`), `sinopsis`, `fuente`, `foto`, `credito_foto`, `trailer`.
 - `public/data/sedes.json`: las sedes. Clave → `n` nombre, `b` barrio, `z` zona (`CABA` o `Conurbano`), `d` dirección, `e` cómo se entra, `u` link.
 - `public/data/elegidas.json`: la elegida de cada día. Fecha → [id de la función, texto].
-- `scripts/build.py`: genera `calendario.ics`, `calendario-caba.ics` y `calendario-conurbano.ics`, y las páginas para compartir `public/f/CÓDIGO/` (vista previa con título, fecha y foto en WhatsApp y redes). Netlify lo corre en cada publicación.
+- `scripts/build.py`: genera `calendario.ics`, `calendario-caba.ics` y `calendario-conurbano.ics`, y las páginas para compartir `public/f/CÓDIGO/` (vista previa con título, fecha y foto en WhatsApp y redes). Cloudflare Pages lo corre en cada publicación.
 - `public/og.png`: imagen general para compartir el sitio.
 
 ## Cómo se actualiza
-Los jueves, la tarea programada de Claude revisa las fuentes, actualiza la planilla y reescribe los tres archivos de `public/data/`. Al subir el cambio a GitHub, Netlify publica solo.
+Los jueves, la tarea programada de Claude revisa las fuentes, actualiza la planilla y reescribe los tres archivos de `public/data/`. Al subir el cambio a GitHub, Cloudflare Pages publica solo.
+
+## Hosting
+Cloudflare Pages, conectado a este repo (rama `main`).
+- Build command: `python3 scripts/fotos.py && python3 scripts/build.py`
+- Build output directory: `public`
+- Variables: `TMDB_TOKEN` (fotos y tráileres) y `BREVO_API_KEY` (correo de los formularios).
+- `public/_headers`: encabezados de los calendarios y los datos.
 
 ## Formularios
-Netlify Forms: `sumar-funcion` (sedes), `newsletter` (suscripciones, hasta pasarlas a Brevo) y `aviso-cambio` (correcciones). Se ven en Netlify → Forms.
+`functions/api/form.js` recibe `sumar-funcion` (sedes) y `aviso-cambio` (correcciones) y los manda por correo a hola@cinegratis.com.ar con Brevo. La newsletter va directo al formulario de Brevo.
 
 ## Panel de control
 
