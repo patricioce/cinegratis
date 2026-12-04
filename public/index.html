@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/calendar" title="Calendario de CINE GRATIS" href="/calendario.ics">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,8 +22,8 @@
 <style>
 :root{color-scheme:light;--cream:#f5f1e8}
 *{box-sizing:border-box;min-width:0}
-body{--bg:#fbfaf7;--ink:#161616;--mute:#5f5c56;--line:#d9d5cc;--dot:#9a948a;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;transition:background-color .9s,color .9s}
-body.on{--bg:#141312;--ink:#f1ede4;--mute:#9d978c;--line:#2e2b27;--dot:#fff6e6;color-scheme:dark}
+body{--bg:#f6f2ea;--ink:#1b1a18;--mute:#655f54;--line:#e1dbce;--dot:#9a948a;--card:#fffdf9;--card2:#ebe5d8;--luz:#a4560a;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;transition:background-color .9s,color .9s}
+body.on{--bg:#121110;--ink:#efe9dc;--mute:#9a9285;--line:#2c2926;--dot:#fff6e6;--card:#1c1a18;--card2:#26231f;--luz:#f5c46a;color-scheme:dark}
 a{color:inherit}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #8fb7ff;outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
@@ -39,7 +39,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .pbtn{position:fixed;z-index:6;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0}
 .kicker{font-size:12px;letter-spacing:.06em;color:var(--mute);margin:0}
 .lede{font:italic 17px Fraunces,serif;color:var(--mute);margin:8px 0 0}
-.count{font:300 clamp(32px,8.5vw,50px)/1.03 Fraunces,serif;margin:8px 0 0;text-wrap:balance;font-variation-settings:"opsz" 144}
+.count{font:400 clamp(32px,8.5vw,48px)/1.05 Fraunces,serif;margin:8px 0 0;text-wrap:balance;font-variation-settings:"opsz" 144;letter-spacing:-.01em}
+.count em{font-style:normal;color:var(--luz);transition:color .9s}
+.sub{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.sub i{font-family:Fraunces,serif}
 .cue{margin:12px 0 0;font-size:13px;color:var(--mute)}
 .hero{position:relative;z-index:2;padding:22px 0 10px}
 .tabs,.filters{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center}
@@ -48,53 +51,71 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .tabs button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 body.on .tabs button[aria-pressed=true],body.on .chip[aria-pressed=true],body.on .days button[aria-current=true]{background:var(--cream);color:#161616;border-color:var(--cream);box-shadow:0 0 28px rgba(255,246,230,.22)}
 .filters select{height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit;font:14px "Space Grotesk",sans-serif;padding:0 10px;max-width:100%}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}
-.days button{border:1px solid var(--line);background:transparent;color:inherit;padding:6px 0;cursor:pointer;font:12px "Space Grotesk",sans-serif;min-height:58px;transition:background-color .4s,color .4s,box-shadow .4s}
-.days button b{display:block;font:400 19px/1.1 Fraunces,serif}
-.days button span{opacity:.7;font-size:11px}
-.days button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:18px}
+.days button{border:0;border-radius:10px;background:var(--card);color:var(--mute);padding:7px 0;cursor:pointer;font:12px "Space Grotesk",sans-serif;min-height:62px;transition:background-color .4s,color .4s,box-shadow .4s,opacity .4s}
+.days button b{display:block;font:400 21px/1.15 Fraunces,serif;color:var(--ink)}
+.days button span{font-size:11px}
+.days button.zero{opacity:.4}
+.days button[aria-current=true]{background:var(--ink);color:var(--bg)}.days button[aria-current=true] b{color:inherit}
+body.on .days button[aria-current=true] b{color:#161616}
+.fl{display:flex;gap:6px;margin:12px -20px 0;padding:0 20px 2px;overflow-x:auto;scrollbar-width:none;align-items:center}.fl::-webkit-scrollbar{display:none}
+.fl .chip{flex:none;white-space:nowrap;border:0;background:var(--card);color:var(--mute);height:38px;font-size:14px;border-radius:19px}
+.fl .chip[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--luz);border:0}
+body.on .fl .chip[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--luz)}
+.fl .sep{flex:none;width:1px;height:22px;background:var(--line);margin:0 3px}
+.fl select{flex:none;height:38px;border:0;border-radius:19px;background:var(--card);color:var(--mute);font:14px "Space Grotesk",sans-serif;padding:0 12px;max-width:220px}
 .sr{position:absolute;left:-9999px}
-.screen{position:relative;display:block;aspect-ratio:16/9;background:#0b0a09;text-decoration:none;transition:filter .6s;margin-top:18px}
+.screen{position:relative;display:block;aspect-ratio:16/9;background:#0b0a09;text-decoration:none;transition:filter .6s;margin-top:18px;border-radius:16px;overflow:hidden}
+.screen.feat{aspect-ratio:auto;min-height:270px;display:flex;flex-direction:column;justify-content:flex-end;margin-top:20px}
+.screen.feat img{position:absolute;inset:0}
+.screen.feat .cap{position:relative;padding:90px 18px 18px;background:linear-gradient(transparent,rgba(8,7,6,.55) 30%,rgba(8,7,6,.9))}
+.screen.feat .cap small{display:block;font-size:12px;letter-spacing:.06em;color:#f5c46a;margin-bottom:4px}
+.screen.feat .cap .why2{font-size:15px;line-height:1.45;color:#ece6da;margin:8px 0 0;max-width:46ch}
+.screen.feat .cap .w{font-size:14px;color:#cfc8ba;margin:8px 0 0}
 body.on .screen{filter:brightness(.3) saturate(.5)}body.on .screen.lit{filter:none}
 .screen img{width:100%;height:100%;object-fit:cover;display:block}
 body.on .screen.lit img{animation:flk 7s infinite}
 @keyframes flk{0%,100%{opacity:1}46%{opacity:.93}48%{opacity:1}71%{opacity:.97}}
-.screen .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(8,7,6,.8));color:var(--cream)}
+.screen .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(8,7,6,.8));color:var(--cream)}
 .screen .cap h2{font:300 clamp(26px,6.5vw,46px)/1 Fraunces,serif;margin:0;text-wrap:balance;font-variation-settings:"opsz" 144}
 .screen .cap p{margin:6px 0 0;font-size:13px;color:#d9d4ca}
 .why{font:italic 17px/1.45 Fraunces,serif;color:var(--mute);margin:12px 0 0}
 .list{position:relative;z-index:2}
 .tt{font-family:Fraunces,serif;font-variation-settings:"opsz" 144;text-decoration:none;background:linear-gradient(90deg,currentColor,transparent 75%) left bottom/100% 1px no-repeat;padding-bottom:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.row{display:grid;grid-template-columns:62px minmax(0,1fr) 88px;gap:12px;padding:18px 10px;border-top:1px solid var(--line);position:relative;transition:opacity .45s,background-color .45s,color .45s,box-shadow .45s}
-.hr{font:500 24px/1 "Space Grotesk",sans-serif;white-space:nowrap}.hr small{font-size:13px}
-.hr em{display:block;font:12px "Space Grotesk";font-style:normal;color:var(--mute);margin-top:6px;white-space:normal}
-.row h3{margin:0;font-size:20px;line-height:1.2;font-weight:400}
-.row p{margin:4px 0 0;font-size:13px;color:var(--mute)}
-.row .where{color:inherit}
-.th{display:block;width:88px;height:64px;overflow:hidden;clip-path:polygon(0 18%,100% 0,100% 100%,0 82%);background:var(--line);transition:opacity .45s}
+.row{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;padding:10px;margin-top:10px;background:var(--card);border-radius:14px;position:relative;transition:opacity .45s,background-color .45s,color .45s,box-shadow .45s}
+.top2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hr{font:600 17px/1.2 "Space Grotesk",sans-serif;white-space:nowrap;color:var(--luz);font-variant-numeric:tabular-nums;transition:color .45s}
+.hr em{font:500 12px "Space Grotesk";font-style:normal;color:var(--mute);margin-left:6px}
+.row h3{margin:3px 0 0;font-size:20px;line-height:1.2;font-weight:400}
+.row p{margin:3px 0 0;font-size:13px;color:var(--mute)}
+.row .where{font-size:14px;color:var(--ink);margin-top:6px;opacity:.85}
+.th{display:block;width:70px;height:100px;border-radius:8px;overflow:hidden;background:var(--card2);transition:opacity .45s;align-self:start}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
-.badge{display:inline-block;margin-top:8px;font-size:12px;padding:3px 8px;border-radius:4px;background:light-dark(#e3efe3,#1f3324);color:light-dark(#24502e,#a9d7b2)}
-.b-reserva,.b-retiro{background:light-dark(#e2eaf6,#1d2a3d);color:light-dark(#1d3f73,#aac4ec)}.b-gorra{background:light-dark(#f7ecd2,#3a2f17);color:light-dark(#6b4b0b,#f0d08a)}
+.th.ph{display:flex;align-items:flex-end;padding:6px;font:400 12px/1.1 Fraunces,serif;color:rgba(255,255,255,.8);overflow:hidden}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mute);white-space:nowrap}
+.b-reserva,.b-retiro,.b-gorra{color:var(--ink)}.b-reserva::before,.b-retiro::before,.b-gorra::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--luz)}
+.facts .badge{font-size:14px}
 .state{display:inline-flex;align-items:center;gap:6px;margin:8px 8px 0 0;font-size:12px;padding:3px 8px;border:1px solid currentColor;border-radius:4px}
 .state i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:blink 1.6s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-.row.done{filter:grayscale(1)}
+.row.done{filter:grayscale(1);opacity:.6}
 .row.done::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 41px,light-dark(rgba(0,0,0,.07),rgba(255,255,255,.07)) 41px 42px,transparent 42px 97px,light-dark(rgba(0,0,0,.05),rgba(255,255,255,.05)) 97px 98px)}
 .row.done .tt{text-decoration:none}
-.row.susp{background:#0b0a09;color:#6f6a62;filter:none}
+.row.susp{background:#0b0a09;color:#6f6a62;filter:none}.row.susp .hr,.row.susp .where{color:#6f6a62}
 .row.susp .th{opacity:.15}
 .row.susp .stamp{position:absolute;right:16px;top:50%;transform:translateY(-50%) rotate(-8deg);border:2px solid #b9b2a6;color:#d9d4ca;padding:4px 10px;font:500 13px "Space Grotesk";letter-spacing:.1em;background:#0b0a09}
 .blk{position:relative;z-index:2;padding:16px 12px;margin:0 -12px;transition:opacity .45s,background-color .45s,color .45s,box-shadow .45s}
-body.on .row,body.on .blk{opacity:.34}body.on .row.near,body.on .blk.near{opacity:.62}
+body.on .blk{opacity:.34}body.on .blk.near{opacity:.62}body.on .row{opacity:.5}body.on .row.near{opacity:.78}
 body.on .row.lit,body.on .blk.lit{background:var(--cream);color:#161616;opacity:1;box-shadow:0 0 70px rgba(255,246,230,.14)}
 body.on .row.lit p,body.on .blk.lit .kicker,body.on .blk.lit .note{color:#5f5c56}
-body.on .row.lit .hr em{color:#5f5c56}
+body.on .row.lit .hr{color:#8a4708}body.on .row.lit .hr em,body.on .row.lit .badge{color:#5f5c56}body.on .row.lit .where,body.on .row.lit .b-reserva,body.on .row.lit .b-retiro,body.on .row.lit .b-gorra{color:#161616}body.on .row.lit .badge::before{background:#a4560a}
 body.on .row.susp{opacity:.6;background:#0b0a09;color:#6f6a62}
 body.on .row.now.lit{animation:runflk 5s infinite}
 @keyframes runflk{0%,100%{background-color:#f5f1e8}43%{background-color:#ece6d9}45%{background-color:#f5f1e8}77%{background-color:#efe9dc}}
 .rollo{position:relative;z-index:2;display:flex;align-items:baseline;gap:12px;font:300 24px/1.2 Fraunces,serif;margin:34px 0 6px;padding:8px 0}
 .rollo span{font:12px "Space Grotesk";letter-spacing:.08em;color:var(--mute);border:1px solid var(--line);padding:2px 7px;border-radius:3px;flex:none}
-.empty{padding:28px 0;border-top:1px solid var(--line);font:17px/1.5 Fraunces,serif;color:var(--mute)}
+.empty{padding:28px 20px;margin-top:10px;background:var(--card);border-radius:14px;font:17px/1.5 Fraunces,serif;color:var(--mute)}
+.lbl{margin:22px 0 0;font-size:13px;color:var(--mute);position:relative;z-index:2}
 .ticket{display:grid;grid-template-columns:minmax(0,1fr) 78px;background:var(--cream);color:#161616;margin-top:8px;position:relative}
 .ticket .main{padding:20px 18px}
 .ticket h2{font:400 24px/1.15 Fraunces,serif;margin:0}
@@ -147,16 +168,16 @@ form.f textarea{min-height:90px}
 .cola canvas{width:min(86vw,520px);aspect-ratio:4/3}
 .cola button{position:absolute;right:16px;bottom:16px;height:44px;padding:0 16px;border:1px solid #6f6a62;background:transparent;color:#d9d4ca;font:14px "Space Grotesk";cursor:pointer}
 .tail{height:30vh}
-@media(max-width:430px){.menu a.opt{display:none}.row{grid-template-columns:52px minmax(0,1fr) 66px;gap:9px}.th{width:66px;height:50px}.hr{font-size:20px}.row h3{font-size:18px}.two{grid-template-columns:1fr}}
+@media(max-width:430px){.menu a.opt{display:none}.row{grid-template-columns:62px minmax(0,1fr);gap:12px}.th{width:62px;height:90px}.row h3{font-size:18px}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .aviso{position:relative;z-index:2;margin-top:16px;padding:12px 14px;border:1px solid currentColor;font-size:15px;line-height:1.4}
-.cal{font-size:13px;min-height:40px;display:inline-flex;align-items:center;margin:8px 0 0 10px;text-decoration:none;vertical-align:middle}
-.row.np{grid-template-columns:62px minmax(0,1fr)}
+.cal{font-size:13px;min-height:36px;display:inline-flex;align-items:center;margin:2px 0 0;text-decoration:none;color:var(--mute)}
+
 .screen.blank{display:flex;align-items:flex-end}
 .foot{position:relative;z-index:2;margin:28px 0 40px;font:italic 14px/1.5 Fraunces,serif;color:var(--mute)}.foot div{font:13px/1.5 "Space Grotesk",sans-serif;font-style:normal;margin-top:8px}
 .ok-msg{border:1px solid currentColor;padding:14px;font:17px/1.5 Fraunces,serif;margin-top:12px}
 .hp{position:absolute;left:-9999px}
-@media(max-width:430px){.row.np{grid-template-columns:52px minmax(0,1fr)}}
+
 </style>
 </head>
 <body>
@@ -222,11 +243,13 @@ const LOGO='<svg width="22" height="34" viewBox="0 0 70 110" aria-hidden="true">
 const header=()=>'<header class="top"><div class="wrap"><a class="logo" href="#" aria-label="CINE GRATIS, inicio">'+LOGO+'<span><i>cine</i> <b>gratis</b></span></a><nav class="menu">'+[ON('sedes')&&'<a class="opt" href="#sedes">Sedes</a>',ON('calendarios')&&'<a class="opt" href="#calendario">Calendario</a>',ON('sumar')&&'<a href="#sumar">Sumá tu función</a>'].filter(Boolean).join('')+'</nav></div></header>';
 const tt=(f,link=true)=>link?'<a class="tt" href="#f-'+esc(f.id)+'">'+esc(f.titulo)+'</a>':'<span class="tt">'+esc(f.titulo)+'</span>';
 const screen=(f,inner,href)=>{const im=hasFoto(f)?'<img src="'+esc(f.foto)+'" alt="Fotograma de '+esc(f.titulo)+'" onerror="this.remove()">':'';return href?'<a class="screen" href="'+href+'">'+im+'<span class="cap">'+inner+'</span></a>':'<div class="screen">'+im+'<div class="cap">'+inner+'</div></div>'};
-function row(f){const s=sede(f),e=estado(f),ph=hasFoto(f);
-const hr=f.hora?'<div class="hr">'+esc(f.hora.slice(0,2))+'<small>:'+esc(f.hora.slice(3))+'</small>'+(e.k==='soon'?'<em>'+esc(e.t)+'</em>':'')+'</div>':'<div class="hr" style="font-size:13px">Varios horarios</div>';
-const sub=[f.director,f.extra,f.ciclo].filter(Boolean).join(' · ');
+const hue=t=>[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
+function row(f){const s=sede(f),e=estado(f),ph=hasFoto(f),h=hue(f.id||f.titulo);
+const hr='<span class="hr">'+(f.hora?esc(f.hora):'Varios horarios')+(e.k==='soon'?'<em>'+esc(e.t)+'</em>':'')+'</span>';
+const sub=[f.director,f.extra,f.ciclo].filter((x,i,a)=>x&&a.indexOf(x)===i).join(' · ');
 const st=e.k==='now'?'<span class="state"><i></i>Proyectando ahora · '+esc(e.t)+'</span>':e.k==='done'?'<span class="state" style="border-style:dashed">Terminó</span>':'';
-return '<div class="row'+(e.k?' '+e.k:'')+(ph?'':' np')+'">'+hr+'<div><h3>'+tt(f,e.k!=='susp')+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':'')+'<p class="where">'+esc(s.n)+(s.b?' · '+esc(s.b):'')+'</p>'+st+(e.k!=='susp'?'<span class="badge b-'+esc(f.entrada)+'">'+esc(ENT[f.entrada]||f.entrada)+'</span>'+(ON('calendarios')&&e.k!=='done'?'<a class="cal" href="'+esc(gcal(f))+'" target="_blank" rel="noopener">+ calendario</a>':''):'')+'</div>'+(ph?'<a class="th" href="#f-'+esc(f.id)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(f.foto.replace('/w780/','/w300/'))+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>':'')+(e.k==='susp'?'<span class="stamp">SUSPENDIDA</span>':'')+'</div>'};
+const po=ph?'<a class="th" href="#f-'+esc(f.id)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(f.foto.replace('/w780/','/w300/'))+'" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'ph\');this.parentNode.style.background=\'linear-gradient(155deg,hsl('+h+' 38% 34%),hsl('+((h+40)%360)+' 30% 12%) 75%)\';this.remove()"></a>':'<a class="th ph" href="#f-'+esc(f.id)+'" tabindex="-1" aria-hidden="true" style="background:linear-gradient(155deg,hsl('+h+' 38% 34%),hsl('+((h+40)%360)+' 30% 12%) 75%)"></a>';
+return '<div class="row'+(e.k?' '+e.k:'')+'">'+po+'<div><div class="top2">'+hr+(e.k!=='susp'?'<span class="badge b-'+esc(f.entrada)+'">'+esc(ENT[f.entrada]||f.entrada)+'</span>':'')+'</div><h3>'+tt(f,e.k!=='susp')+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':'')+'<p class="where">'+esc(s.n)+(s.b?' · '+esc(s.b):'')+'</p>'+st+(e.k!=='susp'&&ON('calendarios')&&e.k!=='done'?'<div><a class="cal" href="'+esc(gcal(f))+'" target="_blank" rel="noopener">+ calendario</a></div>':'')+'</div>'+(e.k==='susp'?'<span class="stamp">SUSPENDIDA</span>':'')+'</div>'};
 const FIN=()=>ON('fin')?'<section class="fin" id="fin"><h2>'+esc(T.fin.titulo)+'</h2><ul class="cred"><li><small>PROGRAMACIÓN</small>'+esc(T.fin.programacion)+'</li><li><small>AFICHES Y FOTOGRAMAS</small>'+esc(T.pie.creditos)+'</li><li><small>ANTES DE IR</small>'+esc(T.fin.antes)+'</li><li><small>CONTACTO</small>'+esc(CONTACTO)+' · <a href="https://instagram.com/'+esc(IG)+'" target="_blank" rel="noopener">@'+esc(IG)+'</a></li><li><small>UNA AGENDA DE</small><i style="font-family:Fraunces">cine</i> <b style="font-family:Fraunces">gratis</b></li></ul></section>':'<footer class="foot">'+esc(T.pie.texto)+'<div>Escribinos a '+esc(CONTACTO)+' · <a href="https://instagram.com/'+esc(IG)+'" target="_blank" rel="noopener">@'+esc(IG)+'</a> en Instagram</div><div>'+esc(T.pie.creditos)+'</div></footer>';
 const aviso=()=>{const a=T.aviso||{};if(!a.activo||!a.texto||(a.hasta&&String(a.hasta).slice(0,10)<HOY))return '';return '<div class="aviso" role="status">'+esc(a.texto)+(okUrl(a.link)?' <a href="'+esc(a.link)+'" target="_blank" rel="noopener">Más info</a>':'')+'</div>'};
 
@@ -299,6 +322,7 @@ requestAnimationFrame(fr)};requestAnimationFrame(fr)}
 /* filtros */
 let st={view:'hoy',day:HOY,zona:'todas',ent:'todas',sede:'todas'};
 try{const s=JSON.parse(store.get('cg-f')||'{}');['zona','ent','sede'].forEach(k=>{if(s[k])st[k]=s[k]})}catch(e){}
+if(st.ent!=='libre')st.ent='todas';
 const saveF=()=>store.set('cg-f',JSON.stringify({zona:st.zona,ent:st.ent,sede:st.sede}));
 const pass=f=>(st.zona==='todas'||sede(f).z===st.zona)&&(st.ent==='todas'||(st.ent==='libre'?f.entrada==='libre':f.entrada!=='libre'))&&(st.sede==='todas'||f.sede===st.sede);
 const byDay=d=>F.filter(f=>f.fecha===d&&pass(f));
@@ -307,17 +331,18 @@ const pickOf=d=>{const p=PICK[d];const f=p&&F.find(x=>x.id===p[0]&&!x.suspendida
 function agenda(sig){
 const v=st.view,d=v==='manana'?add(HOY,1):v==='dia'?st.day:HOY,multi=v==='semana'||v==='todo';
 let list,kick,title;
-if(v==='semana'){list=DAYS.flatMap(byDay);kick='Del '+dLong(DAYS[0])+' al '+dLong(DAYS[6]);title=list.length?'Esta semana hay '+numero(list.length,'función gratis','funciones gratis'):'Esta semana no hay funciones con esos filtros'}
-else if(v==='todo'){list=F.filter(f=>f.fecha>=HOY&&pass(f));kick='Todo lo que ya está anunciado';title=list.length?'Hay '+numero(list.length,'función gratis','funciones gratis')+' por delante':'No hay funciones con esos filtros'}
-else{list=byDay(d);kick=cap(dLong(d));const q=d===HOY?'Hoy':d===add(HOY,1)?'Mañana':cap(dLong(d));title=list.length?q+' hay '+numero(list.length,'función gratis','funciones gratis'):q+' no hay funciones con esos filtros'}
+if(v==='semana'){list=DAYS.flatMap(byDay);kick='Del '+dLong(DAYS[0])+' al '+dLong(DAYS[6]);title=list.length?'Esta semana, <em>'+numero(list.length,'función','funciones')+'</em> gratis':'Esta semana no hay funciones con esos filtros'}
+else if(v==='todo'){list=F.filter(f=>f.fecha>=HOY&&pass(f));kick='Todo lo que ya está anunciado';title=list.length?'<em>'+cap(numero(list.length,'función','funciones'))+'</em> gratis por delante':'No hay funciones con esos filtros'}
+else{list=byDay(d);kick=cap(dLong(d));const q=d===HOY?'Hoy':d===add(HOY,1)?'Mañana':cap(dLong(d));title=list.length?q+', <em>'+numero(list.length,'función','funciones')+'</em> gratis':q+', sin funciones con esos filtros'}
 const P=ON('elegida')&&!multi?pickOf(d):null;
 const sedOpts='<option value="todas">Todas las sedes</option>'+Object.keys(SED).sort((a,b)=>SED[a].n.localeCompare(SED[b].n)).map(k=>'<option value="'+esc(k)+'"'+(st.sede===k?' selected':'')+'>'+esc(SED[k].n)+'</option>').join('');
-let h='<main class="wrap col">'+aviso()+'<section class="hero"><p class="kicker">'+esc(kick)+'</p><h1 class="count">'+esc(title)+'</h1><p class="lede">'+esc(T.portada.bajada)+'</p>'+
-'<div class="tabs" role="group" aria-label="Período">'+[['hoy','Hoy'],['manana','Mañana'],['semana','Semana'],['todo','Todo']].map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(v===k)+'">'+l+'</button>').join('')+'</div>'+
-'<div class="filters"><span role="group" aria-label="Zona" style="display:flex;gap:6px;flex-wrap:wrap">'+[['todas','CABA y conurbano'],['CABA','CABA'],['Conurbano','Conurbano']].map(([k,l])=>'<button class="chip" data-z="'+k+'" aria-pressed="'+(st.zona===k)+'">'+l+'</button>').join('')+'</span><label class="sr" for="fe">Entrada</label><select id="fe"><option value="todas">Cualquier entrada</option><option value="libre"'+(st.ent==='libre'?' selected':'')+'>Solo entrada libre</option><option value="reserva"'+(st.ent==='reserva'?' selected':'')+'>Con reserva o retiro</option></select><label class="sr" for="fs">Sede</label><select id="fs">'+sedOpts+'</select></div>'+
-'<div class="days" aria-label="Próximos siete días">'+DAYS.map(x=>'<button data-d="'+x+'" aria-current="'+(!multi&&x===d)+'">'+DN[dt(x).getDay()].slice(0,3)+'<b>'+dt(x).getDate()+'</b><span>'+byDay(x).length+'</span></button>').join('')+'</div>'+
-(ON('proyector')&&T.portada.guia?'<p class="cue">'+esc(T.portada.guia)+'</p>':'')+
-(P&&pass(P.f)?screen(P.f,'<p style="margin:0 0 6px">LA ELEGIDA · '+esc(cap(dLong(P.f.fecha)))+'</p><h2>'+esc(P.f.titulo)+'</h2><p>'+esc([P.f.hora,sede(P.f).n].filter(Boolean).join(' · '))+'</p>','#f-'+esc(P.f.id))+(P.t?'<p class="why">'+esc(P.t)+'</p>':''):'')+'</section><section class="list">';
+const zl=st.zona==='todas'?'CABA y conurbano':st.zona;
+const ch=(attr,k,l,on)=>'<button class="chip" '+attr+'="'+k+'" aria-pressed="'+on+'">'+l+'</button>';
+let h='<main class="wrap col">'+aviso()+'<section class="hero"><h1 class="count">'+title+'</h1><p class="sub">'+esc(kick)+' · '+esc(zl)+(T.portada.bajada?'<br><i>'+esc(T.portada.bajada)+'</i>':'')+'</p>'+
+'<div class="days" aria-label="Próximos siete días">'+DAYS.map(x=>{const n=byDay(x).length;return '<button data-d="'+x+'" class="'+(n?'':'zero')+'" aria-current="'+(!multi&&x===d)+'">'+DN[dt(x).getDay()].slice(0,3)+'<b>'+dt(x).getDate()+'</b><span>'+(n||'–')+'</span></button>'}).join('')+'</div>'+
+'<div class="fl" role="group" aria-label="Filtros">'+ch('data-v','semana','Semana',v==='semana')+ch('data-v','todo','Todo lo anunciado',v==='todo')+'<span class="sep"></span>'+[['todas','CABA y conurbano'],['CABA','CABA'],['Conurbano','Conurbano']].map(([k,l])=>ch('data-z',k,l,st.zona===k)).join('')+'<span class="sep"></span>'+ch('data-e',st.ent==='libre'?'todas':'libre','Sin reserva',st.ent==='libre')+'<label class="sr" for="fs">Sede</label><select id="fs">'+sedOpts+'</select></div>'+
+(P&&pass(P.f)?screen(P.f,'<small>La elegida'+(P.f.hora?' · '+esc(P.f.hora):'')+'</small><h2>'+esc(P.f.titulo)+'</h2>'+(P.t?'<p class="why2">'+esc(P.t)+'</p>':'')+'<p class="w">'+esc(sede(P.f).n)+(sede(P.f).b?', '+esc(sede(P.f).b):'')+' · '+esc(ENT[P.f.entrada]||P.f.entrada)+'</p>','#f-'+esc(P.f.id)).replace('class="screen"','class="screen feat"'):'')+
+(list.length&&!multi?'<p class="lbl">Toda la cartelera, por horario</p>':'')+'</section><section class="list">';
 if(!list.length)h+='<div class="empty blk">'+esc(T.portada.vacio)+'</div>';
 else if(multi){[...new Set(list.map(f=>f.fecha))].forEach((x,i)=>{h+='<h2 class="rollo">'+(ON('rollos')?'<span>ROLLO '+(i+1)+'</span>':'')+esc(cap(dLong(x)))+'</h2>'+list.filter(f=>f.fecha===x).map(row).join('')})}
 else h+=list.map(row).join('');
@@ -327,10 +352,10 @@ const Lk=[ON('calendarios')&&['#calendario',T.calendario.titulo],ON('sumar')&&['
 if(Lk.length)h+='<section class="links blk" style="margin-top:12px">'+Lk.map(([u,t])=>'<a href="'+u+'"><span>'+esc(t)+'</span><span aria-hidden="true">→</span></a>').join('')+'</section>';
 h+=FIN()+'<div class="tail"></div></main>';
 stage(sig,h);
-app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{st.view=b.dataset.v;render(true)});
+app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{st.view=st.view===b.dataset.v?'hoy':b.dataset.v;if(st.view==='hoy')st.day=HOY;render(true)});
 app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st.day=b.dataset.d;st.view=b.dataset.d===HOY?'hoy':'dia';render(true)});
 app.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{st.zona=b.dataset.z;saveF();render(true)});
-app.querySelector('#fe').onchange=e=>{st.ent=e.target.value;saveF();render(true)};
+app.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{st.ent=b.dataset.e;saveF();render(true)});
 app.querySelector('#fs').onchange=e=>{st.sede=e.target.value;saveF();render(true)};
 const nl=app.querySelector('#nl');if(!nl)return;const er=app.querySelector('#nle'),ml=app.querySelector('#mail');ml.oninput=()=>er.textContent='';
 nl.onsubmit=async e=>{e.preventDefault();const v=ml.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){er.textContent='Escribí un correo válido.';return}
