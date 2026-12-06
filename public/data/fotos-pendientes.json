@@ -1,54 +1,9 @@
 [
   {
-    "id": "alfredo-arias-1206",
-    "titulo": "Alfredo Arias, el hombre de las mil y una cabezas",
-    "fecha": "2026-12-06",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "nadador-1206",
-    "titulo": "El nadador",
-    "fecha": "2026-12-06",
-    "sede": "Palacio Libertad",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
     "id": "festivalito-2-1206",
     "titulo": "Festivalito de cine para infancias II",
     "fecha": "2026-12-06",
     "sede": "Museo del Cine Pablo Ducrós Hicken",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "sonata-otono-1206",
-    "titulo": "Sonata de otoño",
-    "fecha": "2026-12-06",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "guemes-1206",
-    "titulo": "Güemes, la tierra en armas",
-    "fecha": "2026-12-06",
-    "sede": "Museo del Cine Pablo Ducrós Hicken",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "julio-felices-1206",
-    "titulo": "Julio, felices por siempre",
-    "fecha": "2026-12-06",
-    "sede": "Palacio Libertad",
     "foto": "",
     "link": "",
     "credito_foto": ""
@@ -72,51 +27,6 @@
     "credito_foto": ""
   },
   {
-    "id": "las-hijas-1206",
-    "titulo": "Las hijas",
-    "fecha": "2026-12-06",
-    "sede": "Centro Cultural 25 de Mayo",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "alfredo-arias-1209",
-    "titulo": "Alfredo Arias, el hombre de las mil y una cabezas",
-    "fecha": "2026-12-09",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "alfredo-arias-1210",
-    "titulo": "Alfredo Arias, el hombre de las mil y una cabezas",
-    "fecha": "2026-12-10",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "noche-1210",
-    "titulo": "La noche está marchándose ya",
-    "fecha": "2026-12-10",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "alfredo-arias-1211",
-    "titulo": "Alfredo Arias, el hombre de las mil y una cabezas",
-    "fecha": "2026-12-11",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
     "id": "mundos-posibles-1211",
     "titulo": "Mundos Posibles: cortos indie",
     "fecha": "2026-12-11",
@@ -126,118 +36,10 @@
     "credito_foto": ""
   },
   {
-    "id": "emi-1211",
-    "titulo": "EMI",
-    "fecha": "2026-12-11",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "alfredo-arias-1212",
-    "titulo": "Alfredo Arias, el hombre de las mil y una cabezas",
-    "fecha": "2026-12-12",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
     "id": "mundos-posibles-1212",
     "titulo": "Mundos Posibles: cortos indie",
     "fecha": "2026-12-12",
     "sede": "Casa Nacional del Bicentenario",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "circo-1212",
-    "titulo": "Una vez, un circo",
-    "fecha": "2026-12-12",
-    "sede": "Palacio Libertad",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "alfredo-arias-1213",
-    "titulo": "Alfredo Arias, el hombre de las mil y una cabezas",
-    "fecha": "2026-12-13",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "rutas-febrero-1213",
-    "titulo": "Las rutas en febrero",
-    "fecha": "2026-12-13",
-    "sede": "Palacio Libertad",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "verano-monica-1213",
-    "titulo": "Un verano con Mónica",
-    "fecha": "2026-12-13",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "nadador-1213",
-    "titulo": "El nadador",
-    "fecha": "2026-12-13",
-    "sede": "Palacio Libertad",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "alfredo-arias-1216",
-    "titulo": "Alfredo Arias, el hombre de las mil y una cabezas",
-    "fecha": "2026-12-16",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "alfredo-arias-1217",
-    "titulo": "Alfredo Arias, el hombre de las mil y una cabezas",
-    "fecha": "2026-12-17",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "alfredo-arias-1218",
-    "titulo": "Alfredo Arias, el hombre de las mil y una cabezas",
-    "fecha": "2026-12-18",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "alfredo-arias-1219",
-    "titulo": "Alfredo Arias, el hombre de las mil y una cabezas",
-    "fecha": "2026-12-19",
-    "sede": "Centro Cultural Borges",
-    "foto": "",
-    "link": "",
-    "credito_foto": ""
-  },
-  {
-    "id": "alfredo-arias-1220",
-    "titulo": "Alfredo Arias, el hombre de las mil y una cabezas",
-    "fecha": "2026-12-20",
-    "sede": "Centro Cultural Borges",
     "foto": "",
     "link": "",
     "credito_foto": ""

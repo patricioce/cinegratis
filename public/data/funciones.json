@@ -557,7 +557,9 @@
     "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
     "oculta": false,
     "manual": false,
-    "id": "olimpia-1205"
+    "id": "olimpia-1205",
+    "foto": "https://image.tmdb.org/t/p/w780/xHEc2Mrvd7OXHxH1cr29Nod0MGx.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-05",
@@ -574,7 +576,8 @@
     "manual": false,
     "id": "woyzeck-1205",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/WOYZECK_Foto_01-e1794841000100.jpg",
-    "credito_foto": "Cine York (Municipio de Vicente López)"
+    "credito_foto": "Cine York (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=HFRRq-UGOHc"
   },
   {
     "fecha": "2026-12-05",
@@ -589,7 +592,10 @@
     "fuente": "https://otroscines.com/post/toda-la-programacion-de-la-7a-semana-de-cine-latinoamericano-en-buenos-aires",
     "oculta": false,
     "manual": false,
-    "id": "rodrigo-d-1205"
+    "id": "rodrigo-d-1205",
+    "foto": "https://image.tmdb.org/t/p/w780/gxUbVZvBqQEtzEjL0xMSViQhP4C.jpg",
+    "credito_foto": "TMDB",
+    "trailer": "https://www.youtube.com/watch?v=UnM3J-j1CU8"
   },
   {
     "fecha": "2026-12-05",
@@ -602,7 +608,9 @@
     "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
     "oculta": false,
     "manual": false,
-    "id": "dante-1205"
+    "id": "dante-1205",
+    "foto": "https://image.tmdb.org/t/p/w500/x5rdXxVdxcUeWYI6RLZObueal3w.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-05",
@@ -616,7 +624,10 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "circo-1205"
+    "id": "circo-1205",
+    "foto": "https://image.tmdb.org/t/p/w500/yH1xMtKJ6ZTEJQVsxsGSv1byk4v.jpg",
+    "credito_foto": "TMDB",
+    "trailer": "https://www.youtube.com/watch?v=MaPvmJEY34E"
   },
   {
     "fecha": "2026-12-05",
@@ -643,7 +654,10 @@
     "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
     "oculta": false,
     "manual": false,
-    "id": "chicas-tristes-1205"
+    "id": "chicas-tristes-1205",
+    "foto": "https://image.tmdb.org/t/p/w780/57cJShfnln2CkL4tBNpYGtxFDn4.jpg",
+    "credito_foto": "TMDB",
+    "trailer": "https://www.youtube.com/watch?v=DxyqsyXlm8U"
   },
   {
     "fecha": "2026-12-05",
@@ -660,7 +674,8 @@
     "manual": false,
     "id": "nosferatu-1205",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USAR-ESTA_Nosferatu-e1794841526748.jpg",
-    "credito_foto": "Cine York (Municipio de Vicente López)"
+    "credito_foto": "Cine York (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=S1Rachk7ipI"
   },
   {
     "fecha": "2026-12-05",
@@ -673,7 +688,9 @@
     "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
     "oculta": false,
     "manual": false,
-    "id": "sanguine-1205"
+    "id": "sanguine-1205",
+    "foto": "https://image.tmdb.org/t/p/w780/jySTVXi8UDajVgYh01KavKtY4YJ.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-06",
@@ -687,7 +704,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "nadador-1206"
+    "id": "nadador-1206",
+    "foto": "https://image.tmdb.org/t/p/w500/2dqDemD6CfV5XRgzxbTvonCm2QV.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-06",
@@ -718,7 +737,8 @@
     "manual": false,
     "id": "kiki-1206",
     "foto": "https://lumiton.ar/wp-content/uploads/2025/12/Kiki_Entregas_a_domicilio-fotograma-e1766168257734.jpg",
-    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=4bG17OYs-GA"
   },
   {
     "fecha": "2026-12-06",
@@ -748,7 +768,10 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "sonata-otono-1206"
+    "id": "sonata-otono-1206",
+    "foto": "https://image.tmdb.org/t/p/w780/ozNapY9iczRr6FYKRbLLM00szCW.jpg",
+    "credito_foto": "TMDB",
+    "trailer": "https://www.youtube.com/watch?v=WDOTDB2cTSg"
   },
   {
     "fecha": "2026-12-06",
@@ -764,7 +787,8 @@
     "manual": false,
     "id": "hechizo-luna-1206",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Hechizo-de-luna-e1794844705979.jpg",
-    "credito_foto": "Cine York (Municipio de Vicente López)"
+    "credito_foto": "Cine York (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=MN3sPq9RJKM"
   },
   {
     "fecha": "2026-12-06",
@@ -779,7 +803,9 @@
     "fuente": "https://otroscines.com/post/toda-la-programacion-de-la-7a-semana-de-cine-latinoamericano-en-buenos-aires",
     "oculta": false,
     "manual": false,
-    "id": "guemes-1206"
+    "id": "guemes-1206",
+    "foto": "https://image.tmdb.org/t/p/w780/jYQ2YUyJMSV8W5vjEN5G5tLSDLn.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-06",
@@ -793,7 +819,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "julio-felices-1206"
+    "id": "julio-felices-1206",
+    "foto": "https://image.tmdb.org/t/p/w780/qTphbnjqAfgjxC1GDvqJxKzvlFR.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-06",
@@ -853,7 +881,8 @@
     "manual": false,
     "id": "aguirre-1206",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Portada_AGUIRRE_Foto_03-e1794837995913.jpg",
-    "credito_foto": "Cine York (Municipio de Vicente López)"
+    "credito_foto": "Cine York (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=eJDuicFyJPg"
   },
   {
     "fecha": "2026-12-06",
@@ -866,7 +895,9 @@
     "fuente": "https://www.otroscines.com/post/presentan-en-buenos-aires-lo-mejor-de-los-festivales-de-sitges-y-biarritz",
     "oculta": false,
     "manual": false,
-    "id": "las-hijas-1206"
+    "id": "las-hijas-1206",
+    "foto": "https://image.tmdb.org/t/p/w500/kIDnBjzo6JW1PZlfFjQk66J9ZpJ.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-09",
@@ -898,7 +929,8 @@
     "manual": false,
     "id": "despabilate-1209",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USARESTA_Copia-de-Despabilate2-Eliseo-Subiela-Moglia-scaled-e1795019106362.jpg",
-    "credito_foto": "Cine York (Municipio de Vicente López)"
+    "credito_foto": "Cine York (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=alusUzI4j84"
   },
   {
     "fecha": "2026-12-10",
@@ -930,7 +962,8 @@
     "id": "perfume-1210",
     "director": "Lucía S. Ruiz y Andrea Testa",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Perfume-una-pelicula-de-Maria-Gabriela-Epumer-e1794938352823.jpg",
-    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=sxDObOxhSnQ"
   },
   {
     "fecha": "2026-12-10",
@@ -947,7 +980,8 @@
     "manual": false,
     "id": "amantes-polar-1210",
     "foto": "https://bcn.gob.ar/images/principales/450x0_amantescirculopolar.jpg",
-    "credito_foto": "Biblioteca del Congreso"
+    "credito_foto": "Biblioteca del Congreso",
+    "trailer": "https://www.youtube.com/watch?v=kkbBoTitGpc"
   },
   {
     "fecha": "2026-12-11",
@@ -990,7 +1024,10 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "emi-1211"
+    "id": "emi-1211",
+    "foto": "https://image.tmdb.org/t/p/w780/gdpmElF9rV7m7yihbxFkym42KK3.jpg",
+    "credito_foto": "TMDB",
+    "trailer": "https://www.youtube.com/watch?v=NfWGlbssxBU"
   },
   {
     "fecha": "2026-12-11",
@@ -1050,7 +1087,10 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "circo-1212"
+    "id": "circo-1212",
+    "foto": "https://image.tmdb.org/t/p/w500/yH1xMtKJ6ZTEJQVsxsGSv1byk4v.jpg",
+    "credito_foto": "TMDB",
+    "trailer": "https://www.youtube.com/watch?v=MaPvmJEY34E"
   },
   {
     "fecha": "2026-12-12",
@@ -1080,7 +1120,10 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "rutas-febrero-1213"
+    "id": "rutas-febrero-1213",
+    "foto": "https://image.tmdb.org/t/p/w780/7Ez5GbTnSEraGfwCn8ozvLzOXuh.jpg",
+    "credito_foto": "TMDB",
+    "trailer": "https://www.youtube.com/watch?v=hbCju6WZ_cE"
   },
   {
     "fecha": "2026-12-13",
@@ -1096,7 +1139,8 @@
     "manual": false,
     "id": "castillo-1213",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/El_castillo_ambulante.jpg",
-    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=iwROgK94zcM"
   },
   {
     "fecha": "2026-12-13",
@@ -1126,7 +1170,10 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "verano-monica-1213"
+    "id": "verano-monica-1213",
+    "foto": "https://image.tmdb.org/t/p/w780/kF5UhtIbadVqR0sfhzBBmwq8ToG.jpg",
+    "credito_foto": "TMDB",
+    "trailer": "https://www.youtube.com/watch?v=W_yx-_D7b-c"
   },
   {
     "fecha": "2026-12-13",
@@ -1142,7 +1189,8 @@
     "manual": false,
     "id": "cuatro-bodas-1213",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Cuatro-bodas-y-un-funeral-e1794844813315.jpeg",
-    "credito_foto": "Cine York (Municipio de Vicente López)"
+    "credito_foto": "Cine York (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=tvdlnbfaJ3E"
   },
   {
     "fecha": "2026-12-13",
@@ -1156,7 +1204,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "nadador-1213"
+    "id": "nadador-1213",
+    "foto": "https://image.tmdb.org/t/p/w500/2dqDemD6CfV5XRgzxbTvonCm2QV.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-13",
@@ -1172,7 +1222,8 @@
     "manual": false,
     "id": "estacion-zombie-1213",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/ESTACION-ZOMBIE-e1794853934595.jpg",
-    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=vtoi708GPWk"
   },
   {
     "fecha": "2026-12-13",
@@ -1204,7 +1255,8 @@
     "id": "invierno-1216",
     "extra": "2020 · Argentina · 90 min · antes, el corto Juego vivo (2008, 35 mm)",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USARESTA_Copia-de-MQV_Still_EscBaile_01b-e1795021627204.jpg",
-    "credito_foto": "Cine York (Municipio de Vicente López)"
+    "credito_foto": "Cine York (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=L7rt6Say0Is"
   },
   {
     "fecha": "2026-12-16",
@@ -1252,7 +1304,8 @@
     "manual": false,
     "id": "orgullo-1217",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/ORGULLO-Y-PREJUICO-scaled-e1794939601433.jpg",
-    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=HnTST2gKv08"
   },
   {
     "fecha": "2026-12-17",
@@ -1316,7 +1369,8 @@
     "director": "Alejo Moguillansky",
     "extra": "2025 · Argentina · 106 min",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/1_USARESTA_Copia-de-Still-Photo-1-PIN-DE-FARTIE-Fernanda-Gimenez-Serur-scaled-e1795028355190.jpg",
-    "credito_foto": "Cine York (Municipio de Vicente López)"
+    "credito_foto": "Cine York (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=e2q-umyxsg4"
   },
   {
     "fecha": "2026-12-19",
@@ -1332,7 +1386,8 @@
     "director": "Lorenzo Ferro y Lucas A. Vignale",
     "extra": "2026 · Argentina · 75 min",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Copia-de-Eltrenfluvial_Foto-2-Dante-Calissano-e1795028618736.jpg",
-    "credito_foto": "Cine York (Municipio de Vicente López)"
+    "credito_foto": "Cine York (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=1DFDtbQPeSQ"
   },
   {
     "fecha": "2026-12-20",
@@ -1348,7 +1403,8 @@
     "id": "toy-story-1220",
     "director": "Andrew Stanton y McKenna Harris",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Toy-Story-5-scaled-e1794931059331.jpg",
-    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=c51ND9Hdbw0"
   },
   {
     "fecha": "2026-12-20",
@@ -1364,7 +1420,8 @@
     "manual": false,
     "id": "harry-sally-1220",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Cuando-Harry-conicio-a-Sally-scaled-e1794844437150.jpg",
-    "credito_foto": "Cine York (Municipio de Vicente López)"
+    "credito_foto": "Cine York (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=-E10AcydCuk"
   },
   {
     "fecha": "2026-12-20",
@@ -1380,7 +1437,8 @@
     "director": "Takashi Yamazaki",
     "extra": "2026 · Japón · 135 min",
     "foto": "https://lumiton.ar/wp-content/uploads/2026/11/Portada_Apocalipsis-scaled-e1794853323559.jpg",
-    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)"
+    "credito_foto": "Centro Cultural Munro (Municipio de Vicente López)",
+    "trailer": "https://www.youtube.com/watch?v=kw0YhiqOPFg"
   },
   {
     "fecha": "2026-12-06",
@@ -1394,7 +1452,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "alfredo-arias-1206"
+    "id": "alfredo-arias-1206",
+    "foto": "https://image.tmdb.org/t/p/w500/upvIDmXxKxmi7P9zzuzMpOyvjjr.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-09",
@@ -1408,7 +1468,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "alfredo-arias-1209"
+    "id": "alfredo-arias-1209",
+    "foto": "https://image.tmdb.org/t/p/w500/upvIDmXxKxmi7P9zzuzMpOyvjjr.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-10",
@@ -1422,7 +1484,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "alfredo-arias-1210"
+    "id": "alfredo-arias-1210",
+    "foto": "https://image.tmdb.org/t/p/w500/upvIDmXxKxmi7P9zzuzMpOyvjjr.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-10",
@@ -1435,7 +1499,10 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
     "oculta": false,
     "manual": false,
-    "id": "noche-1210"
+    "id": "noche-1210",
+    "foto": "https://image.tmdb.org/t/p/w780/qAFe22Cvj7wzp6MjUysk9fnWR4.jpg",
+    "credito_foto": "TMDB",
+    "trailer": "https://www.youtube.com/watch?v=uvr3OK9CPcc"
   },
   {
     "fecha": "2026-12-11",
@@ -1449,7 +1516,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "alfredo-arias-1211"
+    "id": "alfredo-arias-1211",
+    "foto": "https://image.tmdb.org/t/p/w500/upvIDmXxKxmi7P9zzuzMpOyvjjr.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-12",
@@ -1463,7 +1532,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "alfredo-arias-1212"
+    "id": "alfredo-arias-1212",
+    "foto": "https://image.tmdb.org/t/p/w500/upvIDmXxKxmi7P9zzuzMpOyvjjr.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-13",
@@ -1477,7 +1548,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "alfredo-arias-1213"
+    "id": "alfredo-arias-1213",
+    "foto": "https://image.tmdb.org/t/p/w500/upvIDmXxKxmi7P9zzuzMpOyvjjr.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-16",
@@ -1491,7 +1564,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "alfredo-arias-1216"
+    "id": "alfredo-arias-1216",
+    "foto": "https://image.tmdb.org/t/p/w500/upvIDmXxKxmi7P9zzuzMpOyvjjr.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-17",
@@ -1505,7 +1580,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "alfredo-arias-1217"
+    "id": "alfredo-arias-1217",
+    "foto": "https://image.tmdb.org/t/p/w500/upvIDmXxKxmi7P9zzuzMpOyvjjr.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-18",
@@ -1519,7 +1596,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "alfredo-arias-1218"
+    "id": "alfredo-arias-1218",
+    "foto": "https://image.tmdb.org/t/p/w500/upvIDmXxKxmi7P9zzuzMpOyvjjr.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-19",
@@ -1533,7 +1612,9 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "alfredo-arias-1219"
+    "id": "alfredo-arias-1219",
+    "foto": "https://image.tmdb.org/t/p/w500/upvIDmXxKxmi7P9zzuzMpOyvjjr.jpg",
+    "credito_foto": "TMDB"
   },
   {
     "fecha": "2026-12-20",
@@ -1547,6 +1628,8 @@
     "fuente": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
     "oculta": false,
     "manual": false,
-    "id": "alfredo-arias-1220"
+    "id": "alfredo-arias-1220",
+    "foto": "https://image.tmdb.org/t/p/w500/upvIDmXxKxmi7P9zzuzMpOyvjjr.jpg",
+    "credito_foto": "TMDB"
   }
 ]
