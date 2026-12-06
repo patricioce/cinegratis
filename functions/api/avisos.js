@@ -10,8 +10,9 @@
 //
 // Los datos viven en Brevo: lista "CINE GRATIS · Avisos" y los atributos
 // SIGUE_SEDES, SIGUE_DIRECTORES y SIGUE_CICLOS (texto separado por "|").
-// Los links se firman con una clave derivada de BREVO_API_KEY, así no hace
-// falta otra variable. scripts/avisos.py usa la misma firma.
+// Los links se firman con una clave derivada de BREVO_API_KEY. El link a "Mis
+// avisos" queda guardado en el atributo AVISOS_LINK, y scripts/avisos.py lo
+// usa tal cual en los mails de los jueves.
 
 const REMITENTE = { name: 'CINE GRATIS', email: 'hola@cinegratis.com.ar' };
 const SITIO = 'https://cinegratis.com.ar';
@@ -19,6 +20,7 @@ const LISTA = 'CINE GRATIS · Avisos';
 const LISTA_CARTA = 25;          // la lista de la carta de los jueves
 const CARPETA = 24;              // carpeta CINE GRATIS en Brevo
 const ATRIB = { sedes: 'SIGUE_SEDES', directores: 'SIGUE_DIRECTORES', ciclos: 'SIGUE_CICLOS' };
+const ATRIB_LINK = 'AVISOS_LINK';   // link a "Mis avisos" que usa el envío de los jueves
 const MAX = 20;                  // seguimientos por persona
 const VIGENCIA_PEDIDO = 7 * 864e5;
 
@@ -61,7 +63,7 @@ async function brevo(env, metodo, ruta, cuerpo) {
 let LISTA_ID = null, ATRIB_OK = false;
 async function preparar(env) {
   if (!ATRIB_OK) {
-    for (const a of Object.values(ATRIB)) await brevo(env, 'POST', '/contacts/attributes/normal/' + a, { type: 'text' }); // si ya existe, Brevo responde 400 y seguimos
+    for (const a of [...Object.values(ATRIB), ATRIB_LINK]) await brevo(env, 'POST', '/contacts/attributes/normal/' + a, { type: 'text' }); // si ya existe, Brevo responde 400 y seguimos
     ATRIB_OK = true;
   }
   if (!LISTA_ID) {
@@ -144,11 +146,12 @@ export async function onRequest({ request, env }) {
       const lista = await preparar(env);
       const antes = await seguimientos(env, tk.e);
       const nuevo = { sedes: juntar(antes.sedes, tk.sedes || []), directores: juntar(antes.directores, tk.directores || []), ciclos: juntar(antes.ciclos, tk.ciclos || []) };
-      const attributes = { [ATRIB.sedes]: nuevo.sedes.join('|'), [ATRIB.directores]: nuevo.directores.join('|'), [ATRIB.ciclos]: nuevo.ciclos.join('|') };
+      const m = await firmar(env, { e: tk.e, m: 1 });
+      const attributes = { [ATRIB.sedes]: nuevo.sedes.join('|'), [ATRIB.directores]: nuevo.directores.join('|'), [ATRIB.ciclos]: nuevo.ciclos.join('|'),
+                           [ATRIB_LINK]: SITIO + '/#avisos?t=' + encodeURIComponent(m) };
       const listIds = [lista].concat(tk.c ? [LISTA_CARTA] : []);
       const r = await brevo(env, 'POST', '/contacts', { email: tk.e, attributes, listIds, updateEnabled: true });
       if (!r.ok) return Response.redirect(SITIO + '/#avisos?error=guardar', 303);
-      const m = await firmar(env, { e: tk.e, m: 1 });
       return Response.redirect(SITIO + '/#avisos?ok=1&t=' + encodeURIComponent(m), 303);
     }
 

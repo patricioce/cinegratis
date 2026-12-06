@@ -14,7 +14,7 @@ BREVO_API_KEY en GitHub.
 Con --prueba no manda nada: muestra a quién le escribiría y qué.
 Con --solo=correo@ejemplo.com manda solo a esa persona (para probar).
 """
-import urllib.parse, base64, datetime, hashlib, hmac, html, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
+import urllib.parse, datetime, html, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ESTADO = os.path.join(ROOT, 'scripts', 'avisos-estado.json')
@@ -36,24 +36,20 @@ def norm(s):
     return re.sub(r'[^a-z0-9]+', ' ', s).strip()
 
 
-def b64u(b):
-    return base64.urlsafe_b64encode(b).decode().rstrip('=')
-
-
-def firmar(obj):
-    """Misma firma que functions/api/avisos.js, para el link de "Mis avisos"."""
-    clave = hashlib.sha256(('avisos:' + KEY).encode()).digest()
-    cuerpo = b64u(json.dumps(obj, separators=(',', ':'), ensure_ascii=False).encode())
-    return cuerpo + '.' + b64u(hmac.new(clave, cuerpo.encode(), hashlib.sha256).digest())
-
-
 def brevo(metodo, ruta, cuerpo=None):
     req = urllib.request.Request('https://api.brevo.com/v3' + ruta, method=metodo,
                                  data=json.dumps(cuerpo).encode() if cuerpo is not None else None,
                                  headers={'api-key': KEY, 'accept': 'application/json', 'content-type': 'application/json'})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        txt = r.read().decode()
-        return json.loads(txt) if txt else {}
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            txt = r.read().decode()
+            return json.loads(txt) if txt else {}
+    except urllib.error.HTTPError as e:
+        cuerpo = e.read().decode('utf-8', 'ignore')[:300]
+        if e.code == 401:
+            print('avisos.py: Brevo rechazó la clave (401): %s' % cuerpo)
+            print('Si dice "unrecognised IP address", en Brevo: Settings > Security > Authorized IPs, desactivá el bloqueo de IPs desconocidas.')
+        raise urllib.error.HTTPError(e.url, e.code, cuerpo, e.headers, None)
 
 
 def partir(s):
@@ -105,11 +101,11 @@ def agrupar(funciones):
     return out
 
 
-def mail(email, funciones, sig, S):
+def mail(email, funciones, sig, S, gestion):
     funciones = agrupar(funciones)
     n = len(funciones)
     asunto = 'Hay una función nueva de lo que seguís' if n == 1 else 'Hay %d funciones nuevas de lo que seguís' % n
-    gestion = SITIO + '/#avisos?t=' + urllib.parse.quote(firmar({'e': email, 'm': 1}), safe='')
+    gestion = gestion if gestion.startswith(SITIO + '/#avisos?t=') else SITIO + '/#avisos'
     filas = ''
     for f in funciones:
         s = S.get(f['sede'], {})
@@ -188,7 +184,7 @@ def main():
         if PRUEBA:
             continue
         try:
-            brevo('POST', '/smtp/email', mail(email, suyas[:40], sig, S))
+            brevo('POST', '/smtp/email', mail(email, suyas[:40], sig, S, a.get('AVISOS_LINK') or ''))
             enviados += 1
             time.sleep(0.3)
         except urllib.error.HTTPError as e:
