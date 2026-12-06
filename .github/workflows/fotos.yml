@@ -9,7 +9,7 @@ name: Fotos
 on:
   push:
     branches: [main]
-    paths: ['public/data/funciones.json']
+    paths: ['public/data/funciones.json', 'public/data/fotos-pendientes.json']
   workflow_dispatch:
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "CINE GRATIS (fotos)"
           git config user.email "hola@cinegratis.com.ar"
-          git add public/data/funciones.json scripts/fotos-cache.json
+          git add public/data/funciones.json public/data/fotos-pendientes.json scripts/fotos-cache.json
           if git diff --cached --quiet; then echo "Nada nuevo."; exit 0; fi
           git commit -m "Fotos y tráileres nuevos [skip ci]"
           for i in 1 2 3; do

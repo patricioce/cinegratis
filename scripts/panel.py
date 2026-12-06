@@ -53,7 +53,6 @@ sitio = {
             B('fotos', 'Fotos y miniaturas'),
             B('trailers', 'Tráileres'),
             B('proyector', 'Efecto del proyector y modo oscuro', description='Apagado: la web queda siempre en la versión clara, sin haz de luz.'),
-            B('cola', 'Cuenta regresiva al entrar (una vez por día)'),
             B('en_vivo', 'Estados en vivo: "Proyectando ahora", "en 40 min", "Terminó"'),
             B('rollos', 'Cambio de rollo entre días'),
             B('fin', '"Fin" y créditos al final de cada página', description='Apagado: vuelve el pie de página de texto.'),
@@ -152,11 +151,29 @@ sedes = {
         F('d', 'Dirección'),
         F('e', 'Cómo es la entrada', 'text'),
         F('u', 'Web de la sede'),
+        F('temporada', 'Aviso de temporada', 'text',
+          description='Se muestra cuando la sede no tiene funciones anunciadas. Ej.: Vuelve en marzo con su ciclo de los martes.'),
         B('oculta', 'Apagar la sede', description='Oculta la sede y todas sus funciones del sitio, sin borrarlas.'),
     ],
 }
 
-conf = {'content': [sitio, funciones, elegidas, sedes]}
+pendientes = {
+    'name': 'fotos', 'label': 'Fotos pendientes', 'type': 'file', 'path': 'public/data/fotos-pendientes.json', 'list': True,
+    'description': 'Funciones próximas que todavía no tienen foto. Subí una imagen o pegá un link y guardá: '
+                   'al publicarse, la foto pasa a la función y la fila desaparece de esta lista.',
+    'fields': [
+        F('titulo', 'Película', description='Solo para saber cuál es: no hace falta cambiarlo.'),
+        F('fecha', 'Fecha'),
+        F('sede', 'Sede'),
+        F('foto', 'Subir foto', 'image', description='Horizontal, idealmente un fotograma o el afiche oficial.'),
+        F('link', 'O pegá un link a la imagen', description='Tiene que empezar con https://'),
+        F('credito_foto', 'Crédito de la foto', description='Quién la publicó (la sede, la distribuidora, el festival).'),
+        F('id', 'Código de la función', description='No lo cambies: así se sabe a qué función va la foto.'),
+    ],
+}
+
+conf = {'media': {'input': 'public/img', 'output': '/img'},
+        'content': [pendientes, sitio, funciones, elegidas, sedes]}
 head = ('# Panel de control de CINE GRATIS (Pages CMS: https://app.pagescms.org)\n'
         '# Generado por scripts/panel.py. Para sumar sedes a la lista desplegable,\n'
         '# editá public/data/sedes.json y corré: python3 scripts/panel.py\n')

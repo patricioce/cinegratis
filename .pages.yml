@@ -2,7 +2,61 @@
 # Generado por scripts/panel.py. Para sumar sedes a la lista desplegable,
 # editá public/data/sedes.json y corré: python3 scripts/panel.py
 {
+  "media": {
+    "input": "public/img",
+    "output": "/img"
+  },
   "content": [
+    {
+      "name": "fotos",
+      "label": "Fotos pendientes",
+      "type": "file",
+      "path": "public/data/fotos-pendientes.json",
+      "list": true,
+      "description": "Funciones próximas que todavía no tienen foto. Subí una imagen o pegá un link y guardá: al publicarse, la foto pasa a la función y la fila desaparece de esta lista.",
+      "fields": [
+        {
+          "name": "titulo",
+          "label": "Película",
+          "type": "string",
+          "description": "Solo para saber cuál es: no hace falta cambiarlo."
+        },
+        {
+          "name": "fecha",
+          "label": "Fecha",
+          "type": "string"
+        },
+        {
+          "name": "sede",
+          "label": "Sede",
+          "type": "string"
+        },
+        {
+          "name": "foto",
+          "label": "Subir foto",
+          "type": "image",
+          "description": "Horizontal, idealmente un fotograma o el afiche oficial."
+        },
+        {
+          "name": "link",
+          "label": "O pegá un link a la imagen",
+          "type": "string",
+          "description": "Tiene que empezar con https://"
+        },
+        {
+          "name": "credito_foto",
+          "label": "Crédito de la foto",
+          "type": "string",
+          "description": "Quién la publicó (la sede, la distribuidora, el festival)."
+        },
+        {
+          "name": "id",
+          "label": "Código de la función",
+          "type": "string",
+          "description": "No lo cambies: así se sabe a qué función va la foto."
+        }
+      ]
+    },
     {
       "name": "sitio",
       "label": "Textos y secciones",
@@ -103,11 +157,6 @@
               "label": "Efecto del proyector y modo oscuro",
               "type": "boolean",
               "description": "Apagado: la web queda siempre en la versión clara, sin haz de luz."
-            },
-            {
-              "name": "cola",
-              "label": "Cuenta regresiva al entrar (una vez por día)",
-              "type": "boolean"
             },
             {
               "name": "en_vivo",
@@ -407,6 +456,10 @@
                 "label": "Casa Nacional del Bicentenario"
               },
               {
+                "value": "casapba",
+                "label": "Casa de la Provincia de Buenos Aires (Sala Astor Piazzolla)"
+              },
+              {
                 "value": "cc25",
                 "label": "Centro Cultural 25 de Mayo"
               },
@@ -626,6 +679,12 @@
           "name": "u",
           "label": "Web de la sede",
           "type": "string"
+        },
+        {
+          "name": "temporada",
+          "label": "Aviso de temporada",
+          "type": "text",
+          "description": "Se muestra cuando la sede no tiene funciones anunciadas. Ej.: Vuelve en marzo con su ciclo de los martes."
         },
         {
           "name": "oculta",

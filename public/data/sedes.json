@@ -128,5 +128,16 @@
     "e": "Según el ciclo. En las funciones gratuitas, las entradas se retiran en boletería desde dos horas antes.",
     "u": "https://complejoteatral.gob.ar",
     "oculta": false
+  },
+  {
+    "id": "casapba",
+    "n": "Casa de la Provincia de Buenos Aires (Sala Astor Piazzolla)",
+    "b": "Congreso",
+    "z": "CABA",
+    "d": "Av. Callao 237",
+    "e": "Gratis, sin reserva. Ciclo Cine Continuado: dos películas seguidas, martes y viernes desde las 15 h.",
+    "u": "https://gba.gob.ar/casapba/agenda_cultural_casa_pba",
+    "temporada": "Terminó su programación de 2026. El ciclo Cine Continuado vuelve en marzo.",
+    "oculta": false
   }
 ]

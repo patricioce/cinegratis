@@ -11,6 +11,8 @@ themoviedb.org) o TMDB_API_KEY. Sin ella igual usa la memoria de fotos y
 las imágenes de las páginas de las sedes.
 
 Orden de búsqueda para cada función sin foto:
+0. Las fotos cargadas a mano en el panel, sección "Fotos pendientes"
+   (public/data/fotos-pendientes.json): subidas a public/img o con link.
 1. La memoria de fotos (scripts/fotos-cache.json): lo que ya se encontró antes.
 2. TMDB, con reglas estrictas para no poner la foto de otra película.
 3. La imagen que publicó la propia página del evento (og:image), solo si esa
@@ -23,6 +25,8 @@ import datetime, html, json, os, re, sys, time, unicodedata, urllib.parse, urlli
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, 'public', 'data', 'funciones.json')
 CACHE = os.path.join(ROOT, 'scripts', 'fotos-cache.json')
+PEND = os.path.join(ROOT, 'public', 'data', 'fotos-pendientes.json')
+SEDES = os.path.join(ROOT, 'public', 'data', 'sedes.json')
 TOKEN = os.environ.get('TMDB_TOKEN', '').strip()
 KEY = os.environ.get('TMDB_API_KEY', '').strip()
 IMG = 'https://image.tmdb.org/t/p/'
@@ -183,10 +187,27 @@ def main():
         if f.get('foto'):
             imagenes.setdefault(f['foto'], f['titulo'])
 
+    # 0. Fotos cargadas a mano en "Fotos pendientes".
+    try:
+        pend_in = json.load(open(PEND, encoding='utf-8'))
+    except (OSError, ValueError):
+        pend_in = []
+    por_id = {f.get('id'): f for f in F}
+    n_manual = 0
+    for p in pend_in if isinstance(pend_in, list) else []:
+        img = (p.get('foto') or '').strip() or (p.get('link') or '').strip()
+        f = por_id.get(p.get('id'))
+        if f and img and not f.get('foto') and (img.startswith('https://') or img.startswith('/img/')):
+            f['foto'], f['credito_foto'] = img, (p.get('credito_foto') or '').strip()
+            n_manual += 1
+
+    desde = (HOY - datetime.timedelta(days=1)).isoformat()
     n_foto = n_tr = n_busq = 0
     for f in F:
         if f.get('foto') and f.get('trailer'):
             continue
+        if f.get('fecha', '') < desde:
+            continue  # las funciones pasadas no se buscan
         k = clave(f)
         m = cache.get(k)
         vieja = m and not m.get('foto') and m.get('fecha', '') < (HOY - datetime.timedelta(days=REINTENTO_DIAS)).isoformat()
@@ -222,13 +243,21 @@ def main():
 
     with open(PATH, 'w', encoding='utf-8') as fh:
         fh.write(json.dumps(F, ensure_ascii=False, indent=2) + '\n')
+    pend = [f for f in F if not f.get('foto') and not f.get('oculta') and f.get('fecha', '') >= HOY.isoformat()]
     if GUARDAR:
         with open(CACHE, 'w', encoding='utf-8') as fh:
             fh.write(json.dumps(dict(sorted(cache.items())), ensure_ascii=False, indent=1) + '\n')
-
-    pend = [f for f in F if not f.get('foto') and not f.get('oculta') and f.get('fecha', '') >= HOY.isoformat()]
-    print('fotos.py: %d búsquedas, %d fotos y %d tráileres agregados, %d funciones próximas sin foto (%.0f s).'
-          % (n_busq, n_foto, n_tr, len(pend), time.time() - T0))
+        try:
+            S = json.load(open(SEDES, encoding='utf-8'))
+            nombres = {x.get('id'): x.get('n', '') for x in S} if isinstance(S, list) else {k: v.get('n', '') for k, v in S.items()}
+        except (OSError, ValueError):
+            nombres = {}
+        lista = [{'id': f['id'], 'titulo': f['titulo'], 'fecha': f['fecha'], 'sede': nombres.get(f.get('sede'), f.get('sede', '')),
+                  'foto': '', 'link': '', 'credito_foto': ''} for f in sorted(pend, key=lambda x: (x['fecha'], x.get('hora') or ''))]
+        with open(PEND, 'w', encoding='utf-8') as fh:
+            fh.write(json.dumps(lista, ensure_ascii=False, indent=2) + '\n')
+    print('fotos.py: %d fotos cargadas a mano, %d búsquedas, %d fotos y %d tráileres agregados, %d funciones próximas sin foto (%.0f s).'
+          % (n_manual, n_busq, n_foto, n_tr, len(pend), time.time() - T0))
     resumen = os.environ.get('GITHUB_STEP_SUMMARY')
     if resumen:
         with open(resumen, 'a', encoding='utf-8') as fh:

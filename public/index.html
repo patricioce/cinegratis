@@ -164,9 +164,6 @@ form.f textarea{min-height:90px}
 .share img{display:block;width:100%;aspect-ratio:1200/630}
 .share .card div{padding:8px 10px;font-size:13px}.share .card b{display:block;font-size:14px}
 .share .msg{padding:6px 6px 2px;font-size:14px}
-.cola{position:fixed;inset:0;z-index:100;background:#141312;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
-.cola canvas{width:min(86vw,520px);aspect-ratio:4/3}
-.cola button{position:absolute;right:16px;bottom:16px;height:44px;padding:0 16px;border:1px solid #6f6a62;background:transparent;color:#d9d4ca;font:14px "Space Grotesk";cursor:pointer}
 .tail{height:30vh}
 @media(max-width:430px){.menu a.opt{display:none}.row{grid-template-columns:62px minmax(0,1fr);gap:12px}.th{width:62px;height:90px}.row h3{font-size:18px}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -179,14 +176,15 @@ form.f textarea{min-height:90px}
 .hp{position:absolute;left:-9999px}
 
 </style>
+<!--LD-->
 </head>
 <body>
-<div id="app"><p style="padding:40px 20px;font:italic 17px Fraunces,serif">Cargando la cartelera…</p></div>
+<div id="app"><!--PRE--><p style="padding:40px 20px;font:italic 17px Fraunces,serif">Cargando la cartelera…</p><!--/PRE--></div>
 <script>
 {
 const BREVO='https://c1a74b14.sibforms.com/serve/MUIFADYSBNu0MZ0tgSG4dI0rDqScPvK3yTKwLsilNwqH2RHDL8lVmjcBFbC04U87Fq1mJae1CaBvXzdgVI0ZyK5svlvJhpURsUAUdk_jSfK824SU0dUnReYuJRpss3pr-lGnsk2mG0RVJo53UZ1WdtPYK62NIgj4itXnNIuUCi9iDC5Qr2I_x7zbPkFVsvcRyx6O3zWysm5o3-mg';
 const DEF={contacto:'hola@cinegratis.com.ar',instagram:'cinegratisok',aviso:{activo:false,texto:'',link:'',hasta:''},
-mostrar:{elegida:true,newsletter:true,sumar:true,calendarios:true,sedes:true,aviso_cambio:true,fotos:true,trailers:true,proyector:true,cola:true,en_vivo:true,rollos:true,fin:true,compartir:true},
+mostrar:{elegida:true,newsletter:true,sumar:true,calendarios:true,sedes:true,aviso_cambio:true,fotos:true,trailers:true,proyector:true,en_vivo:true,rollos:true,fin:true,compartir:true},
 proyector:{arranque:'auto'},
 portada:{bajada:'En la ciudad y el conurbano, de la siesta a la noche.',vacio:'Nada con esos filtros. Probá con otra zona, con cualquier entrada o mirá la semana.',guia:'Bajá y empieza la función. Tocá el punto de luz, arriba a la derecha, para prender o apagar el proyector.'},
 newsletter:{titulo:'Lo gratis de la semana, en tu correo',texto:'Una carta corta con las funciones que vienen y la elegida de cada día.',boton:'Suscribirme',exito:'Listo. Cada jueves te llega lo gratis de la semana.',talon:'ADMITE UNO · $0'},
@@ -230,7 +228,8 @@ const maps=f=>'https://www.google.com/maps/search/?api=1&query='+encodeURICompon
 const ytId=u=>{const m=String(u||'').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/);return m?m[1]:''};
 const vimeoId=u=>{const m=String(u||'').match(/vimeo\.com\/(\d+)/);return m?m[1]:''};
 async function post(name,data){const body=new URLSearchParams({'form-name':name,...data}).toString();const r=await fetch('/api/form',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});if(!r.ok)throw new Error(r.status)}
-const hasFoto=f=>ON('fotos')&&okUrl(f.foto);
+const okImg=u=>okUrl(u)||/^\/img\//.test(u||'');
+const hasFoto=f=>ON('fotos')&&okImg(f.foto);
 
 const LOGO='<svg width="22" height="34" viewBox="0 0 70 110" aria-hidden="true"><circle cx="10" cy="55" r="9" style="fill:var(--dot);transition:fill .9s"/><path d="M18 52 L68 6 M18 58 L68 104" stroke="currentColor" stroke-width="4" fill="none"/></svg>';
 const header=()=>'<header class="top"><div class="wrap"><a class="logo" href="#" aria-label="CINE GRATIS, inicio">'+LOGO+'<span><i>cine</i> <b>gratis</b></span></a><nav class="menu">'+[ON('sedes')&&'<a class="opt" href="#sedes">Sedes</a>',ON('calendarios')&&'<a class="opt" href="#calendario">Calendario</a>',ON('sumar')&&'<a href="#sumar">Sumá tu función</a>'].filter(Boolean).join('')+'</nav></div></header>';
@@ -242,7 +241,7 @@ const hr='<span class="hr">'+(f.hora?esc(f.hora):'Varios horarios')+(e.k==='soon
 const sub=[f.director,f.extra,f.ciclo].filter((x,i,a)=>x&&a.indexOf(x)===i).join(' · ');
 const st=e.k==='now'?'<span class="state"><i></i>Proyectando ahora · '+esc(e.t)+'</span>':e.k==='done'?'<span class="state" style="border-style:dashed">Terminó</span>':'';
 const po=ph?'<a class="th" href="#f-'+esc(f.id)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(f.foto.replace('/w780/','/w300/'))+'" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'ph\');this.parentNode.style.background=\'linear-gradient(155deg,hsl('+h+' 38% 34%),hsl('+((h+40)%360)+' 30% 12%) 75%)\';this.remove()"></a>':'<a class="th ph" href="#f-'+esc(f.id)+'" tabindex="-1" aria-hidden="true" style="background:linear-gradient(155deg,hsl('+h+' 38% 34%),hsl('+((h+40)%360)+' 30% 12%) 75%)"></a>';
-return '<div class="row'+(e.k?' '+e.k:'')+'">'+po+'<div><div class="top2">'+hr+(e.k!=='susp'?'<span class="badge b-'+esc(f.entrada)+'">'+esc(ENT[f.entrada]||f.entrada)+'</span>':'')+'</div><h3>'+tt(f,e.k!=='susp')+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':'')+'<p class="where">'+esc(s.n)+(s.b?' · '+esc(s.b):'')+'</p>'+st+(e.k!=='susp'&&ON('calendarios')&&e.k!=='done'?'<div><a class="cal" href="'+esc(gcal(f))+'" target="_blank" rel="noopener">+ calendario</a></div>':'')+'</div>'+(e.k==='susp'?'<span class="stamp">SUSPENDIDA</span>':'')+'</div>'};
+return '<div class="row'+(e.k?' '+e.k:'')+'">'+po+'<div><div class="top2">'+hr+(e.k!=='susp'?'<span class="badge b-'+esc(f.entrada)+'">'+esc(ENT[f.entrada]||f.entrada)+'</span>':'')+'</div><h3>'+tt(f,e.k!=='susp')+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':'')+'<p class="where">'+esc(s.n)+(s.b?' · '+esc(s.b):'')+'</p>'+st+(e.k!=='susp'&&ON('calendarios')&&e.k!=='done'&&f.fecha>=HOY?'<div><a class="cal" href="'+esc(gcal(f))+'" target="_blank" rel="noopener">+ calendario</a></div>':'')+'</div>'+(e.k==='susp'?'<span class="stamp">SUSPENDIDA</span>':'')+'</div>'};
 const FIN=()=>ON('fin')?'<section class="fin" id="fin"><h2>'+esc(T.fin.titulo)+'</h2><ul class="cred"><li><small>PROGRAMACIÓN</small>'+esc(T.fin.programacion)+'</li><li><small>AFICHES Y FOTOGRAMAS</small>'+esc(T.pie.creditos)+'</li><li><small>ANTES DE IR</small>'+esc(T.fin.antes)+'</li><li><small>CONTACTO</small>'+esc(CONTACTO)+' · <a href="https://instagram.com/'+esc(IG)+'" target="_blank" rel="noopener">@'+esc(IG)+'</a></li><li><small>UNA AGENDA DE</small><i style="font-family:Fraunces">cine</i> <b style="font-family:Fraunces">gratis</b></li></ul></section>':'<footer class="foot">'+esc(T.pie.texto)+'<div>Escribinos a '+esc(CONTACTO)+' · <a href="https://instagram.com/'+esc(IG)+'" target="_blank" rel="noopener">@'+esc(IG)+'</a> en Instagram</div><div>'+esc(T.pie.creditos)+'</div></footer>';
 const aviso=()=>{const a=T.aviso||{};if(!a.activo||!a.texto||(a.hasta&&String(a.hasta).slice(0,10)<HOY))return '';return '<div class="aviso" role="status">'+esc(a.texto)+(okUrl(a.link)?' <a href="'+esc(a.link)+'" target="_blank" rel="noopener">Más info</a>':'')+'</div>'};
 
@@ -298,20 +297,6 @@ const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
 addEventListener('scroll',kick,{passive:true,signal:sig});document.addEventListener('visibilitychange',kick,{signal:sig});
 draw()}
 
-/* la cola de arranque: una vez por día */
-function cola(){if(reduce||!ON('cola')||!ON('proyector'))return;if(store.get('cg-cola')===HOY)return;store.set('cg-cola',HOY);
-const ov=document.createElement('div');ov.className='cola';ov.innerHTML='<canvas width="800" height="600" role="img" aria-label="Cuenta regresiva"></canvas><button>Saltar</button>';document.body.appendChild(ov);
-const c=ov.querySelector('canvas'),x=c.getContext('2d'),t0=performance.now();let done=false;
-const end=()=>{if(done)return;done=true;ov.style.opacity=0;setTimeout(()=>ov.remove(),600)};ov.querySelector('button').onclick=end;ov.querySelector('button').focus();
-const fr=ts=>{if(done)return;const e=(ts-t0)/750,n=5-Math.floor(e),p=e%1;if(n<1){end();return}
-x.fillStyle='#d8d2c6';x.fillRect(0,0,800,600);x.fillStyle='#b9b2a5';x.beginPath();x.moveTo(400,300);x.arc(400,300,520,-Math.PI/2,-Math.PI/2+p*Math.PI*2);x.closePath();x.fill();
-x.strokeStyle='#2b2824';x.lineWidth=4;x.beginPath();x.arc(400,300,210,0,7);x.stroke();x.lineWidth=2;x.beginPath();x.arc(400,300,180,0,7);x.stroke();
-x.beginPath();x.moveTo(0,300);x.lineTo(800,300);x.moveTo(400,0);x.lineTo(400,600);x.stroke();
-x.fillStyle='#161616';x.font='300 260px Fraunces, serif';x.textAlign='center';x.textBaseline='middle';x.fillText(n,400,312);
-for(let i=0;i<500;i++){x.fillStyle='rgba(20,18,16,'+Math.random()*.35+')';x.fillRect(Math.random()*800,Math.random()*600,1.5,1.5)}
-if(Math.random()<.3){x.fillStyle='rgba(20,18,16,.4)';x.fillRect(Math.random()*800,0,1,600)}
-requestAnimationFrame(fr)};requestAnimationFrame(fr)}
-
 /* filtros */
 let st={view:'hoy',day:HOY,zona:'todas',ent:'todas',sede:'todas'};
 try{const s=JSON.parse(store.get('cg-f')||'{}');['zona','ent','sede'].forEach(k=>{if(s[k])st[k]=s[k]})}catch(e){}
@@ -341,7 +326,7 @@ else if(multi){[...new Set(list.map(f=>f.fecha))].forEach((x,i)=>{h+='<h2 class=
 else h+=list.map(row).join('');
 h+='</section>';
 if(ON('newsletter'))h+='<div class="blk" style="margin-top:28px"><div class="ticket" id="tk"><div class="main"><h2>'+esc(T.newsletter.titulo)+'</h2><p>'+esc(T.newsletter.texto)+'</p><form id="nl" novalidate><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true"><label for="mail">Tu correo</label><input id="mail" type="email" autocomplete="email" placeholder="nombre@correo.com"><p class="err" id="nle"></p><button>'+esc(T.newsletter.boton)+'</button></form><p id="nlok" hidden style="font:18px/1.4 Fraunces,serif;color:#161616"></p></div><div class="stub" aria-hidden="true"><b>'+esc(T.newsletter.talon)+'</b></div></div></div>';
-const Lk=[ON('calendarios')&&['#calendario',T.calendario.titulo],ON('sumar')&&['#sumar','¿Tenés un cineclub? '+T.sumar.titulo],ON('sedes')&&['#sedes',T.sedes.titulo]].filter(Boolean);
+const Lk=[ON('calendarios')&&['#calendario',T.calendario.titulo],ON('sumar')&&['#sumar','¿Tenés un cineclub? '+T.sumar.titulo],ON('sedes')&&['#sedes',T.sedes.titulo],F.some(f=>f.fecha<HOY)&&['#archivo','Archivo: lo que ya pasó']].filter(Boolean);
 if(Lk.length)h+='<section class="links blk" style="margin-top:12px">'+Lk.map(([u,t])=>'<a href="'+u+'"><span>'+esc(t)+'</span><span aria-hidden="true">→</span></a>').join('')+'</section>';
 h+=FIN()+'<div class="tail"></div></main>';
 stage(sig,h);
@@ -369,10 +354,10 @@ screen(f,(f.ciclo?'<p style="margin:0 0 6px">'+esc(f.ciclo)+'</p>':'')+(p?'<p st
 (f.credito_foto&&hasFoto(f)?'<p class="note" style="position:relative;z-index:2">Imagen: '+esc(f.credito_foto)+'</p>':'')+
 '<div class="blk"><h1>'+tt(f,false)+'</h1>'+([f.director,f.extra].filter(Boolean).length?'<p class="note" style="font-size:14px">'+esc([f.director,f.extra].filter(Boolean).join(' · '))+'</p>':'')+est+'</div>'+
 '<div class="blk facts"><div><p class="kicker">CUÁNDO</p><p class="big">'+esc(cap(dLong(f.fecha)))+'<br>'+esc(f.hora||'Varios horarios')+'</p></div><div><p class="kicker">ENTRADA</p><p style="margin:8px 0 0"><span class="badge b-'+esc(f.entrada)+'">'+esc(ENT[f.entrada]||f.entrada)+'</span></p><p class="note">'+esc(s.e)+'</p></div></div>'+
-'<div class="blk btns">'+((yt||vm||trUrl)?'<a class="btn solid" href="#trailer" id="gotr">▶ Ver tráiler</a>':'')+(ON('calendarios')?'<a class="btn'+((yt||vm||trUrl)?'':' solid')+'" href="'+esc(gcal(f))+'" target="_blank" rel="noopener">Agregar a Google Calendar</a><button class="btn" id="dl">Descargar para otro calendario (.ics)</button>':'')+'<a class="btn" href="'+esc(maps(f))+'" target="_blank" rel="noopener">Cómo llegar</a>'+share+'<p class="note" id="shok" role="status"></p></div>'+
+'<div class="blk btns">'+((yt||vm||trUrl)?'<a class="btn solid" href="#trailer" id="gotr">▶ Ver tráiler</a>':'')+(ON('calendarios')&&f.fecha>=HOY?'<a class="btn'+((yt||vm||trUrl)?'':' solid')+'" href="'+esc(gcal(f))+'" target="_blank" rel="noopener">Agregar a Google Calendar</a><button class="btn" id="dl">Descargar para otro calendario (.ics)</button>':'')+'<a class="btn" href="'+esc(maps(f))+'" target="_blank" rel="noopener">Cómo llegar</a>'+share+'<p class="note" id="shok" role="status"></p></div>'+
 ((f.sinopsis||p)?'<div class="blk"><p class="kicker">DE QUÉ VA</p>'+(f.sinopsis?'<p class="txt">'+esc(f.sinopsis)+'</p>':'')+(p?'<p class="txt" style="font-style:italic;opacity:.8">'+esc(p)+'</p>':'')+'</div>':'')+
 ((yt||vm)?'<div class="blk" id="trailer"><p class="kicker">TRÁILER</p><div class="video"><iframe src="'+(yt?'https://www.youtube-nocookie.com/embed/'+yt:'https://player.vimeo.com/video/'+vm)+'" title="Tráiler de '+esc(f.titulo)+'" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></div>':trUrl?'<div class="blk" id="trailer"><p class="kicker">TRÁILER</p><p class="txt"><a href="'+esc(f.trailer)+'" target="_blank" rel="noopener">Ver el tráiler oficial</a></p></div>':'')+
-'<div class="blk"><p class="kicker">DÓNDE</p><p class="txt" style="font-size:22px">'+esc(s.n)+'</p><p class="note">'+esc(s.d)+(s.b?' · '+esc(s.b):'')+(s.z==='Conurbano'?' · Conurbano':'')+'</p></div>'+
+'<div class="blk"><p class="kicker">DÓNDE</p><p class="txt" style="font-size:22px">'+esc(s.n)+'</p><p class="note">'+esc(s.d)+(s.b?' · '+esc(s.b):'')+(s.z==='Conurbano'?' · Conurbano':'')+'</p><p class="note"><a href="#sede-'+esc(f.sede)+'">Todo lo de esta sede</a></p></div>'+
 (otras.length?'<h2 class="rollo"><span>TAMBIÉN</span>Gratis ese día</h2><section class="list">'+otras.map(row).join('')+'</section>':'')+
 (ON('aviso_cambio')?'<div class="blk"><p class="kicker">¿ALGO CAMBIÓ?</p><form class="f" id="av" novalidate><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Contanos qué cambió (horario, sala, cancelación)<textarea id="avm"></textarea></label><label>Tu contacto, si querés que te respondamos<input id="avc"></label><p class="err" id="ave"></p><button class="btn">Avisar</button></form><div id="avok"></div></div>':'')+
 '<p class="note" style="position:relative;z-index:2;margin-top:20px">'+(okUrl(f.fuente)?'Fuente: <a href="'+esc(f.fuente)+'" target="_blank" rel="noopener">'+esc(new URL(f.fuente).hostname.replace('www.',''))+'</a>':'')+'</p>'+
@@ -387,9 +372,20 @@ try{await post('aviso-cambio',{funcion:f.id+' · '+f.titulo+' · '+f.fecha,mensa
 
 function sedes(sig){const ks=Object.keys(SED).sort((a,b)=>SED[a].n.localeCompare(SED[b].n));
 stage(sig,'<main class="wrap col"><a class="back" href="#">← Volver a la agenda</a><section class="hero"><h1 class="count">'+esc(T.sedes.titulo)+'</h1><p class="lede">'+esc(T.sedes.bajada)+'</p></section><section class="list">'+
-ks.map(k=>{const s=SED[k],c=F.filter(f=>f.sede===k&&f.fecha>=HOY&&!f.suspendida).length;return '<div class="blk" style="border-top:1px solid var(--line)"><h3 style="margin:0;font:400 21px/1.2 Fraunces,serif">'+esc(s.n)+'</h3><p class="note">'+esc([s.d,s.b,s.z==='Conurbano'?'Conurbano':''].filter(Boolean).join(' · '))+'</p><p class="note">'+esc(s.e)+'</p><p class="note">'+c+' '+(c===1?'función anunciada':'funciones anunciadas')+(c?' · <a href="#" data-s="'+esc(k)+'">ver</a>':'')+(okUrl(s.u)?' · <a href="'+esc(s.u)+'" target="_blank" rel="noopener">web de la sede</a>':'')+'</p></div>'}).join('')+'</section>'+FIN()+'<div class="tail"></div></main>');
-app.querySelectorAll('[data-s]').forEach(a=>a.onclick=()=>{st.sede=a.dataset.s;st.view='todo';saveF()});
+ks.map(k=>{const s=SED[k],c=F.filter(f=>f.sede===k&&f.fecha>=HOY&&!f.suspendida).length;return '<div class="blk" style="border-top:1px solid var(--line)"><h3 style="margin:0;font:400 21px/1.2 Fraunces,serif"><a class="tt" href="#sede-'+esc(k)+'">'+esc(s.n)+'</a></h3><p class="note">'+esc([s.d,s.b,s.z==='Conurbano'?'Conurbano':''].filter(Boolean).join(' · '))+'</p><p class="note">'+esc(s.e)+'</p><p class="note">'+(c?c+' '+(c===1?'función anunciada':'funciones anunciadas')+' · <a href="#sede-'+esc(k)+'">ver</a>':esc(s.temporada||'Sin funciones anunciadas por ahora'))+(okUrl(s.u)?' · <a href="'+esc(s.u)+'" target="_blank" rel="noopener">web de la sede</a>':'')+'</p></div>'}).join('')+'</section>'+FIN()+'<div class="tail"></div></main>');
 }
+function sedePage(sig,k){const s=SED[k];if(!s){error404(sig);return}
+const prox=F.filter(f=>f.sede===k&&f.fecha>=HOY),pas=F.filter(f=>f.sede===k&&f.fecha<HOY).reverse();
+const tit=prox.length?'<em>'+cap(numero(prox.length,'función','funciones'))+'</em> por delante':'Sin funciones anunciadas';
+stage(sig,'<main class="wrap col"><a class="back" href="#sedes">← Todas las sedes</a><section class="hero"><p class="kicker">'+esc([s.b,s.z].filter(Boolean).join(' · '))+'</p><h1 class="count">'+esc(s.n)+'</h1><p class="sub">'+tit+'</p></section>'+
+(s.temporada&&!prox.length?'<div class="aviso" role="status">'+esc(s.temporada)+'</div>':'')+
+'<div class="blk facts"><div><p class="kicker">DÓNDE</p><p class="txt">'+esc(s.d||'')+'</p><p class="note"><a href="'+esc('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.n+' '+(s.d||'')+' Buenos Aires'))+'" target="_blank" rel="noopener">Cómo llegar</a>'+(okUrl(s.u)?' · <a href="'+esc(s.u)+'" target="_blank" rel="noopener">web de la sede</a>':'')+'</p></div><div><p class="kicker">ENTRADA</p><p class="note">'+esc(s.e||'')+'</p></div></div>'+
+(prox.length?'<section class="list">'+[...new Set(prox.map(f=>f.fecha))].map(x=>'<h2 class="rollo">'+esc(cap(dLong(x)))+'</h2>'+prox.filter(f=>f.fecha===x).map(row).join('')).join('')+'</section>':'')+
+(pas.length?'<h2 class="rollo"><span>ARCHIVO</span>Ya pasaron por acá</h2><section class="list">'+pas.slice(0,12).map(row).join('')+'</section>'+(pas.length>12?'<p class="note" style="position:relative;z-index:2"><a href="#archivo">Ver todo el archivo</a></p>':''):'')+
+FIN()+'<div class="tail"></div></main>')}
+function archivo(sig){const pas=F.filter(f=>f.fecha<HOY).reverse(),meses=[...new Set(pas.map(f=>f.fecha.slice(0,7)))];
+stage(sig,'<main class="wrap col"><a class="back" href="#">← Volver a la agenda</a><section class="hero"><h1 class="count">Archivo</h1><p class="lede">'+(pas.length?cap(numero(pas.length,'función gratis','funciones gratis'))+' que ya pasaron por la agenda.':'Todavía no hay funciones pasadas.')+'</p></section><section class="list">'+
+meses.map(m=>{const [y,mm]=m.split('-');return '<h2 class="rollo">'+cap(MN[+mm-1])+' de '+y+'</h2>'+pas.filter(f=>f.fecha.startsWith(m)).map(row).join('')}).join('')+'</section>'+FIN()+'<div class="tail"></div></main>')}
 function calendario(sig){const base='cinegratis.com.ar';
 stage(sig,'<main class="wrap col"><a class="back" href="#">← Volver a la agenda</a><section class="hero"><h1 class="count">'+esc(T.calendario.titulo)+'</h1><p class="lede">'+esc(T.calendario.bajada)+'</p></section>'+
 '<div class="blk"><p class="kicker">ELEGÍ UN CALENDARIO</p><div class="feeds" style="margin-top:8px">'+[['calendario.ics','Todo'],['calendario-caba.ics','Solo CABA'],['calendario-conurbano.ics','Solo conurbano']].map(([f,l])=>'<a href="webcal://'+base+'/'+f+'"><span>'+l+'</span><span aria-hidden="true">Suscribirme →</span></a>').join('')+'</div></div>'+
@@ -415,7 +411,7 @@ stage(sig,'<main class="wrap col"><div class="burn screen" style="margin-top:40p
 }
 function render(keep){const h=location.hash.slice(1),y=scrollY;
 if(ctl)ctl.abort();ctl=new AbortController();const sig=ctl.signal;if(!keep)scrollTo(0,0);
-if(!h||h==='agenda')agenda(sig);else if(h.startsWith('f-'))detalle(sig,h.slice(2));else if(h==='sedes'&&ON('sedes'))sedes(sig);else if(h==='sumar'&&ON('sumar'))sumar(sig);else if(h==='calendario'&&ON('calendarios'))calendario(sig);else error404(sig);
+if(!h||h==='agenda')agenda(sig);else if(h.startsWith('f-'))detalle(sig,h.slice(2));else if(h==='sedes'&&ON('sedes'))sedes(sig);else if(h.startsWith('sede-'))sedePage(sig,h.slice(5));else if(h==='archivo')archivo(sig);else if(h==='sumar'&&ON('sumar'))sumar(sig);else if(h==='calendario'&&ON('calendarios'))calendario(sig);else error404(sig);
 if(keep)scrollTo(0,y)}
 addEventListener('hashchange',()=>render());
 const slug=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'funcion';
@@ -429,7 +425,7 @@ const OFF=new Set(Object.keys(SED).filter(k=>SED[k].oculta));OFF.forEach(k=>dele
 F.sort((a,b)=>(a.fecha+(a.hora||'99')).localeCompare(b.fecha+(b.hora||'99')));
 PICK=Array.isArray(e)?Object.fromEntries(e.filter(x=>x&&x.fecha&&x.funcion).map(x=>[String(x.fecha).slice(0,10),[x.funcion,x.texto||'']])):(e||{});
 const sv=store.get('cg-luz');if(sv){LUZ.touched=true;LUZ.on=sv==='on'}
-render();cola()})
+render()})
 .catch(()=>{app.innerHTML='<p style="padding:40px 20px;font:italic 17px Fraunces,serif">No se pudo cargar la cartelera. Recargá la página en un rato.</p>'});
 }
 </script>

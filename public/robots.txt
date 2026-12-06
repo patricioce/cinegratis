@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://cinegratis.com.ar/sitemap.xml

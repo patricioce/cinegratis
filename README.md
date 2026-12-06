@@ -7,7 +7,8 @@ Agenda de cine gratis en Buenos Aires y el conurbano.
 - `public/data/funciones.json`: las funciones. Cada una: `id`, `fecha` (AAAA-MM-DD), `hora` (HH:MM o vacío), `titulo`, `director`, `extra`, `ciclo`, `sede` (clave de sedes.json), `entrada` (`libre`, `reserva`, `retiro` o `gorra`), `sinopsis`, `fuente`, `foto`, `credito_foto`, `trailer`.
 - `public/data/sedes.json`: las sedes. Clave → `n` nombre, `b` barrio, `z` zona (`CABA` o `Conurbano`), `d` dirección, `e` cómo se entra, `u` link.
 - `public/data/elegidas.json`: la elegida de cada día. Fecha → [id de la función, texto].
-- `scripts/build.py`: genera `calendario.ics`, `calendario-caba.ics` y `calendario-conurbano.ics`, y las páginas para compartir `public/f/CÓDIGO/` (vista previa con título, fecha y foto en WhatsApp y redes). Cloudflare Pages lo corre en cada publicación.
+- `scripts/build.py`: genera `calendario.ics`, `calendario-caba.ics` y `calendario-conurbano.ics`, las páginas para compartir `public/f/CÓDIGO/` (vista previa con título, fecha y foto en WhatsApp y redes) y las páginas para buscadores: `/sedes/`, `/sedes/CÓDIGO/` (próximas funciones, aviso de temporada y archivo de cada sede), `/archivo/` (todas las funciones pasadas, por mes) y `sitemap.xml`. En Cloudflare (o con `--prerender`) también escribe en la portada la cartelera de los próximos días y los eventos en formato schema.org, para que Google y las vistas previas no vean "Cargando la cartelera…". Cloudflare Pages lo corre en cada publicación. Esas páginas no se suben al repositorio.
+- Dentro del sitio: `#sede-CÓDIGO` es la página de cada sede y `#archivo` el archivo de funciones pasadas.
 - `public/og.png`: imagen general para compartir el sitio.
 
 ## Cómo se actualiza
@@ -31,13 +32,14 @@ El sitio se edita desde Pages CMS (https://app.pagescms.org, entrando con GitHub
 - `public/data/sitio.json`: textos, aviso destacado e interruptores de cada sección.
 - `public/data/funciones.json`: lista de funciones. `oculta: true` la saca del sitio; `manual: true` hace que la revisión automática no la toque.
 - `public/data/elegidas.json`: lista de elegidas (`fecha`, `funcion`, `texto`, `fijada`).
-- `public/data/sedes.json`: lista de sedes (`id`, `n`, `b`, `z`, `d`, `e`, `u`).
+- `public/data/sedes.json`: lista de sedes (`id`, `n`, `b`, `z`, `d`, `e`, `u`, `temporada`). `temporada` es el aviso que se muestra cuando la sede no tiene funciones (ej. "Vuelve en marzo").
+- `public/data/fotos-pendientes.json`: sección **Fotos pendientes** del panel. Lista las funciones próximas sin foto; subís una imagen (queda en `public/img/`) o pegás un link, y al publicarse la foto pasa a la función.
 
 ### La sala (diseño con proyector)
 La web arranca con las luces prendidas (versión clara). Cuando la primera película llega al haz del proyector, la sala se oscurece; al llegar al "Fin", se vuelven a prender. El punto de luz arriba a la derecha prende y apaga el proyector, y el navegador de cada visitante recuerda su elección.
 
 Desde el panel (Textos y secciones) se puede:
-- Apagar el efecto del proyector entero, la cuenta regresiva de entrada, los estados en vivo ("Proyectando ahora", "en 40 min", "Terminó"), el cambio de rollo, el "Fin" con créditos y el botón "Compartir".
+- Apagar el efecto del proyector entero, los estados en vivo ("Proyectando ahora", "en 40 min", "Terminó"), el cambio de rollo, el "Fin" con créditos y el botón "Compartir".
 - Elegir cómo arranca la luz: automática, siempre prendida o siempre apagada.
 - Editar la frase que explica el proyector, el talón de la entrada de la newsletter, la página de sedes, el "Fin" y la página de error.
 
@@ -63,3 +65,7 @@ Estas reglas completan las de la tarea programada; si alguna choca, mandan estas
 - **Sedes y festivales nuevos (dic. 2026):** Casa de la Provincia de Buenos Aires (Cine Continuado, martes y viernes 15 h, marzo a noviembre), Museo Etnográfico, Espacio Memoria y Casa por la Identidad (ex ESMA), Centro Cultural Haroldo Conti, Museo de la Reconquista (Tigre), Espacio INCAA Quilmes, FIC.UBA, Cinemigrante. Están en la planilla, hojas Sedes y Festivales.
 - No toques `scripts/fotos-cache.json` y no uses `[skip ci]` en el commit de la revisión.
 - Mantené `funciones.json` con sangría de 2 espacios y agregá las funciones nuevas al final.
+
+## Fuentes caídas
+
+La acción de GitHub **Fuentes** (`.github/workflows/fuentes.yml`) corre los martes y revisa la web de cada sede y la fuente de cada función próxima (`scripts/fuentes.py`). Si alguna se cayó, abre un aviso en la pestaña Issues del repositorio (GitHub lo manda por mail) y lo cierra solo cuando todo vuelve a andar. Las páginas que rechazan a los robots se listan aparte, sin alarma.
