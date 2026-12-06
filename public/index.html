@@ -149,6 +149,8 @@ body.on .blk.lit .btn.solid{background:#161616;color:#f5f1e8;border-color:#16161
 .video img{width:100%;height:100%;object-fit:cover;display:block;opacity:.75}
 .video span{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(245,241,232,.92);color:#161616;display:flex;align-items:center;justify-content:center;font-size:22px}
 form.f{display:grid;gap:12px;margin-top:10px}
+.ck{display:flex!important;align-items:center;gap:10px;grid-template-columns:none!important}.ck input{width:20px!important;min-height:20px!important;height:20px;flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:18px;padding:4px 6px 4px 12px;font-size:14px}.tag button{border:0;background:transparent;color:inherit;font-size:18px;line-height:1;cursor:pointer;min-width:28px;min-height:28px}
 form.f label{font-size:14px;display:grid;gap:6px}
 form.f input,form.f select,form.f textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid currentColor;background:transparent;color:inherit;font:16px "Space Grotesk",sans-serif;border-radius:0}
 form.f textarea{min-height:90px}
@@ -326,7 +328,7 @@ else if(multi){[...new Set(list.map(f=>f.fecha))].forEach((x,i)=>{h+='<h2 class=
 else h+=list.map(row).join('');
 h+='</section>';
 if(ON('newsletter'))h+='<div class="blk" style="margin-top:28px"><div class="ticket" id="tk"><div class="main"><h2>'+esc(T.newsletter.titulo)+'</h2><p>'+esc(T.newsletter.texto)+'</p><form id="nl" novalidate><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true"><label for="mail">Tu correo</label><input id="mail" type="email" autocomplete="email" placeholder="nombre@correo.com"><p class="err" id="nle"></p><button>'+esc(T.newsletter.boton)+'</button></form><p id="nlok" hidden style="font:18px/1.4 Fraunces,serif;color:#161616"></p></div><div class="stub" aria-hidden="true"><b>'+esc(T.newsletter.talon)+'</b></div></div></div>';
-const Lk=[ON('calendarios')&&['#calendario',T.calendario.titulo],ON('sumar')&&['#sumar','¿Tenés un cineclub? '+T.sumar.titulo],ON('sedes')&&['#sedes',T.sedes.titulo],F.some(f=>f.fecha<HOY)&&['#archivo','Archivo: lo que ya pasó']].filter(Boolean);
+const Lk=[['#avisos','Avisame: seguí sedes, directores y ciclos'],ON('calendarios')&&['#calendario',T.calendario.titulo],ON('sumar')&&['#sumar','¿Tenés un cineclub? '+T.sumar.titulo],ON('sedes')&&['#sedes',T.sedes.titulo],F.some(f=>f.fecha<HOY)&&['#archivo','Archivo: lo que ya pasó']].filter(Boolean);
 if(Lk.length)h+='<section class="links blk" style="margin-top:12px">'+Lk.map(([u,t])=>'<a href="'+u+'"><span>'+esc(t)+'</span><span aria-hidden="true">→</span></a>').join('')+'</section>';
 h+=FIN()+'<div class="tail"></div></main>';
 stage(sig,h);
@@ -359,16 +361,60 @@ screen(f,(f.ciclo?'<p style="margin:0 0 6px">'+esc(f.ciclo)+'</p>':'')+(p?'<p st
 ((yt||vm)?'<div class="blk" id="trailer"><p class="kicker">TRÁILER</p><div class="video"><iframe src="'+(yt?'https://www.youtube-nocookie.com/embed/'+yt:'https://player.vimeo.com/video/'+vm)+'" title="Tráiler de '+esc(f.titulo)+'" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></div>':trUrl?'<div class="blk" id="trailer"><p class="kicker">TRÁILER</p><p class="txt"><a href="'+esc(f.trailer)+'" target="_blank" rel="noopener">Ver el tráiler oficial</a></p></div>':'')+
 '<div class="blk"><p class="kicker">DÓNDE</p><p class="txt" style="font-size:22px">'+esc(s.n)+'</p><p class="note">'+esc(s.d)+(s.b?' · '+esc(s.b):'')+(s.z==='Conurbano'?' · Conurbano':'')+'</p><p class="note"><a href="#sede-'+esc(f.sede)+'">Todo lo de esta sede</a></p></div>'+
 (otras.length?'<h2 class="rollo"><span>TAMBIÉN</span>Gratis ese día</h2><section class="list">'+otras.map(row).join('')+'</section>':'')+
+(()=>{const o=[{k:'sedes',v:f.sede,l:'Nuevas funciones en '+s.n}].concat(dirsDe(f).map(d=>({k:'directores',v:d,l:'Más películas de '+d})),f.ciclo?[{k:'ciclos',v:f.ciclo,l:'Más funciones del ciclo '+f.ciclo}]:[]);return '<div class="blk"><p class="kicker">AVISAME</p><p class="txt">Elegí qué seguir y te llega un mail los jueves cuando aparezca algo nuevo.</p>'+avisoForm('avf',o)+'</div>'})()+
 (ON('aviso_cambio')?'<div class="blk"><p class="kicker">¿ALGO CAMBIÓ?</p><form class="f" id="av" novalidate><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Contanos qué cambió (horario, sala, cancelación)<textarea id="avm"></textarea></label><label>Tu contacto, si querés que te respondamos<input id="avc"></label><p class="err" id="ave"></p><button class="btn">Avisar</button></form><div id="avok"></div></div>':'')+
 '<p class="note" style="position:relative;z-index:2;margin-top:20px">'+(okUrl(f.fuente)?'Fuente: <a href="'+esc(f.fuente)+'" target="_blank" rel="noopener">'+esc(new URL(f.fuente).hostname.replace('www.',''))+'</a>':'')+'</p>'+
 FIN()+'<div class="tail"></div></main>',{center:true});
 const g=app.querySelector('#gotr');if(g)g.onclick=ev=>{ev.preventDefault();document.getElementById('trailer').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
 const dl=app.querySelector('#dl');if(dl)dl.onclick=()=>bajarIcs(f);
+const avf=app.querySelector('#avf');if(avf)avf.onsubmit=e=>{e.preventDefault();pedirAvisos(avf)};
 const sh=app.querySelector('#share');if(sh)sh.onclick=async()=>{const url='https://cinegratis.com.ar/f/'+f.id+'/',ok=app.querySelector('#shok');try{if(navigator.share){await navigator.share({title:f.titulo+' · CINE GRATIS',url});return}await navigator.clipboard.writeText(url);ok.textContent='Link copiado: '+url}catch(x){if(x&&x.name!=='AbortError')ok.textContent='Copiá este link: '+url}};
 const av=app.querySelector('#av');if(av){const m=app.querySelector('#avm'),er=app.querySelector('#ave');m.oninput=()=>er.textContent='';
 av.onsubmit=async ev=>{ev.preventDefault();if(!m.value.trim()){er.textContent='Escribí qué cambió.';return}
 try{await post('aviso-cambio',{funcion:f.id+' · '+f.titulo+' · '+f.fecha,mensaje:m.value.trim(),contacto:app.querySelector('#avc').value.trim(),'bot-field':av.querySelector('[name=bot-field]').value});av.hidden=true;const ok=app.querySelector('#avok');ok.className='ok-msg';ok.textContent='Gracias. Lo revisamos y corregimos la agenda.'}catch(x){er.textContent='No se pudo enviar. Probá de nuevo o escribinos a '+CONTACTO+'.'}}}
 }
+
+/* Avisame: seguir sedes, directores y ciclos */
+const dirsDe=f=>String(f.director||'').split(/,| y | e |&/).map(x=>x.trim()).filter(x=>x&&!/^vari[oa]s$/i.test(x));
+const nombresSedes=()=>Object.fromEntries(Object.keys(SED).map(k=>[k,SED[k].n]));
+const avisoForm=(id,opts,pre)=>'<form class="f" id="'+id+'" novalidate><input class="hp" name="bot" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+opts.map((o,i)=>'<label class="ck"><input type="checkbox" data-k="'+o.k+'" value="'+esc(o.v)+'"'+(pre||opts.length===1?' checked':'')+'> '+esc(o.l)+'</label>').join('')+
+'<label>Tu correo<input type="email" name="email" autocomplete="email" placeholder="nombre@correo.com"></label><label class="ck"><input type="checkbox" name="carta"> También quiero la carta de los jueves</label><p class="err"></p><button class="btn solid">Avisame</button></form>';
+async function pedirAvisos(fm,extra){const er=fm.querySelector('.err'),em=fm.email.value.trim();
+const d={email:em,sedes:[],directores:[],ciclos:[],carta:fm.carta.checked,bot:fm.bot.value,nombres:nombresSedes()};
+fm.querySelectorAll('input[data-k]:checked').forEach(c=>d[c.dataset.k].push(c.value));if(extra)extra(d);
+if(!d.sedes.length&&!d.directores.length&&!d.ciclos.length){er.textContent='Elegí al menos una opción.';return}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){er.textContent='Escribí un correo válido.';return}
+const b=fm.querySelector('button.btn');b.disabled=true;b.textContent='Enviando…';
+try{const r=await fetch('/api/avisos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'');
+fm.outerHTML='<p class="ok-msg">Listo. Te mandamos un mail a '+esc(em)+': confirmá desde ahí y quedan activados. Si no lo ves, mirá en spam.</p>'}
+catch(x){b.disabled=false;b.textContent='Avisame';er.textContent=x.message||'No se pudo enviar. Probá de nuevo en un rato.'}}
+function avisos(sig,q){const P=new URLSearchParams(q),t=P.get('t');
+const err={link:'El link para confirmar venció o no es válido. Pedí los avisos de nuevo.',guardar:'No pudimos guardar tus avisos. Probá de nuevo en un rato.'}[P.get('error')]||'';
+const dirs=[...new Set(F.flatMap(dirsDe))].sort((a,b)=>a.localeCompare(b)),cics=[...new Set(F.map(f=>f.ciclo).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+const ks=Object.keys(SED).sort((a,b)=>SED[a].n.localeCompare(SED[b].n));
+const sel={sedes:[],directores:[],ciclos:[]};
+const pick=()=>'<div style="margin-top:22px"><p class="kicker">SEDES</p><div class="tags" id="ts"></div><select id="as" style="margin-top:10px;width:100%;min-height:46px"><option value="">+ Sumar una sede</option>'+ks.map(k=>'<option value="'+esc(k)+'">'+esc(SED[k].n)+'</option>').join('')+'</select></div>'+
+'<div style="margin-top:22px"><p class="kicker">DIRECTORES</p><div class="tags" id="td"></div><form class="f" id="ad"><label>Sumar un director<input list="dl-d" id="ad-i" placeholder="Ej.: Ingmar Bergman"></label><datalist id="dl-d">'+dirs.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><button class="btn">Sumar director</button></form></div>'+
+'<div style="margin-top:22px"><p class="kicker">CICLOS Y FESTIVALES</p><div class="tags" id="tc"></div><form class="f" id="ac"><label>Sumar un ciclo<input list="dl-c" id="ac-i" placeholder="Ej.: Miradas contemporáneas"></label><datalist id="dl-c">'+cics.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><button class="btn">Sumar ciclo</button></form></div>';
+stage(sig,'<main class="wrap col"><a class="back" href="#">← Volver a la agenda</a><section class="hero"><h1 class="count">Avisame</h1><p class="lede">Elegí sedes, directores o ciclos. Cuando aparece una función gratis que coincide, te llega un mail los jueves a la tarde: uno solo por semana, y solo si hay algo nuevo.</p></section>'+
+(err?'<div class="aviso" role="alert">'+esc(err)+'</div>':'')+(P.get('ok')?'<div class="aviso" role="status">Listo: tus avisos quedaron activados. Guardá el mail de confirmación: desde cualquier aviso podés volver acá a cambiarlos.</div>':'')+
+'<div id="av-body" class="blk">'+(t?'<p class="note" style="position:relative;z-index:2">Cargando tus avisos…</p>':'')+'</div>'+FIN()+'<div class="tail"></div></main>');
+const body=app.querySelector('#av-body');
+const draw=()=>{const tg=(id,k,lab)=>{const el=app.querySelector(id);el.innerHTML=sel[k].length?sel[k].map((v,i)=>'<span class="tag">'+esc(lab(v))+'<button aria-label="Sacar '+esc(lab(v))+'" data-r="'+k+'" data-i="'+i+'">×</button></span>').join(''):'<span class="note">Ninguno</span>';
+el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{sel[b.dataset.r].splice(+b.dataset.i,1);draw()})};tg('#ts','sedes',k=>SED[k]?SED[k].n:k);tg('#td','directores',x=>x);tg('#tc','ciclos',x=>x)};
+const wire=()=>{const as=app.querySelector('#as');as.onchange=()=>{if(as.value&&!sel.sedes.includes(as.value))sel.sedes.push(as.value);as.value='';draw()};
+[['#ad','#ad-i','directores'],['#ac','#ac-i','ciclos']].forEach(([f,i,k])=>{app.querySelector(f).onsubmit=e=>{e.preventDefault();const v=app.querySelector(i).value.trim();if(v&&!sel[k].some(x=>x.toLowerCase()===v.toLowerCase()))sel[k].push(v);app.querySelector(i).value='';draw()}});draw()};
+if(!t){body.innerHTML=pick()+'<div style="margin-top:22px"><p class="kicker">TU CORREO</p><form class="f" id="ap" novalidate><input class="hp" name="bot" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Tu correo<input type="email" name="email" autocomplete="email" placeholder="nombre@correo.com"></label><label class="ck"><input type="checkbox" name="carta"> También quiero la carta de los jueves</label><p class="err"></p><button class="btn solid">Avisame</button></form></div>';wire();
+app.querySelector('#ap').onsubmit=e=>{e.preventDefault();pedirAvisos(e.target,d=>{d.sedes=sel.sedes.slice();d.directores=sel.directores.slice();d.ciclos=sel.ciclos.slice()})};return}
+fetch('/api/avisos?accion=estado&t='+encodeURIComponent(t),{cache:'no-store'}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.error);return j})).then(j=>{if(sig.aborted)return;
+sel.sedes=j.sedes||[];sel.directores=j.directores||[];sel.ciclos=j.ciclos||[];
+body.innerHTML='<p class="note" style="position:relative;z-index:2">Avisos de '+esc(j.email)+'</p>'+pick()+'<div class="btns" style="margin-top:22px"><button class="btn solid" id="sv">Guardar cambios</button><button class="btn" id="bj">Darme de baja de todos los avisos</button><p class="note" id="svm" role="status"></p></div>';wire();
+const save=async(baja)=>{const m=app.querySelector('#svm');m.textContent='Guardando…';const d=baja?{t,sedes:[],directores:[],ciclos:[]}:{t,...sel};
+try{const r=await fetch('/api/avisos?accion=guardar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const k=await r.json().catch(()=>({}));if(!r.ok)throw new Error(k.error||'');
+if(baja){sel.sedes=[];sel.directores=[];sel.ciclos=[];draw()}m.textContent=k.baja?'Listo: ya no vas a recibir avisos.':'Guardado.'}catch(x){m.textContent=x.message||'No se pudo guardar.'}};
+app.querySelector('#sv').onclick=()=>save(false);app.querySelector('#bj').onclick=()=>save(true)})
+.catch(x=>{body.innerHTML='<div class="aviso">'+esc(x.message||'No pudimos cargar tus avisos.')+'</div>'})}
 
 function sedes(sig){const ks=Object.keys(SED).sort((a,b)=>SED[a].n.localeCompare(SED[b].n));
 stage(sig,'<main class="wrap col"><a class="back" href="#">← Volver a la agenda</a><section class="hero"><h1 class="count">'+esc(T.sedes.titulo)+'</h1><p class="lede">'+esc(T.sedes.bajada)+'</p></section><section class="list">'+
@@ -381,8 +427,10 @@ stage(sig,'<main class="wrap col"><a class="back" href="#sedes">← Todas las se
 (s.temporada&&!prox.length?'<div class="aviso" role="status">'+esc(s.temporada)+'</div>':'')+
 '<div class="blk facts"><div><p class="kicker">DÓNDE</p><p class="txt">'+esc(s.d||'')+'</p><p class="note"><a href="'+esc('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.n+' '+(s.d||'')+' Buenos Aires'))+'" target="_blank" rel="noopener">Cómo llegar</a>'+(okUrl(s.u)?' · <a href="'+esc(s.u)+'" target="_blank" rel="noopener">web de la sede</a>':'')+'</p></div><div><p class="kicker">ENTRADA</p><p class="note">'+esc(s.e||'')+'</p></div></div>'+
 (prox.length?'<section class="list">'+[...new Set(prox.map(f=>f.fecha))].map(x=>'<h2 class="rollo">'+esc(cap(dLong(x)))+'</h2>'+prox.filter(f=>f.fecha===x).map(row).join('')).join('')+'</section>':'')+
+'<div class="blk"><p class="kicker">AVISAME</p><p class="txt">Te mando un mail los jueves cuando esta sede anuncie funciones.</p>'+avisoForm('avs',[{k:'sedes',v:k,l:s.n}])+'</div>'+
 (pas.length?'<h2 class="rollo"><span>ARCHIVO</span>Ya pasaron por acá</h2><section class="list">'+pas.slice(0,12).map(row).join('')+'</section>'+(pas.length>12?'<p class="note" style="position:relative;z-index:2"><a href="#archivo">Ver todo el archivo</a></p>':''):'')+
-FIN()+'<div class="tail"></div></main>')}
+FIN()+'<div class="tail"></div></main>');
+const fa=app.querySelector('#avs');if(fa)fa.onsubmit=e=>{e.preventDefault();pedirAvisos(fa)}}
 function archivo(sig){const pas=F.filter(f=>f.fecha<HOY).reverse(),meses=[...new Set(pas.map(f=>f.fecha.slice(0,7)))];
 stage(sig,'<main class="wrap col"><a class="back" href="#">← Volver a la agenda</a><section class="hero"><h1 class="count">Archivo</h1><p class="lede">'+(pas.length?cap(numero(pas.length,'función gratis','funciones gratis'))+' que ya pasaron por la agenda.':'Todavía no hay funciones pasadas.')+'</p></section><section class="list">'+
 meses.map(m=>{const [y,mm]=m.split('-');return '<h2 class="rollo">'+cap(MN[+mm-1])+' de '+y+'</h2>'+pas.filter(f=>f.fecha.startsWith(m)).map(row).join('')}).join('')+'</section>'+FIN()+'<div class="tail"></div></main>')}
@@ -411,7 +459,7 @@ stage(sig,'<main class="wrap col"><div class="burn screen" style="margin-top:40p
 }
 function render(keep){const h=location.hash.slice(1),y=scrollY;
 if(ctl)ctl.abort();ctl=new AbortController();const sig=ctl.signal;if(!keep)scrollTo(0,0);
-if(!h||h==='agenda')agenda(sig);else if(h.startsWith('f-'))detalle(sig,h.slice(2));else if(h==='sedes'&&ON('sedes'))sedes(sig);else if(h.startsWith('sede-'))sedePage(sig,h.slice(5));else if(h==='archivo')archivo(sig);else if(h==='sumar'&&ON('sumar'))sumar(sig);else if(h==='calendario'&&ON('calendarios'))calendario(sig);else error404(sig);
+if(!h||h==='agenda')agenda(sig);else if(h.startsWith('f-'))detalle(sig,h.slice(2));else if(h==='sedes'&&ON('sedes'))sedes(sig);else if(h.startsWith('sede-'))sedePage(sig,h.slice(5));else if(h==='archivo')archivo(sig);else if(h==='avisos'||h.startsWith('avisos?'))avisos(sig,h.split('?')[1]||'');else if(h==='sumar'&&ON('sumar'))sumar(sig);else if(h==='calendario'&&ON('calendarios'))calendario(sig);else error404(sig);
 if(keep)scrollTo(0,y)}
 addEventListener('hashchange',()=>render());
 const slug=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'funcion';
