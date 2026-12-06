@@ -16,6 +16,7 @@ Los jueves, la tarea programada de Claude revisa las fuentes, actualiza la plani
 ## Hosting
 Cloudflare Pages, conectado a este repo (rama `main`).
 - Build command: `python3 scripts/fotos.py && python3 scripts/build.py`
+- El plan gratis permite 500 publicaciones por mes (cada push a `main` es una). Un commit cuyo mensaje incluye `[skip ci]` no publica.
 - Build output directory: `public`
 - Variables: `TMDB_TOKEN` (fotos y tráileres) y `BREVO_API_KEY` (correo de los formularios).
 - `public/_headers`: encabezados de los calendarios y los datos.
@@ -41,3 +42,24 @@ Desde el panel (Textos y secciones) se puede:
 - Editar la frase que explica el proyector, el talón de la entrada de la newsletter, la página de sedes, el "Fin" y la página de error.
 
 En cada función: `suspendida` la deja en la agenda en negro con el sello "Suspendida" (y en los calendarios figura como cancelada); `duracion` (minutos) sirve para saber cuándo termina.
+
+## Fotos
+
+`scripts/fotos.py` completa foto y tráiler de cada función que no los tenga, en este orden:
+1. La memoria de fotos (`scripts/fotos-cache.json`): lo que ya se encontró antes, así no se vuelve a buscar.
+2. TMDB (con reglas estrictas para no poner la foto de otra película).
+3. La imagen que publicó la página del evento (`og:image`), solo si esa página es de esa función y no un listado de varias.
+
+Lo corren Cloudflare Pages en cada publicación y la acción de GitHub **Fotos** (`.github/workflows/fotos.yml`), que se dispara sola cuando cambia `funciones.json` y guarda en el repo lo que encontró, con un commit `[skip ci]` que no gasta otra publicación. La acción necesita el secreto `TMDB_TOKEN` en GitHub (Settings → Secrets and variables → Actions). El resumen de cada corrida, en la pestaña Actions, lista las funciones próximas que siguen sin foto.
+
+Las búsquedas tienen un tope de 8 minutos por corrida, para que el build nunca se acerque al límite de 20 minutos de Cloudflare. Lo que no se encontró se vuelve a buscar cada 14 días.
+
+## Reglas extra para la revisión de los jueves
+
+Estas reglas completan las de la tarea programada; si alguna choca, mandan estas.
+- **Todas las funciones tienen que salir con foto.** Para las que TMDB no va a tener (cortos, estrenos argentinos recientes, programas y ciclos), buscá la imagen oficial de la sede, de la distribuidora, del festival o del ciclo, y cargala en `foto` con su `credito_foto`. En el resumen final, listá las funciones próximas que quedaron sin foto.
+- **Exhibición continua:** si la fuente oficial da días de la semana y horarios para el mes (ej. "miércoles a domingo, 14:20, 16:30 y 18:40" en la nota de diciembre), cargá una función por cada día del período con el primer horario en `hora` y los demás en `extra` ("también 16:30 y 18:40").
+- **CC Borges:** las entradas de cine se retiran en persona y son gratis (`entrada: retiro`). La fuente es la nota mensual "Cine en [mes]" de argentina.gob.ar.
+- **Sedes y festivales nuevos (dic. 2026):** Casa de la Provincia de Buenos Aires (Cine Continuado, martes y viernes 15 h, marzo a noviembre), Museo Etnográfico, Espacio Memoria y Casa por la Identidad (ex ESMA), Centro Cultural Haroldo Conti, Museo de la Reconquista (Tigre), Espacio INCAA Quilmes, FIC.UBA, Cinemigrante. Están en la planilla, hojas Sedes y Festivales.
+- No toques `scripts/fotos-cache.json` y no uses `[skip ci]` en el commit de la revisión.
+- Mantené `funciones.json` con sangría de 2 espacios y agregá las funciones nuevas al final.

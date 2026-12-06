@@ -1,0 +1,43 @@
+# Busca fotos y tráileres para las funciones nuevas y los guarda en el repo.
+# Corre sola cada vez que cambia la lista de funciones (la revisión de los
+# jueves o un cambio desde el panel), y también se puede correr a mano desde
+# la pestaña Actions de GitHub. Su commit lleva [skip ci] para no gastar otra
+# publicación de Cloudflare: las fotos ya salen en esa misma publicación y
+# quedan guardadas para la próxima.
+name: Fotos
+
+on:
+  push:
+    branches: [main]
+    paths: ['public/data/funciones.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fotos
+  cancel-in-progress: false
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar fotos y tráileres
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+        run: python3 scripts/fotos.py --guardar
+      - name: Guardar lo encontrado
+        run: |
+          git config user.name "CINE GRATIS (fotos)"
+          git config user.email "hola@cinegratis.com.ar"
+          git add public/data/funciones.json scripts/fotos-cache.json
+          if git diff --cached --quiet; then echo "Nada nuevo."; exit 0; fi
+          git commit -m "Fotos y tráileres nuevos [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
