@@ -1,0 +1,48 @@
+# El Impuntual: cada 20 minutos publica en Bluesky y Threads los tuits de la
+# cola que ya es hora de publicar y están "listo". X se publica a mano desde
+# cinegratis.com.ar/impuntual/.
+# Secretos (Settings → Secrets and variables → Actions): BLUESKY_HANDLE,
+# BLUESKY_APP_PASSWORD y THREADS_TOKEN. Si falta alguno, esa red se saltea.
+# Para ver qué saldría sin publicar: Actions → Impuntual → Run workflow con "prueba".
+name: Impuntual
+
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'normal o prueba (no publica nada)'
+        default: 'prueba'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: impuntual
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar lo que ya es hora
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          MODO: ${{ github.event.inputs.modo || 'normal' }}
+        run: |
+          if [ "$MODO" = "prueba" ]; then python3 scripts/impuntual.py --publicar --prueba; else python3 scripts/impuntual.py --publicar; fi
+      - name: Guardar qué se publicó
+        run: |
+          git config user.name "CINE GRATIS (impuntual)"
+          git config user.email "hola@cinegratis.com.ar"
+          [ -f scripts/impuntual-estado.json ] || exit 0
+          git add scripts/impuntual-estado.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "El Impuntual publicó $(date +%F) [skip ci]"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

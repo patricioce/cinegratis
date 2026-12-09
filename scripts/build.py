@@ -278,3 +278,11 @@ if os.environ.get('CF_PAGES') or '--prerender' in sys.argv:
     with open(ip, 'w', encoding='utf-8') as fh:
         fh.write(doc)
     print('Portada armada con', sum(1 for f in PROX if f['fecha'] in dias), 'funciones de', len(dias), 'días')
+
+# El Impuntual: la cola de tuits de los próximos días para /impuntual/.
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import impuntual
+    impuntual.escribir_cola()
+except Exception as e:   # el bot nunca frena la publicación del sitio
+    print('El Impuntual: no se pudo armar la cola:', e)

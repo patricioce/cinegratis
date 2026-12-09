@@ -172,8 +172,60 @@ pendientes = {
     ],
 }
 
+MOMENTO = {'values': ['mañana', 'recordatorio', 'noche', 'hilo', 'extra']}
+ESTADO = {'values': ['listo', 'a revisar', 'descartado']}
+
+impuntual_tuits = {
+    'name': 'impuntual_tuits', 'label': 'El Impuntual · tuits', 'type': 'file',
+    'path': 'public/data/impuntual-tuits.json', 'list': True,
+    'description': 'Los tuits escritos del bot. Los que dicen "listo" salen solos en Bluesky y Threads; '
+                   'los "a revisar" esperan a que los pases a "listo". En X se publican a mano desde '
+                   'cinegratis.com.ar/impuntual/. Si un momento no tiene tuit escrito, sale una versión automática.',
+    'fields': [
+        F('fecha', 'Día', 'date', required=True, options=DATE),
+        F('momento', 'Momento', 'select', required=True, options=MOMENTO,
+          description='mañana 9:07 · recordatorio 1 h 30 antes de la elegida · noche 22:31 (adelanto de mañana) · '
+                      'hilo 10:13 · extra a la hora que pongas.'),
+        F('hora', 'Hora (solo extra o hilo)', description='Formato 12:03. Vacío: la hora del momento.'),
+        F('texto', 'Texto', 'text', required=True,
+          description='En minúscula y sin puntos (los signos con puntos se borran solos al publicar). '
+                      'Cada línea es un salto. En un hilo, separá los tuits con una línea que diga ---.'),
+        F('estado', 'Estado', 'select', required=True, options=ESTADO),
+        F('funcion', 'Código de la función', description='Para chequear que el tuit diga la hora correcta.'),
+    ],
+}
+
+impuntual_ajustes = {
+    'name': 'impuntual', 'label': 'El Impuntual · ajustes', 'type': 'file', 'path': 'public/data/impuntual.json',
+    'fields': [
+        B('activo', 'Prendido', description='Apagado: no sale nada solo en Bluesky ni en Threads.'),
+        obj('perillas', 'Perillas de personalidad (0 a 10)', [
+            F('canchero', 'Canchero', 'number', description='0 castellano neutro · 10 barra de bar porteña'),
+            F('literario', 'Literario', 'number', description='0 directo · 10 cada tuit es un aforismo'),
+            F('seco', 'Seco', 'number', description='0 cálido · 10 ironía mínima, remate cortante'),
+            F('picante', 'Picante y opinión', 'number', description='0 informa · 10 opina fuerte y pincha'),
+            F('audacia', 'Audacia al interactuar', 'number', description='0 solo menciones · 10 se mete en charlas ajenas'),
+            F('tardanza', 'Cuánto habla de llegar tarde', 'number', description='0 nunca · 10 en todos los tuits'),
+            F('por_dia', 'Tuits por día', 'number', description='Entre 1 y 5.'),
+        ]),
+        obj('automatico', 'Qué sale solo con la versión automática', [
+            B('manana', 'Mañana'), B('recordatorio', 'Recordatorio'), B('noche', 'Noche'),
+        ]),
+        obj('horarios', 'Horarios', [
+            F('manana', 'Mañana (ej. 09:07)'), F('noche', 'Noche (ej. 22:31)'), F('hilo', 'Hilo de los jueves (ej. 10:13)'),
+            F('recordatorio_min', 'Recordatorio: minutos antes de la función', 'number'),
+        ]),
+        obj('remates', 'Remates de la versión automática', [
+            F('manana', 'Mañana', 'string', list=True), F('recordatorio', 'Recordatorio', 'string', list=True),
+            F('noche', 'Noche', 'string', list=True), F('vacio', 'Días sin funciones', 'string', list=True),
+        ]),
+        {'name': 'sedes', 'label': 'Cómo nombra cada sede', 'type': 'object', 'list': True,
+         'fields': [F('sede', 'Código de la sede'), F('como', 'Cómo la nombra (ej. el borges)')]},
+    ],
+}
+
 conf = {'media': {'input': 'public/img', 'output': '/img'},
-        'content': [pendientes, sitio, funciones, elegidas, sedes]}
+        'content': [pendientes, sitio, funciones, elegidas, sedes, impuntual_tuits, impuntual_ajustes]}
 head = ('# Panel de control de CINE GRATIS (Pages CMS: https://app.pagescms.org)\n'
         '# Generado por scripts/panel.py. Para sumar sedes a la lista desplegable,\n'
         '# editá public/data/sedes.json y corré: python3 scripts/panel.py\n')

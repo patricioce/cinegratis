@@ -693,6 +693,234 @@
           "description": "Oculta la sede y todas sus funciones del sitio, sin borrarlas."
         }
       ]
+    },
+    {
+      "name": "impuntual_tuits",
+      "label": "El Impuntual · tuits",
+      "type": "file",
+      "path": "public/data/impuntual-tuits.json",
+      "list": true,
+      "description": "Los tuits escritos del bot. Los que dicen \"listo\" salen solos en Bluesky y Threads; los \"a revisar\" esperan a que los pases a \"listo\". En X se publican a mano desde cinegratis.com.ar/impuntual/. Si un momento no tiene tuit escrito, sale una versión automática.",
+      "fields": [
+        {
+          "name": "fecha",
+          "label": "Día",
+          "type": "date",
+          "required": true,
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "momento",
+          "label": "Momento",
+          "type": "select",
+          "required": true,
+          "options": {
+            "values": [
+              "mañana",
+              "recordatorio",
+              "noche",
+              "hilo",
+              "extra"
+            ]
+          },
+          "description": "mañana 9:07 · recordatorio 1 h 30 antes de la elegida · noche 22:31 (adelanto de mañana) · hilo 10:13 · extra a la hora que pongas."
+        },
+        {
+          "name": "hora",
+          "label": "Hora (solo extra o hilo)",
+          "type": "string",
+          "description": "Formato 12:03. Vacío: la hora del momento."
+        },
+        {
+          "name": "texto",
+          "label": "Texto",
+          "type": "text",
+          "required": true,
+          "description": "En minúscula y sin puntos (los signos con puntos se borran solos al publicar). Cada línea es un salto. En un hilo, separá los tuits con una línea que diga ---."
+        },
+        {
+          "name": "estado",
+          "label": "Estado",
+          "type": "select",
+          "required": true,
+          "options": {
+            "values": [
+              "listo",
+              "a revisar",
+              "descartado"
+            ]
+          }
+        },
+        {
+          "name": "funcion",
+          "label": "Código de la función",
+          "type": "string",
+          "description": "Para chequear que el tuit diga la hora correcta."
+        }
+      ]
+    },
+    {
+      "name": "impuntual",
+      "label": "El Impuntual · ajustes",
+      "type": "file",
+      "path": "public/data/impuntual.json",
+      "fields": [
+        {
+          "name": "activo",
+          "label": "Prendido",
+          "type": "boolean",
+          "description": "Apagado: no sale nada solo en Bluesky ni en Threads."
+        },
+        {
+          "name": "perillas",
+          "label": "Perillas de personalidad (0 a 10)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "canchero",
+              "label": "Canchero",
+              "type": "number",
+              "description": "0 castellano neutro · 10 barra de bar porteña"
+            },
+            {
+              "name": "literario",
+              "label": "Literario",
+              "type": "number",
+              "description": "0 directo · 10 cada tuit es un aforismo"
+            },
+            {
+              "name": "seco",
+              "label": "Seco",
+              "type": "number",
+              "description": "0 cálido · 10 ironía mínima, remate cortante"
+            },
+            {
+              "name": "picante",
+              "label": "Picante y opinión",
+              "type": "number",
+              "description": "0 informa · 10 opina fuerte y pincha"
+            },
+            {
+              "name": "audacia",
+              "label": "Audacia al interactuar",
+              "type": "number",
+              "description": "0 solo menciones · 10 se mete en charlas ajenas"
+            },
+            {
+              "name": "tardanza",
+              "label": "Cuánto habla de llegar tarde",
+              "type": "number",
+              "description": "0 nunca · 10 en todos los tuits"
+            },
+            {
+              "name": "por_dia",
+              "label": "Tuits por día",
+              "type": "number",
+              "description": "Entre 1 y 5."
+            }
+          ]
+        },
+        {
+          "name": "automatico",
+          "label": "Qué sale solo con la versión automática",
+          "type": "object",
+          "fields": [
+            {
+              "name": "manana",
+              "label": "Mañana",
+              "type": "boolean"
+            },
+            {
+              "name": "recordatorio",
+              "label": "Recordatorio",
+              "type": "boolean"
+            },
+            {
+              "name": "noche",
+              "label": "Noche",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "name": "horarios",
+          "label": "Horarios",
+          "type": "object",
+          "fields": [
+            {
+              "name": "manana",
+              "label": "Mañana (ej. 09:07)",
+              "type": "string"
+            },
+            {
+              "name": "noche",
+              "label": "Noche (ej. 22:31)",
+              "type": "string"
+            },
+            {
+              "name": "hilo",
+              "label": "Hilo de los jueves (ej. 10:13)",
+              "type": "string"
+            },
+            {
+              "name": "recordatorio_min",
+              "label": "Recordatorio: minutos antes de la función",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "name": "remates",
+          "label": "Remates de la versión automática",
+          "type": "object",
+          "fields": [
+            {
+              "name": "manana",
+              "label": "Mañana",
+              "type": "string",
+              "list": true
+            },
+            {
+              "name": "recordatorio",
+              "label": "Recordatorio",
+              "type": "string",
+              "list": true
+            },
+            {
+              "name": "noche",
+              "label": "Noche",
+              "type": "string",
+              "list": true
+            },
+            {
+              "name": "vacio",
+              "label": "Días sin funciones",
+              "type": "string",
+              "list": true
+            }
+          ]
+        },
+        {
+          "name": "sedes",
+          "label": "Cómo nombra cada sede",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "sede",
+              "label": "Código de la sede",
+              "type": "string"
+            },
+            {
+              "name": "como",
+              "label": "Cómo la nombra (ej. el borges)",
+              "type": "string"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

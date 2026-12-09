@@ -1,0 +1,67 @@
+{
+  "activo": true,
+  "perillas": {
+    "canchero": 7,
+    "literario": 4,
+    "seco": 6,
+    "picante": 3,
+    "audacia": 3,
+    "tardanza": 5,
+    "por_dia": 3
+  },
+  "automatico": {
+    "manana": true,
+    "recordatorio": true,
+    "noche": false
+  },
+  "horarios": {
+    "manana": "09:07",
+    "noche": "22:31",
+    "hilo": "10:13",
+    "recordatorio_min": 90
+  },
+  "remates": {
+    "manana": [
+      "cortá todo y andá",
+      "yo llego tarde pero vos no tenés excusa",
+      "es gratis y no espera a nadie",
+      "la butaca no se guarda sola",
+      "andá temprano que yo no puedo",
+      "anotalo antes de que se te pase como a mí"
+    ],
+    "recordatorio": [
+      "cortá todo y andá",
+      "si salís ahora llegás antes que yo",
+      "el colectivo no espera y la película tampoco",
+      "todavía estás a tiempo yo ya no",
+      "dejá eso para mañana y andá"
+    ],
+    "noche": [
+      "te aviso hoy porque mañana voy a llegar tarde",
+      "andá pensando cómo zafar",
+      "ponete una alarma que yo no uso",
+      "mañana es gratis y hoy ya fue"
+    ],
+    "vacio": [
+      "ni llegando tarde ni llegando temprano",
+      "el cine también descansa",
+      "por una vez no me pierdo nada"
+    ]
+  },
+  "sedes": [
+    {"sede": "bcn", "como": "la biblioteca del congreso"},
+    {"sede": "bicentenario", "como": "la casa del bicentenario"},
+    {"sede": "cc25", "como": "el 25 de mayo"},
+    {"sede": "borges", "como": "el borges"},
+    {"sede": "munro", "como": "el centro cultural munro"},
+    {"sede": "recoleta", "como": "el recoleta"},
+    {"sede": "york", "como": "el york"},
+    {"sede": "florida", "como": "el cineclub florida"},
+    {"sede": "manzana", "como": "la manzana de las luces"},
+    {"sede": "sarmiento", "como": "el museo sarmiento"},
+    {"sede": "museocine", "como": "el museo del cine"},
+    {"sede": "pl", "como": "el palacio libertad"},
+    {"sede": "lugones", "como": "la lugones"},
+    {"sede": "casapba", "como": "la casa de la provincia"}
+  ]
+}

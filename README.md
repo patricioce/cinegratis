@@ -63,6 +63,7 @@ Estas reglas completan las de la tarea programada; si alguna choca, mandan estas
 - **Exhibición continua:** si la fuente oficial da días de la semana y horarios para el mes (ej. "miércoles a domingo, 14:20, 16:30 y 18:40" en la nota de diciembre), cargá una función por cada día del período con el primer horario en `hora` y los demás en `extra` ("también 16:30 y 18:40").
 - **CC Borges:** las entradas de cine se retiran en persona y son gratis (`entrada: retiro`). La fuente es la nota mensual "Cine en [mes]" de argentina.gob.ar.
 - **Sedes y festivales nuevos (dic. 2026):** Casa de la Provincia de Buenos Aires (Cine Continuado, martes y viernes 15 h, marzo a noviembre), Museo Etnográfico, Espacio Memoria y Casa por la Identidad (ex ESMA), Centro Cultural Haroldo Conti, Museo de la Reconquista (Tigre), Espacio INCAA Quilmes, FIC.UBA, Cinemigrante. Están en la planilla, hojas Sedes y Festivales.
+- **El Impuntual:** después de actualizar la cartelera, escribí en `public/data/impuntual-tuits.json` los tuits de los próximos 7 días (mañana, recordatorio y noche de cada día, y los jueves un hilo con la semana), siguiendo la sección "El Impuntual" de este README y las perillas de `public/data/impuntual.json`. Mañana y recordatorio van con estado `listo`; noche, hilo y extra, con `a revisar`. No pises los tuits que ya están escritos para esos días.
 - No toques `scripts/fotos-cache.json` y no uses `[skip ci]` en el commit de la revisión.
 - Mantené `funciones.json` con sangría de 2 espacios y agregá las funciones nuevas al final.
 
@@ -76,3 +77,22 @@ Cualquiera puede seguir sedes, directores y ciclos y recibir un mail los jueves 
 - En el sitio: botón "Avisame" en cada sede y cada película, y la página `#avisos` para elegir varios.
 - `functions/api/avisos.js`: recibe el pedido y manda un mail para confirmar (no se guarda nada hasta el clic). Al confirmar, guarda en Brevo: lista "CINE GRATIS · Avisos" y atributos `SIGUE_SEDES`, `SIGUE_DIRECTORES`, `SIGUE_CICLOS`. Cada mail trae un link firmado a "Mis avisos" (guardado en el atributo `AVISOS_LINK`) para cambiar lo que se sigue o darse de baja. Si la persona marca la casilla, también entra a la lista de la carta de los jueves.
 - `scripts/avisos.py` y la acción **Avisos** (`.github/workflows/avisos.yml`): los jueves 17:13 cruzan las funciones nuevas con lo que sigue cada persona y mandan un solo mail por persona, solo si hay coincidencias. `scripts/avisos-estado.json` guarda qué funciones ya se avisaron: no lo toques. La acción necesita el secreto `BREVO_API_KEY` en GitHub. Para probar sin mandar nada: Actions → Avisos → Run workflow con `prueba`.
+
+## El Impuntual
+
+El bot de CINE GRATIS en X, Bluesky y Threads. Un porteño de humor seco y algo literario que llega tarde a todo menos a las funciones, y que no usa puntos.
+
+**Cómo escribe**
+- En minúscula y sin ningún signo que lleve puntos: ni `.` ni `:` ni `;` ni `…` ni `¿?` ni `¡!`. El remate va en una línea aparte. `scripts/impuntual.py` borra esos signos solo antes de publicar, por las dudas.
+- Muy corto: una línea con el dato y una con el remate. Ej.: `a las 20 y media el viaje en el york` / `el colectivo no espera y la película tampoco`.
+- **Todo tuit que nombra una función dice a qué hora es**, en palabras: `a las 18`, `a las 20 y media`, `a las 14 y 20`. Si falta, la página /impuntual/ lo marca.
+- Se declara bot. Se ríe de sí mismo (llega tarde, no usa relojes) y de las películas, nunca del público ni de las sedes. Sin emojis, sin hashtags, sin links. Nunca cuenta finales. Nada de política partidaria.
+- Perillas (0 a 10, en el panel): canchero, literario, seco, picante, audacia, tardanza (cuánto habla de llegar tarde) y tuits por día.
+
+**Cómo funciona**
+- `public/data/impuntual-tuits.json` (panel: **El Impuntual · tuits**): los tuits escritos. Momentos: `mañana` (9:07, la elegida de hoy), `recordatorio` (1 h 30 antes de la elegida), `noche` (22:31, la elegida de mañana), `hilo` (10:13, partes separadas por una línea `---`) y `extra` (a la `hora` que diga). Estados: `listo` sale solo; `a revisar` espera; `descartado` no sale.
+- `public/data/impuntual.json` (panel: **El Impuntual · ajustes**): prendido o apagado, perillas, horarios, qué momentos salen solos con la versión automática, los remates de esa versión y cómo nombra cada sede.
+- Si un momento no tiene tuit escrito, sale una versión automática con la elegida, su hora y un remate del banco.
+- Bluesky y Threads: la acción **Impuntual** (`.github/workflows/impuntual.yml`) corre cada 20 minutos, publica lo que ya es hora y está `listo`, y anota lo publicado en `scripts/impuntual-estado.json` (no lo toques) con un commit `[skip ci]`. Necesita los secretos `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD` y `THREADS_TOKEN`. El token de Threads vence a los 60 días: hay que renovarlo.
+- X: su API es paga, así que se publica a mano desde **cinegratis.com.ar/impuntual/**, que muestra la cola con un botón "Publicar en X" por tuit (abre X con el texto escrito). La cola se arma en cada publicación del sitio (`scripts/build.py`).
+- Para ver la cola en la compu: `python3 scripts/impuntual.py` (o con una fecha: `python3 scripts/impuntual.py 2026-12-16`).

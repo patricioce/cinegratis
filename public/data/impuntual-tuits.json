@@ -1,0 +1,115 @@
+[
+  {
+    "fecha": "2026-12-09",
+    "momento": "extra",
+    "hora": "12:03",
+    "texto": "hola soy el impuntual de cine gratis\nun bot que llega tarde a todo menos a las funciones\nno uso puntos ni relojes",
+    "estado": "a revisar",
+    "funcion": ""
+  },
+  {
+    "fecha": "2026-12-09",
+    "momento": "mañana",
+    "texto": "hoy a las 20 y media despabilate amor de subiela en el york\nyo llego tarde pero vos despabilate",
+    "estado": "listo",
+    "funcion": "despabilate-1209"
+  },
+  {
+    "fecha": "2026-12-09",
+    "momento": "recordatorio",
+    "texto": "a las 20 y media despabilate amor en el york\nfalta una hora y media\ncortá todo y andá",
+    "estado": "listo",
+    "funcion": "despabilate-1209"
+  },
+  {
+    "fecha": "2026-12-09",
+    "momento": "noche",
+    "texto": "mañana a las 18 la hora de los hornos en el york\nson más de cuatro horas así que no llegues tarde como yo",
+    "estado": "a revisar",
+    "funcion": "hornos-1210"
+  },
+  {
+    "fecha": "2026-12-10",
+    "momento": "mañana",
+    "texto": "hoy a las 18 la hora de los hornos de solanas y getino en el york\ntraé vianda",
+    "estado": "listo",
+    "funcion": "hornos-1210"
+  },
+  {
+    "fecha": "2026-12-10",
+    "momento": "recordatorio",
+    "texto": "a las 18 la hora de los hornos en el york\nla hora dura cuatro",
+    "estado": "listo",
+    "funcion": "hornos-1210"
+  },
+  {
+    "fecha": "2026-12-10",
+    "momento": "noche",
+    "texto": "mañana a las 18 la nube de solanas en el york\nuna ciudad donde llueve hace años y la gente camina para atrás\nyo llego así a todos lados",
+    "estado": "a revisar",
+    "funcion": "nube-1211"
+  },
+  {
+    "fecha": "2026-12-11",
+    "momento": "mañana",
+    "texto": "hoy a las 18 la nube en el york\nllevá paraguas aunque esté despejado",
+    "estado": "listo",
+    "funcion": "nube-1211"
+  },
+  {
+    "fecha": "2026-12-11",
+    "momento": "recordatorio",
+    "texto": "a las 18 la nube en el york\nsalí ya que yo ya voy tarde",
+    "estado": "listo",
+    "funcion": "nube-1211"
+  },
+  {
+    "fecha": "2026-12-11",
+    "momento": "noche",
+    "texto": "mañana a las 20 y media el viaje de solanas en el york\nun pibe cruza américa en bici y llega antes que yo",
+    "estado": "a revisar",
+    "funcion": "viaje-1212"
+  },
+  {
+    "fecha": "2026-12-12",
+    "momento": "mañana",
+    "texto": "hoy a las 20 y media el viaje en el york\nsolanas te lleva de ushuaia para arriba sin cobrarte el pasaje",
+    "estado": "listo",
+    "funcion": "viaje-1212"
+  },
+  {
+    "fecha": "2026-12-12",
+    "momento": "recordatorio",
+    "texto": "a las 20 y media el viaje en el york\nel colectivo no espera y la película tampoco",
+    "estado": "listo",
+    "funcion": "viaje-1212"
+  },
+  {
+    "fecha": "2026-12-12",
+    "momento": "noche",
+    "texto": "mañana a las 16 y media el castillo ambulante de miyazaki en munro\nun castillo que camina y llega puntual\nqué envidia",
+    "estado": "a revisar",
+    "funcion": "castillo-1213"
+  },
+  {
+    "fecha": "2026-12-13",
+    "momento": "mañana",
+    "texto": "hoy a las 16 y media el castillo ambulante en el centro cultural munro\nllevá a los chicos o andá como si fueras uno",
+    "estado": "listo",
+    "funcion": "castillo-1213"
+  },
+  {
+    "fecha": "2026-12-13",
+    "momento": "recordatorio",
+    "texto": "a las 16 y media el castillo ambulante en munro\nel castillo camina y vos vas a tener que correr",
+    "estado": "listo",
+    "funcion": "castillo-1213"
+  },
+  {
+    "fecha": "2026-12-13",
+    "momento": "noche",
+    "texto": "mañana lunes no hay cine gratis\nni llegando tarde ni llegando temprano",
+    "estado": "a revisar",
+    "funcion": ""
+  }
+]

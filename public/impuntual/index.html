@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>el impuntual · cine gratis</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121110;--ink:#efe9dc;--mute:#9a9285;--line:#2c2926;--card:#1c1a18;--card2:#26231f;--luz:#f5c46a;--mal:#e58a6a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Space Grotesk",system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:28px 16px 80px}
+h1{font:400 40px/1 Fraunces,serif;margin:0 0 6px;letter-spacing:-.01em}
+h1 i{color:var(--luz)}
+.sub{color:var(--mute);margin:0 0 22px}
+.apagado{border:1px solid var(--mal);color:var(--mal);padding:10px 12px;border-radius:8px;margin-bottom:18px}
+h2{font:400 13px/1 "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:30px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.t{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px}
+.t.hecho{opacity:.45}
+.cab{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin-bottom:8px;flex-wrap:wrap}
+.cab b{color:var(--ink);font-weight:500;font-size:14px}
+.e{border-radius:99px;padding:2px 8px;font-size:11px;border:1px solid var(--line)}
+.e.listo{border-color:var(--luz);color:var(--luz)}
+.e.rev{border-color:var(--mal);color:var(--mal)}
+.p{font:400 19px/1.35 Fraunces,serif;white-space:pre-wrap;margin:0 0 10px}
+.p + .p{border-top:1px dashed var(--line);padding-top:10px}
+.av{color:var(--mal);font-size:12px;margin:0 0 10px}
+.bot{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+a.x,button{font:500 13px "Space Grotesk";border-radius:8px;padding:9px 12px;cursor:pointer;text-decoration:none}
+a.x{background:var(--luz);color:#121110}
+button{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+label{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;margin-left:auto}
+.n{color:var(--mute);font-size:12px}
+.vacio{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>el <i>impuntual</i></h1>
+<p class="sub">Lo que sale en Bluesky y Threads, y lo que publicás vos en X con un toque. Los que dicen <em>a revisar</em> salen solos recién cuando los pasás a <em>listo</em> en el panel.</p>
+<div id="app"><p class="vacio">Cargando la cola…</p></div>
+</div>
+<script>
+const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const leer=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const guardar=(k,v)=>{try{v?localStorage.setItem(k,'1'):localStorage.removeItem(k)}catch(e){}};
+function dia(f){const d=new Date(f+'T12:00:00');return DN[d.getDay()]+' '+d.getDate()+' de '+MN[d.getMonth()]}
+function hoyBA(){return new Date(Date.now()-3*3600e3).toISOString().slice(0,10)}
+async function cargar(){
+  const app=document.getElementById('app');
+  let d;
+  try{d=await (await fetch('/data/impuntual-cola.json?v='+Date.now())).json()}
+  catch(e){app.innerHTML='<p class="vacio">No se pudo leer la cola. Se arma en cada publicación del sitio.</p>';return}
+  const hoy=hoyBA();
+  const cola=(d.cola||[]).filter(t=>t.estado!=='descartado'&&t.fecha>=hoy);
+  let html=d.activo===false?'<div class="apagado">El Impuntual está apagado en el panel: no sale nada solo.</div>':'';
+  let actual='';
+  if(!cola.length)html+='<p class="vacio">No hay nada en la cola.</p>';
+  for(const t of cola){
+    if(t.fecha!==actual){actual=t.fecha;html+='<h2>'+(t.fecha===hoy?'hoy · ':'')+esc(dia(t.fecha))+'</h2>'}
+    const k='imp-x-'+t.id, hecho=leer(k);
+    const listo=t.estado==='listo';
+    html+='<div class="t'+(hecho?' hecho':'')+'" data-k="'+esc(k)+'">'+
+      '<div class="cab"><b>'+esc(t.hora)+'</b><span>'+esc(t.momento)+'</span>'+
+      '<span class="e '+(listo?'listo':'rev')+'">'+(listo?'listo':'a revisar')+'</span>'+
+      '<span>'+esc(t.origen)+'</span>'+(t.pelicula?'<span>· '+esc(t.pelicula)+'</span>':'')+'</div>'+
+      t.partes.map(p=>'<p class="p">'+esc(p)+'</p>').join('')+
+      (t.avisos&&t.avisos.length?'<p class="av">⚠ '+esc(t.avisos.join(' · '))+'</p>':'')+
+      '<div class="bot">'+t.partes.map((p,i)=>'<a class="x" target="_blank" rel="noopener" href="https://x.com/intent/post?text='+encodeURIComponent(p)+'">'+
+        (t.partes.length>1?'X · parte '+(i+1):'Publicar en X')+'</a>').join('')+
+      '<button data-c="'+esc(t.partes.join('\n\n'))+'">Copiar</button>'+
+      '<span class="n">'+Math.max(...t.partes.map(p=>p.length))+' car.</span>'+
+      '<label><input type="checkbox"'+(hecho?' checked':'')+'> ya está en X</label></div></div>';
+  }
+  html+='<p class="n">Cola armada el '+esc(String(d.generado||'').replace('T',' a las '))+'.</p>';
+  app.innerHTML=html;
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-c]');
+  if(b){try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copiado'}catch(x){b.textContent='No se pudo'}setTimeout(()=>b.textContent='Copiar',1500)}
+  const a=e.target.closest('a.x');
+  if(a){const t=a.closest('.t');const c=t.querySelector('input');if(!t.querySelectorAll('a.x')[1]||a===[...t.querySelectorAll('a.x')].pop()){c.checked=true;guardar(t.dataset.k,true);t.classList.add('hecho')}}
+});
+document.addEventListener('change',e=>{
+  if(e.target.matches('.t input[type=checkbox]')){const t=e.target.closest('.t');guardar(t.dataset.k,e.target.checked);t.classList.toggle('hecho',e.target.checked)}
+});
+cargar();
+</script>
+</body>
+</html>
