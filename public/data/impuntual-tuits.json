@@ -50,6 +50,13 @@
     "funcion": "nube-1211"
   },
   {
+    "fecha": "2026-12-10",
+    "momento": "hilo",
+    "texto": "semana de cine gratis y yo ya voy tarde\n---\nhoy jueves a las 18 la hora de los hornos en el york y a las 18 y media los amantes del círculo polar en la biblioteca del congreso\ncuatro horas de solanas o medem con reserva previa\nelegí bien que yo no elijo nunca\n---\nviernes a las 18 la nube en el york y a las 19 emi en el borges\n---\nsábado a las 16 el día de la publicidad en el museo del cine y a las 19 una vez un circo en el palacio libertad\nla tanda también es cine\n---\ndomingo a las 16 y media el castillo ambulante en munro y a las 17 las cinéphilas en el museo del cine\nseñoras que no se pierden una y yo que me pierdo todas\n---\nmiércoles a las 18 si yo fuera el invierno mismo en el york\nel resto está en la agenda y yo todavía en el colectivo",
+    "estado": "a revisar",
+    "funcion": ""
+  },
+  {
     "fecha": "2026-12-11",
     "momento": "mañana",
     "texto": "hoy a las 18 la nube en el york\nllevá paraguas aunque esté despejado",
@@ -111,5 +118,54 @@
     "texto": "mañana lunes no hay cine gratis\nni llegando tarde ni llegando temprano",
     "estado": "a revisar",
     "funcion": ""
+  },
+  {
+    "fecha": "2026-12-14",
+    "momento": "noche",
+    "texto": "mañana martes tampoco hay cine gratis\naprovecho para llegar tarde a otra cosa",
+    "estado": "a revisar",
+    "funcion": ""
+  },
+  {
+    "fecha": "2026-12-15",
+    "momento": "noche",
+    "texto": "mañana a las 18 si yo fuera el invierno mismo en el york\ncon un corto de jazmín lópez antes\nllegá para el corto que yo llego para los créditos",
+    "estado": "a revisar",
+    "funcion": "invierno-1216"
+  },
+  {
+    "fecha": "2026-12-16",
+    "momento": "mañana",
+    "texto": "hoy a las 18 si yo fuera el invierno mismo de jazmín lópez en el york\nen diciembre suena a promesa",
+    "estado": "listo",
+    "funcion": "invierno-1216"
+  },
+  {
+    "fecha": "2026-12-16",
+    "momento": "recordatorio",
+    "texto": "a las 18 si yo fuera el invierno mismo en el york\nel corto de antes dura dos minutos\nno llegues tarde como yo",
+    "estado": "listo",
+    "funcion": "invierno-1216"
+  },
+  {
+    "fecha": "2026-12-16",
+    "momento": "noche",
+    "texto": "mañana a las 18 memoria fotográfica en el york\nun fotógrafo que no quiere mirar más\nyo no quiero mirar el reloj",
+    "estado": "a revisar",
+    "funcion": "memoria-1217"
+  },
+  {
+    "fecha": "2026-12-17",
+    "momento": "mañana",
+    "texto": "hoy a las 18 memoria fotográfica en el york\nla foto sale movida si llegás corriendo",
+    "estado": "listo",
+    "funcion": "memoria-1217"
+  },
+  {
+    "fecha": "2026-12-17",
+    "momento": "recordatorio",
+    "texto": "a las 18 memoria fotográfica en el york\nsalí ya que yo ya voy tarde",
+    "estado": "listo",
+    "funcion": "memoria-1217"
   }
 ]
