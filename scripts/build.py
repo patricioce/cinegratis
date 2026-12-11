@@ -19,6 +19,30 @@ for _f in F:  # funciones cargadas a mano desde el panel pueden venir sin id
 S = {k: v for k, v in S.items() if not v.get('oculta')}
 F = [f for f in F if not f.get('oculta') and f.get('fecha') and f.get('titulo') and f.get('sede') in S]
 ENT = {'libre': 'Entrada libre', 'reserva': 'Con reserva', 'retiro': 'Retirar entrada', 'gorra': 'A la gorra'}
+
+
+# Cada película tiene su página: /pelicula/SLUG/. El slug sale del título; si
+# dos películas distintas comparten título, se le suma el director.
+def _slugl(t):
+    import re, unicodedata
+    t = unicodedata.normalize('NFKD', t or '').encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:70].strip('-') or 'pelicula'
+
+
+_DIRS = {}
+for _f in F:
+    _DIRS.setdefault(_slugl(_f['titulo']), set()).add(_slugl(_f.get('director')) if _f.get('director') else '')
+
+
+def pslug(f):
+    k = _slugl(f['titulo'])
+    if len(_DIRS.get(k, ())) > 1 and f.get('director'):
+        k += '-' + _slugl(f['director'])[:30]
+    return k
+
+
+def purl(f):
+    return 'https://cinegratis.com.ar/pelicula/' + pslug(f) + '/'
 STAMP = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 
 def esc(s):
@@ -83,7 +107,7 @@ print('Calendarios generados:', len(F), 'funciones')
 
 # Páginas para compartir: cinegratis.com.ar/f/CÓDIGO/ muestra la vista previa
 # de la película (título, fecha, foto) en WhatsApp y redes, y lleva a la ficha.
-import html, shutil
+import html, shutil, urllib.parse
 SH = os.path.join(PUB, 'f')
 shutil.rmtree(SH, ignore_errors=True)
 DN = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
@@ -112,7 +136,7 @@ for f in F:
             '<meta property="og:url" content="' + e(url) + '">'
             '<meta property="og:type" content="website">'
             '<meta name="twitter:card" content="summary_large_image">'
-            '<link rel="canonical" href="' + e(url) + '">'
+            '<link rel="canonical" href="' + e(purl(f)) + '">'
             '<meta http-equiv="refresh" content="0;url=' + e(dest) + '">'
             '<script>location.replace(' + json.dumps(dest) + ')</script>'
             '</head><body><a href="' + e(dest) + '">Ver la función en CINE GRATIS</a></body></html>\n')
@@ -150,7 +174,7 @@ def cuando(f, con_dia=True):
 def item(f, sede_tambien=True):
     s = S.get(f['sede'], {})
     sub = ' · '.join(x for x in [f.get('director'), (s.get('n') if sede_tambien else ''), ENT.get(f['entrada'], '')] if x)
-    return ('<li><a href="/#f-' + E(f['id']) + '">' + E(f['titulo']) + '</a><br><small>' + E(cuando(f)) +
+    return ('<li><a href="/pelicula/' + E(pslug(f)) + '/">' + E(f['titulo']) + '</a><br><small>' + E(cuando(f)) +
             (' · ' + E(sub) if sub else '') + '</small></li>')
 
 
@@ -160,16 +184,64 @@ CSS = ('body{margin:0;background:#f6f2ea;color:#1b1a18;font:16px/1.55 "Space Gro
        'h2{font:400 22px/1.2 Fraunces,serif;margin:32px 0 8px;padding-top:12px;border-top:1px solid #e1dbce}'
        'ul{list-style:none;padding:0;margin:0}li{padding:10px 0;border-bottom:1px solid #e1dbce}'
        'li a{font:400 19px/1.25 Fraunces,serif;text-decoration:none}small,.n{color:#655f54}'
-       '.logo{font:22px/1 Fraunces,serif;text-decoration:none}.aviso{border:1px solid currentColor;padding:12px 14px;margin:16px 0}')
+       '.logo{font:22px/1 Fraunces,serif;text-decoration:none}.aviso{border:1px solid currentColor;padding:12px 14px;margin:16px 0}'
+       '.kicker{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#655f54;margin:28px 0 0}.kicker+h1{margin-top:6px}'
+       'figure{margin:20px 0}figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#ebe5d8}'
+       'figcaption{font-size:12px;color:#655f54;margin-top:4px}.sinopsis{font:italic 18px/1.5 Fraunces,serif}'
+       'li small a{font:inherit;text-decoration:underline}li b{font-weight:500}.fin{opacity:.55}.boton{display:inline-block;border:1px solid currentColor;padding:8px 14px;text-decoration:none;margin:12px 8px 0 0}')
 
 
-def pagina(ruta, titulo, desc, cuerpo):
+def foto_abs(f):
+    foto = str(f.get('foto') or '')
+    return foto if foto.startswith('https://') else (BASE + foto) if foto.startswith('/img/') else ''
+
+
+def ld_json(obj):
+    return ('<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>')
+
+
+def place_ld(s):
+    return {'@type': 'Place', 'name': s.get('n', ''),
+            'address': {'@type': 'PostalAddress', 'streetAddress': s.get('d', ''),
+                        'addressLocality': 'Ciudad Autónoma de Buenos Aires' if s.get('z') == 'CABA' else (s.get('b') or ''),
+                        'addressRegion': 'Ciudad Autónoma de Buenos Aires' if s.get('z') == 'CABA' else 'Provincia de Buenos Aires',
+                        'addressCountry': 'AR'}}
+
+
+def evento(f, url):
+    s = S.get(f['sede'], {})
+    ev = {'@type': 'ScreeningEvent', 'name': f['titulo'],
+          'startDate': f['fecha'] + ('T' + f['hora'] + ':00-03:00' if f.get('hora') else ''),
+          'eventStatus': 'https://schema.org/EventCancelled' if f.get('suspendida') else 'https://schema.org/EventScheduled',
+          'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+          'isAccessibleForFree': True, 'url': url, 'location': place_ld(s),
+          'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'ARS', 'availability': 'https://schema.org/InStock', 'url': url},
+          'organizer': {'@type': 'Organization', 'name': s.get('n', ''), 'url': s.get('u') or BASE}}
+    if f.get('hora') and f.get('duracion'):
+        try:
+            h, m = map(int, f['hora'].split(':'))
+            fin = datetime.datetime.strptime(f['fecha'], '%Y-%m-%d').replace(hour=h, minute=m) + datetime.timedelta(minutes=int(f['duracion']))
+            ev['endDate'] = fin.strftime('%Y-%m-%dT%H:%M:00-03:00')
+        except (ValueError, TypeError):
+            pass
+    if f.get('sinopsis'):
+        ev['description'] = f['sinopsis']
+    if foto_abs(f):
+        ev['image'] = foto_abs(f)
+    if f.get('director'):
+        ev['workPresented'] = {'@type': 'Movie', 'name': f['titulo'], 'director': {'@type': 'Person', 'name': f['director']}}
+    return ev
+
+
+def pagina(ruta, titulo, desc, cuerpo, img=None, head=''):
     url = BASE + ruta
     doc = ('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
            '<title>' + E(titulo) + '</title><meta name="description" content="' + E(desc) + '">'
            '<link rel="canonical" href="' + E(url) + '"><meta property="og:title" content="' + E(titulo) + '">'
-           '<meta property="og:description" content="' + E(desc) + '"><meta property="og:image" content="' + BASE + '/og.png">'
-           '<meta property="og:url" content="' + E(url) + '"><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+           '<meta property="og:description" content="' + E(desc) + '"><meta property="og:image" content="' + E(img or BASE + '/og.png') + '">'
+           '<meta property="og:url" content="' + E(url) + '"><meta property="og:site_name" content="CINE GRATIS"><meta property="og:locale" content="es_AR">'
+           '<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f6f2ea">'
+           '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' + head +
            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
            '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">'
            '<style>' + CSS + '</style></head><body><main><a class="logo" href="/"><i>cine</i> <b>gratis</b></a>' + cuerpo +
@@ -182,7 +254,7 @@ def pagina(ruta, titulo, desc, cuerpo):
     return url
 
 
-for carpeta in ('sedes', 'archivo'):
+for carpeta in ('sedes', 'archivo', 'pelicula'):
     shutil.rmtree(os.path.join(PUB, carpeta), ignore_errors=True)
 urls = [BASE + '/']
 
@@ -193,8 +265,10 @@ for k in ks:
     prox = [f for f in PROX if f['sede'] == k]
     pas = [f for f in PAS if f['sede'] == k]
     lugar = ', '.join(x for x in [s.get('d'), s.get('b')] if x)
-    cuerpo = ('<h1>' + E(s.get('n')) + '</h1><p class="n">' + E(lugar) + (' · Conurbano' if s.get('z') == 'Conurbano' else '') + '</p>'
-              '<p>' + E(s.get('e')) + '</p>' + ('<p><a href="' + E(s['u']) + '" rel="noopener">Web de la sede</a></p>' if str(s.get('u') or '').startswith('https://') else ''))
+    mapa = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(s.get('n', '') + ', ' + s.get('d', '') + ', Buenos Aires')
+    cuerpo = ('<p class="kicker">Cine gratis en Buenos Aires</p><h1>' + E(s.get('n')) + '</h1><p class="n">' + E(lugar) + (' · Conurbano' if s.get('z') == 'Conurbano' else '') +
+              ' · <a href="' + E(mapa) + '" rel="noopener">Cómo llegar</a></p>'
+              '<p><b>Cómo se entra:</b> ' + E(s.get('e')) + '</p>' + ('<p><a href="' + E(s['u']) + '" rel="noopener">Web de la sede</a></p>' if str(s.get('u') or '').startswith('https://') else ''))
     if not prox and s.get('temporada'):
         cuerpo += '<p class="aviso">' + E(s['temporada']) + '</p>'
     cuerpo += '<h2>Próximas funciones gratis</h2>' + ('<ul>' + ''.join(item(f, False) for f in prox) + '</ul>' if prox else '<p class="n">Sin funciones anunciadas por ahora.</p>')
@@ -202,7 +276,11 @@ for k in ks:
         cuerpo += '<h2>Ya pasaron por acá</h2><ul>' + ''.join(item(f, False) for f in pas[:60]) + '</ul>'
     desc = ('Cine gratis en ' + s.get('n', '') + ': ' + (str(len(prox)) + ' funciones anunciadas' if prox else 'programación') +
             ', horarios y cómo es la entrada.')
-    urls.append(pagina('/sedes/' + k + '/', s.get('n', '') + ' · Cine gratis · CINE GRATIS', desc, cuerpo))
+    sitio = dict(place_ld(s), **{'@context': 'https://schema.org', 'url': BASE + '/sedes/' + k + '/', 'hasMap': mapa})
+    if str(s.get('u') or '').startswith('https://'):
+        sitio['sameAs'] = s['u']
+    urls.append(pagina('/sedes/' + k + '/', 'Cine gratis en ' + s.get('n', '') + ': funciones y entradas · CINE GRATIS', desc, cuerpo,
+                       head=ld_json(sitio)))
 
 lista = ''.join('<li><a href="/sedes/' + E(k) + '/">' + E(S[k].get('n')) + '</a><br><small>' +
                 E(', '.join(x for x in [S[k].get('d'), S[k].get('b')] if x)) + ' · ' +
@@ -224,6 +302,114 @@ for m in meses:
 urls.append(pagina('/archivo/', 'Archivo de cine gratis en Buenos Aires · CINE GRATIS',
                    'Todas las funciones de cine gratis que pasaron por la agenda: películas, directores, salas y fechas.',
                    '<h1>Archivo</h1><p class="n">' + str(len(PAS)) + ' funciones gratis que ya pasaron por la agenda.</p>' + (cuerpo or '<p class="n">Todavía no hay funciones pasadas.</p>')))
+
+# Una página por película: todas sus funciones gratis, sinopsis, foto y datos
+# estructurados. Quedan publicadas aunque ya hayan pasado (archivo).
+PELIS = {}
+for f in TODAS:
+    PELIS.setdefault(pslug(f), []).append(f)
+
+# Las funciones que ya pasaron se tachan en el navegador, porque el sitio
+# solo se vuelve a armar cuando cambia la cartelera.
+JS_PASADAS = ('<script>(function(){var d=new Date(Date.now()-108e5).toISOString().slice(0,10),q=document.querySelectorAll("[data-fecha]"),v=0;'
+              'q.forEach(function(e){if(e.dataset.fecha<d){e.classList.add("fin");e.querySelector("b").insertAdjacentText("afterbegin","Ya pasó · ")}else v++});'
+              'var x=document.getElementById("sinprox");if(x&&q.length&&!v)x.hidden=false})()</script>')
+
+
+def linea_funcion(f, extra_peli):
+    s = S.get(f['sede'], {})
+    partes = ['<a href="/sedes/' + E(f['sede']) + '/">' + E(s.get('n')) + '</a>', E(s.get('d')), E(ENT.get(f['entrada'], 'Gratis'))]
+    if f.get('extra') and f['extra'] != extra_peli:
+        partes.append(E(f['extra']))
+    if f.get('ciclo'):
+        partes.append('Ciclo ' + E(f['ciclo']))
+    return (('<b>Suspendida · </b>' if f.get('suspendida') else '') + '<b>' + E(cuando(f)) + '</b><br><small>' + ' · '.join(p for p in partes if p) + '</small>')
+
+
+
+def corto(t, director, cola):
+    """Título para buscadores: la versión más completa que entre en ~65 caracteres."""
+    op = [t + ', de ' + director + ' · ' + cola + ' · CINE GRATIS', t + ' · ' + cola + ' · CINE GRATIS',
+          t + ', de ' + director + ' · ' + cola, t + ' · ' + cola, t + ' · CINE GRATIS'] if director else \
+         [t + ' · ' + cola + ' · CINE GRATIS', t + ' · ' + cola, t + ' · CINE GRATIS']
+    return next((x for x in op if len(x) <= 65), op[-1])
+
+
+for k, fs in PELIS.items():
+    prox = [f for f in fs if f['fecha'] >= hoy]
+    pas = [f for f in fs if f['fecha'] < hoy][::-1]
+    base = (prox or fs)[0]
+    con_foto = next((f for f in prox + pas if foto_abs(f)), None)
+    sinopsis = next((f['sinopsis'] for f in prox + pas if f.get('sinopsis')), '')
+    trailer = next((f['trailer'] for f in prox + pas if str(f.get('trailer') or '').startswith('https://')), '')
+    extra = base.get('extra') or ''
+    director = base.get('director') or ''
+    sedes_p = []
+    for f in prox or fs:
+        if f['sede'] not in sedes_p:
+            sedes_p.append(f['sede'])
+    donde = S.get(sedes_p[0], {}).get('n', '') if len(sedes_p) == 1 else 'Buenos Aires'
+
+    cuerpo = ('<p class="kicker">Cine gratis · ' + E(donde) + '</p><h1>' + E(base['titulo']) + '</h1>' +
+              '<p class="n">' + ' · '.join(E(x) for x in [director and 'de ' + director, extra] if x) + '</p>')
+    if con_foto:
+        cuerpo += ('<figure><img src="' + E(foto_abs(con_foto)) + '" alt="' + E(base['titulo'] + (', de ' + director if director else '')) +
+                   '" loading="eager" width="1200" height="675">' +
+                   ('<figcaption>Imagen: ' + E(con_foto['credito_foto']) + '</figcaption>' if con_foto.get('credito_foto') else '') + '</figure>')
+    if sinopsis:
+        cuerpo += '<p class="sinopsis">' + E(sinopsis) + '</p>'
+    if trailer:
+        cuerpo += '<p><a href="' + E(trailer) + '" rel="noopener">Ver el tráiler</a></p>'
+
+    if prox:
+        cuerpo += ('<h2>Funciones gratis</h2><ul>' + ''.join('<li data-fecha="' + E(f['fecha']) + '">' + linea_funcion(f, extra) + '</li>' for f in prox) + '</ul>'
+                   '<p id="sinprox" class="aviso" hidden>Por ahora no hay más funciones gratis anunciadas. Mirá <a href="/">la agenda de hoy</a>.</p>')
+        cuerpo += ''.join('<p><b>Cómo se entra a ' + E(S[k2].get('n')) + ':</b> ' + E(S[k2].get('e')) + '</p>' for k2 in sedes_p if S.get(k2, {}).get('e'))
+        cuerpo += ('<p><a class="boton" href="/#f-' + E(prox[0]['id']) + '">Agendar, compartir o avisarme</a></p>'
+                   '<p class="n">Antes de ir, confirmá con la sede: los horarios pueden cambiar.</p>')
+    else:
+        cuerpo += ('<p class="aviso">Por ahora no tiene funciones gratis anunciadas. Si vuelve a pasar, aparece en '
+                   '<a href="/">la agenda</a>.</p>')
+    if pas:
+        cuerpo += '<h2>Ya pasó por CINE GRATIS</h2><ul>' + ''.join('<li>' + linea_funcion(f, extra) + '</li>' for f in pas[:30]) + '</ul>'
+
+    # Más cine gratis en las mismas salas, para seguir recorriendo
+    otras, vistas = [], {k}
+    for f in PROX:
+        if f['sede'] in sedes_p and pslug(f) not in vistas:
+            vistas.add(pslug(f))
+            otras.append(f)
+    if otras:
+        cuerpo += ('<h2>Más cine gratis en ' + E(donde if len(sedes_p) == 1 else 'estas salas') + '</h2><ul>' +
+                   ''.join(item(f, len(sedes_p) > 1) for f in otras[:6]) + '</ul>')
+    if prox:
+        cuerpo += JS_PASADAS
+
+    url = BASE + '/pelicula/' + k + '/'
+    grafo = [evento(f, url) for f in prox[:30]]
+    peli = {'@type': 'Movie', 'name': base['titulo'], 'url': url}
+    if director:
+        peli['director'] = {'@type': 'Person', 'name': director}
+    if sinopsis:
+        peli['description'] = sinopsis
+    if con_foto:
+        peli['image'] = foto_abs(con_foto)
+    grafo.insert(0, peli)
+
+    if prox:
+        p0 = prox[0]
+        titulo = corto(base['titulo'], director, 'gratis en ' + donde)
+        desc = ('Función gratis de ' + base['titulo'] + (' (' + director + ')' if director else '') + ' el ' + (lambda c: c[0].lower() + c[1:])(cuando(p0).replace(' · ', ' a las ')) +
+                ' en ' + S.get(p0['sede'], {}).get('n', '') + '. ' + ENT.get(p0['entrada'], 'Gratis') + '.' +
+                (' Y ' + str(len(prox) - 1) + (' función más.' if len(prox) == 2 else ' funciones más.') if len(prox) > 1 else '') +
+                ' Horarios, cómo entrar y sinopsis.')
+    else:
+        titulo = corto(base['titulo'], director, 'cine gratis en Buenos Aires')
+        desc = (base['titulo'] + (' (' + director + ')' if director else '') + ' pasó por la agenda de CINE GRATIS en ' + donde +
+                '. Mirá las funciones de cine gratis de hoy en Buenos Aires.')
+    urls.append(pagina('/pelicula/' + k + '/', titulo, desc, cuerpo, img=foto_abs(con_foto) if con_foto else None,
+                       head=ld_json({'@context': 'https://schema.org', '@graph': grafo})))
+print('Páginas de películas:', len(PELIS))
 
 with open(os.path.join(PUB, 'sitemap.xml'), 'w', encoding='utf-8') as fh:
     fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -247,30 +433,7 @@ if os.environ.get('CF_PAGES') or '--prerender' in sys.argv:
         pre += ('<h2 class="rollo">' + E((DN[dd.weekday()] + ' ' + str(dd.day) + ' de ' + MN[dd.month - 1]).capitalize()) + '</h2><ul>' +
                 ''.join(item(f) for f in PROX if f['fecha'] == d) + '</ul>').replace('<ul>', '<ul style="list-style:none;padding:0">')
     pre += '<p><a href="/sedes/">Sedes</a> · <a href="/archivo/">Archivo</a> · <a href="/#calendario">Calendario</a></p></main>'
-    eventos = []
-    for f in PROX[:60]:
-        s = S.get(f['sede'], {})
-        ev = {'@type': 'ScreeningEvent', 'name': f['titulo'],
-              'startDate': f['fecha'] + ('T' + f['hora'] + ':00-03:00' if f.get('hora') else ''),
-              'eventStatus': 'https://schema.org/EventCancelled' if f.get('suspendida') else 'https://schema.org/EventScheduled',
-              'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-              'isAccessibleForFree': True, 'url': BASE + '/f/' + f['id'] + '/',
-              'location': {'@type': 'Place', 'name': s.get('n', ''),
-                           'address': {'@type': 'PostalAddress', 'streetAddress': s.get('d', ''),
-                                       'addressLocality': 'Ciudad Autónoma de Buenos Aires' if s.get('z') == 'CABA' else (s.get('b') or ''),
-                                       'addressRegion': 'Ciudad Autónoma de Buenos Aires' if s.get('z') == 'CABA' else 'Provincia de Buenos Aires',
-                                       'addressCountry': 'AR'}},
-              'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'ARS', 'availability': 'https://schema.org/InStock',
-                         'url': BASE + '/f/' + f['id'] + '/'},
-              'organizer': {'@type': 'Organization', 'name': s.get('n', ''), 'url': s.get('u') or BASE}}
-        if f.get('sinopsis'):
-            ev['description'] = f['sinopsis']
-        foto = str(f.get('foto') or '')
-        if foto.startswith('https://') or foto.startswith('/img/'):
-            ev['image'] = foto if foto.startswith('https://') else BASE + foto
-        if f.get('director'):
-            ev['workPresented'] = {'@type': 'Movie', 'name': f['titulo'], 'director': {'@type': 'Person', 'name': f['director']}}
-        eventos.append(ev)
+    eventos = [evento(f, purl(f)) for f in PROX[:60]]
     ld = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': eventos}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
     import re as _re
     doc = _re.sub(r'<!--PRE-->.*?<!--/PRE-->', lambda m: '<!--PRE-->' + pre + '<!--/PRE-->', doc, count=1, flags=_re.S)
