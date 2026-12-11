@@ -245,7 +245,7 @@ def pagina(ruta, titulo, desc, cuerpo, img=None, head=''):
            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
            '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">'
            '<style>' + CSS + '</style></head><body><main><a class="logo" href="/"><i>cine</i> <b>gratis</b></a>' + cuerpo +
-           '<p class="n" style="margin-top:40px"><a href="/">Ver la agenda de hoy</a> · <a href="/aire-libre/">Al aire libre</a> · <a href="/sedes/">Sedes</a> · <a href="/archivo/">Archivo</a></p>'
+           '<p class="n" style="margin-top:40px"><a href="/">Ver la agenda de hoy</a> · <a href="/aire-libre/">Al aire libre</a> · <a href="/sedes/">Sedes</a> · <a href="/directores/">Directores</a> · <a href="/archivo/">Archivo</a></p>'
            '</main></body></html>\n')
     carpeta = os.path.join(PUB, ruta.strip('/'))
     os.makedirs(carpeta, exist_ok=True)
@@ -254,7 +254,7 @@ def pagina(ruta, titulo, desc, cuerpo, img=None, head=''):
     return url
 
 
-for carpeta in ('sedes', 'archivo', 'pelicula', 'aire-libre'):
+for carpeta in ('sedes', 'archivo', 'pelicula', 'aire-libre', 'director', 'directores'):
     shutil.rmtree(os.path.join(PUB, carpeta), ignore_errors=True)
 urls = [BASE + '/']
 
@@ -304,6 +304,34 @@ urls.append(pagina('/archivo/', 'Archivo de cine gratis en Buenos Aires · CINE 
                    'Todas las funciones de cine gratis que pasaron por la agenda: películas, directores, salas y fechas.',
                    '<h1>Archivo</h1><p class="n">' + str(len(PAS)) + ' funciones gratis que ya pasaron por la agenda.</p>' + (cuerpo or '<p class="n">Todavía no hay funciones pasadas.</p>')))
 
+# Directores: cada nombre de "director" (separando "A y B", "A, B") con al
+# menos dos películas distintas en la agenda tiene su página /director/SLUG/.
+import re as _re2
+
+
+def nombres_dir(d):
+    d = (d or '').strip()
+    if not d or d.lower().startswith('varios'):
+        return []
+    return [x.strip() for x in _re2.split(r'\s*(?:,|\s+y\s+|\s+e\s+|/|&)\s*', d) if x.strip()]
+
+
+_pd = {}
+for f in TODAS:
+    for nm in nombres_dir(f.get('director')):
+        _pd.setdefault(nm, set()).add(pslug(f))
+DIRS = {nm: _slugl(nm) for nm, ps in _pd.items() if len(ps) >= 2}
+
+
+def dir_html(d):
+    """Nombres de dirección con enlace a su página, si la tienen."""
+    t = E(d)
+    for nm in sorted(DIRS, key=len, reverse=True):
+        if nm in (d or ''):
+            t = t.replace(E(nm), '<a href="/director/' + DIRS[nm] + '/">' + E(nm) + '</a>', 1)
+    return t
+
+
 # Una página por película: todas sus funciones gratis, sinopsis, foto y datos
 # estructurados. Quedan publicadas aunque ya hayan pasado (archivo).
 PELIS = {}
@@ -352,7 +380,7 @@ for k, fs in PELIS.items():
     donde = S.get(sedes_p[0], {}).get('n', '') if len(sedes_p) == 1 else 'Buenos Aires'
 
     cuerpo = ('<p class="kicker">Cine gratis · ' + E(donde) + '</p><h1>' + E(base['titulo']) + '</h1>' +
-              '<p class="n">' + ' · '.join(E(x) for x in [director and 'de ' + director, extra] if x) + '</p>')
+              '<p class="n">' + ' · '.join(x for x in [director and 'de ' + dir_html(director), E(extra)] if x) + '</p>')
     if con_foto:
         cuerpo += ('<figure><img src="' + E(foto_abs(con_foto)) + '" alt="' + E(base['titulo'] + (', de ' + director if director else '')) +
                    '" loading="eager" width="1200" height="675">' +
@@ -411,6 +439,56 @@ for k, fs in PELIS.items():
     urls.append(pagina('/pelicula/' + k + '/', titulo, desc, cuerpo, img=foto_abs(con_foto) if con_foto else None,
                        head=ld_json({'@context': 'https://schema.org', '@graph': grafo})))
 print('Páginas de películas:', len(PELIS))
+
+# Páginas de directores y su índice
+for nm, sl in sorted(DIRS.items()):
+    fs = [f for f in TODAS if nm in nombres_dir(f.get('director'))]
+    prox = [f for f in fs if f['fecha'] >= hoy]
+    pelis, vistas = [], set()
+    for f in sorted(fs, key=lambda x: x['fecha'], reverse=True):
+        if pslug(f) not in vistas:
+            vistas.add(pslug(f))
+            pelis.append(f)
+    con_foto = next((f for f in prox + pelis if foto_abs(f)), None)
+    titulos = [f['titulo'] for f in pelis]
+    cuerpo = ('<p class="kicker">Cine gratis en Buenos Aires · dirección</p><h1>' + E(nm) + '</h1>'
+              '<p class="sinopsis">' + E(str(len(pelis)) + ' películas de ' + nm + (' pasaron o van a pasar' if prox else ' ya pasaron') + ' gratis por las salas de Buenos Aires.') + '</p>')
+    if con_foto:
+        cuerpo += ('<figure><img src="' + E(foto_abs(con_foto)) + '" alt="' + E(con_foto['titulo'] + ', de ' + nm) +
+                   '" width="1200" height="675">' + ('<figcaption>' + E(con_foto['titulo']) + (' · Imagen: ' + E(con_foto['credito_foto']) if con_foto.get('credito_foto') else '') +
+                   '</figcaption>' if True else '') + '</figure>')
+    cuerpo += '<h2>Próximas funciones gratis</h2>'
+    if prox:
+        cuerpo += '<ul>' + ''.join(item(f).replace('<li>', '<li data-fecha="' + E(f['fecha']) + '">', 1).replace('<small>', '<b></b><small>', 1) for f in prox) + '</ul>'
+    else:
+        cuerpo += '<p class="aviso">Por ahora no hay funciones anunciadas.</p>'
+    cuerpo += ('<p><a class="boton" href="/#avisos">Avisame cuando vuelva ' + E(nm) + '</a></p>'
+               '<h2>Sus películas en CINE GRATIS</h2><ul>' +
+               ''.join('<li><a href="/pelicula/' + E(pslug(f)) + '/">' + E(f['titulo']) + '</a><br><small>' +
+                       E(' · '.join(x for x in [f.get('extra'), S.get(f['sede'], {}).get('n')] if x)) + '</small></li>' for f in pelis) + '</ul>')
+    if prox:
+        cuerpo += JS_PASADAS.replace('e.querySelector("b")', '(e.querySelector("b")||e)')
+    url = BASE + '/director/' + sl + '/'
+    ld = {'@context': 'https://schema.org', '@type': 'Person', 'name': nm, 'url': url,
+          'subjectOf': [{'@type': 'Movie', 'name': f['titulo'], 'url': purl(f)} for f in pelis]}
+    titulo = nm + ': películas gratis en Buenos Aires · CINE GRATIS'
+    if len(titulo) > 65:
+        titulo = nm + ': cine gratis en Buenos Aires'
+    desc = ('Funciones gratis de películas de ' + nm + ' en Buenos Aires: ' + ', '.join(titulos[:4]) + ('… ' if len(titulos) > 4 else '. ') +
+            'Fechas, salas y cómo entrar.')
+    urls.append(pagina('/director/' + sl + '/', titulo, desc, cuerpo, img=foto_abs(con_foto) if con_foto else None, head=ld_json(ld)))
+
+if DIRS:
+    lista = ''
+    for nm, sl in sorted(DIRS.items(), key=lambda x: x[0].split()[-1]):
+        n_p = len(_pd[nm])
+        n_x = len({pslug(f) for f in PROX if nm in nombres_dir(f.get('director'))})
+        lista += ('<li><a href="/director/' + sl + '/">' + E(nm) + '</a><br><small>' + str(n_p) + ' películas' +
+                  (' · ' + str(n_x) + ' con funciones anunciadas' if n_x else '') + '</small></li>')
+    urls.append(pagina('/directores/', 'Directores con cine gratis en Buenos Aires · CINE GRATIS',
+                       'Los directores y directoras con más películas en la agenda de cine gratis de Buenos Aires: Herzog, Bergman, Solanas y más.'.replace('Herzog, Bergman, Solanas', ', '.join(list(DIRS)[:3])),
+                       '<h1>Directores</h1><p class="n">Quienes ya tuvieron dos o más películas gratis en la agenda.</p><ul>' + lista + '</ul>'))
+print('Páginas de directores:', len(DIRS))
 
 # Cine al aire libre: las funciones marcadas "aire_libre" y las de sedes al
 # aire libre, más la lista de ciclos de la temporada (public/data/aire-libre.json).
