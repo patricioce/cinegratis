@@ -686,6 +686,12 @@
           "type": "text"
         },
         {
+          "name": "texto",
+          "label": "Sobre la sala",
+          "type": "text",
+          "description": "Dos o tres oraciones propias: qué lugar es, qué programa, cuándo conviene llegar. Aparece en la página de la sede."
+        },
+        {
           "name": "u",
           "label": "Web de la sede",
           "type": "string"

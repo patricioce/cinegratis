@@ -25,6 +25,22 @@
       "estado": "a confirmar",
       "link": "https://buenosaires.gob.ar/gcaba_historico/node/cine-al-aire-libre",
       "sede": ""
+    },
+    {
+      "nombre": "Cine en la Explanada",
+      "lugar": "Palacio Libertad, Sarmiento 151",
+      "cuando": "En marzo de 2026: los viernes, comedias argentinas al aire libre en la explanada. Para 2027, a confirmar.",
+      "estado": "a confirmar",
+      "link": "https://www.argentina.gob.ar/noticias/cine-en-marzo",
+      "sede": "pl"
+    },
+    {
+      "nombre": "Casa Abierta (Vicente López)",
+      "lugar": "Cine York, Quinta Trabucco (Melo 3050) y otros espacios del partido",
+      "cuando": "En el verano 2026: funciones gratis en salas y al aire libre, en enero y febrero. Para 2027, a confirmar.",
+      "estado": "a confirmar",
+      "link": "https://www.canal26.com/espectaculos/2026/02/04/cine-gratis-al-aire-libre-en-buenos-aires-nueva-cartelera-con-peliculas-para-los-mas-chicos-y-mucha-comedia/",
+      "sede": "york"
     }
   ]
 }

@@ -7,7 +7,8 @@
     "d": "Alsina 1835",
     "e": "Gratis, con reserva previa. Hay que llevar DNI o pasaporte.",
     "u": "https://bcn.gob.ar/agenda/cine",
-    "oculta": false
+    "oculta": false,
+    "texto": "El Auditorio Leonardo Favio está en el Espacio Cultural de la Biblioteca del Congreso, frente a la plaza del Congreso. Casi todos los meses arma dos ciclos temáticos, con funciones los martes y los jueves a las 18:30, a veces con charla. La entrada es gratis pero hay que inscribirse antes en la web de la Biblioteca y llevar DNI o pasaporte: sin reserva, no se entra."
   },
   {
     "id": "bicentenario",
@@ -17,7 +18,8 @@
     "d": "Riobamba 985",
     "e": "Gratis, sin reserva, por orden de llegada hasta llenar la sala.",
     "u": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
-    "oculta": false
+    "oculta": false,
+    "texto": "La Casa Nacional del Bicentenario ocupa un edificio de departamentos de 1913, a una cuadra de la avenida Callao, convertido en centro cultural y museo. Programa ciclos de cine sin reserva, por orden de llegada, y en verano a veces saca las funciones al patio. Conviene llegar un rato antes: cuando se llena la sala, no entra nadie más."
   },
   {
     "id": "cc25",
@@ -27,7 +29,8 @@
     "d": "Av. Triunvirato 4444",
     "e": "Gratis. Reserva en la web del centro cultural o en boletería.",
     "u": "https://buenosaires.gob.ar/cultura/centro-cultural-25-de-mayo",
-    "oculta": false
+    "oculta": false,
+    "texto": "El 25 de Mayo es un cine teatro de 1927 al que en Villa Urquiza le decían el pequeño Colón, con murales y decoración de Felipe Galante. Cerró en 1982 y reabrió en 2007 como centro cultural, después de años de pelea de los vecinos. El cine es una parte de una programación diaria que incluye teatro, música y talleres; las funciones gratis se reservan en la web o en boletería."
   },
   {
     "id": "borges",
@@ -37,7 +40,8 @@
     "d": "Viamonte 525",
     "e": "Gratis. Las entradas se retiran en persona.",
     "u": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
-    "oculta": false
+    "oculta": false,
+    "texto": "El Centro Cultural Borges está dentro de las Galerías Pacífico y depende de la Secretaría de Cultura de la Nación. Su programación de cine se publica cada mes en la nota «Cine en…» de argentina.gob.ar y suele mezclar estrenos argentinos, clásicos y ciclos temáticos. Las entradas son gratis y se retiran en persona: no hay reserva por internet."
   },
   {
     "id": "munro",
@@ -47,7 +51,8 @@
     "d": "Vélez Sarsfield 4650, Munro",
     "e": "Gratis, por orden de llegada.",
     "u": "https://lumiton.ar/agenda-presencial/",
-    "oculta": false
+    "oculta": false,
+    "texto": "El Centro Cultural Munro es uno de los espacios municipales de Vicente López, el partido reconocido por la Unesco como Ciudad Creativa del Cine. Su cartelera de cine forma parte de la agenda de Lumiton y suele tener ciclos de género, como las muestras de terror del verano. Se entra gratis, por orden de llegada."
   },
   {
     "id": "recoleta",
@@ -57,7 +62,8 @@
     "d": "Junín 1930",
     "e": "Gratis para argentinos y residentes. Reserva en Entradas BA.",
     "u": "https://www.centroculturalrecoleta.org",
-    "oculta": false
+    "oculta": false,
+    "texto": "El Centro Cultural Recoleta, al lado del cementerio, tiene un auditorio de cine con aire acondicionado y una programación de autor y de género: retrospectivas de directores, terror, comedia clásica, animación en vacaciones. Es gratis para argentinos y residentes, pero hay que reservar en Entradas BA y las funciones se llenan: conviene reservar apenas se publica el ciclo."
   },
   {
     "id": "york",
@@ -67,7 +73,8 @@
     "d": "Juan Bautista Alberdi 895, Olivos",
     "e": "Entrada no arancelada, por orden de llegada.",
     "u": "https://lumiton.ar/agenda-presencial/",
-    "oculta": false
+    "oculta": false,
+    "texto": "El Cine York es una sala centenaria de Olivos que el municipio de Vicente López recuperó como cine público. Sus ciclos (Miradas Argentinas, retrospectivas, festivales invitados) suelen tener dos funciones por día, a las 18 y a las 20:30. Entrada gratis, por orden de llegada hasta completar la sala."
   },
   {
     "id": "florida",
@@ -87,7 +94,8 @@
     "d": "Perú 272",
     "e": "Gratis, por orden de llegada hasta llenar la sala.",
     "u": "https://www.argentina.gob.ar/noticias/cine-en-diciembre",
-    "oculta": false
+    "oculta": false,
+    "texto": "La Sala de Representantes es uno de los espacios históricos de la Manzana de las Luces, a pocas cuadras de la Plaza de Mayo. La Secretaría de Cultura de la Nación la usa para funciones sueltas y ciclos que se anuncian en la nota mensual «Cine en…». Gratis, sin reserva, por orden de llegada hasta llenar la sala."
   },
   {
     "id": "sarmiento",
@@ -97,7 +105,8 @@
     "d": "Cuba 2079",
     "e": "Sin reserva, por orden de llegada.",
     "u": "https://www.argentina.gob.ar/noticias/cine-en-noviembre",
-    "oculta": false
+    "oculta": false,
+    "texto": "El Museo Histórico Sarmiento funciona en Belgrano, en el antiguo edificio municipal del barrio, frente a la plaza Manuel Belgrano. Programa ciclos de cine temáticos (cine nórdico, Hollywood de los cincuenta, Ettore Scola) que se anuncian cada mes. No hace falta reservar: se entra por orden de llegada."
   },
   {
     "id": "museocine",
@@ -107,7 +116,8 @@
     "d": "Av. Agustín R. Caffarena 51",
     "e": "Entrada libre y gratuita; las entradas se retiran minutos antes.",
     "u": "https://buenosaires.gob.ar/museodelcine",
-    "oculta": false
+    "oculta": false,
+    "texto": "El Museo del Cine Pablo Ducrós Hicken, en La Boca, cuida el patrimonio audiovisual argentino desde 1971. Su auditorio de la calle Caffarena tiene lugar para unas 60 personas y proyecta muchas veces copias en 16 o 35 mm de su propio archivo, además de ciclos como La llamada fatal y el cineclub infantil. Las entradas son gratis y se retiran unos minutos antes de cada función: con tan pocas butacas, conviene llegar temprano."
   },
   {
     "id": "pl",
@@ -117,7 +127,8 @@
     "d": "Sarmiento 151",
     "e": "Sin reserva, por orden de llegada hasta llenar la sala.",
     "u": "https://palaciolibertad.gob.ar",
-    "oculta": false
+    "oculta": false,
+    "texto": "El Palacio Libertad, el ex CCK en el viejo Palacio de Correos, tiene salas de cine en el sexto piso, como la María Luisa Bemberg. Su programación mezcla retrospectivas de directores argentinos, cine contemporáneo y ciclos con embajadas, y en verano suma funciones al aire libre en la explanada. No se reserva: se entra por orden de llegada hasta agotar la sala, y una vez empezada la función no se permite el ingreso."
   },
   {
     "id": "lugones",
@@ -127,7 +138,8 @@
     "d": "Av. Corrientes 1530",
     "e": "Según el ciclo. En las funciones gratuitas, las entradas se retiran en boletería desde dos horas antes.",
     "u": "https://complejoteatral.gob.ar",
-    "oculta": false
+    "oculta": false,
+    "texto": "La Sala Leopoldo Lugones está en el piso 10 del Teatro San Martín desde 1967 y es, para muchos, la cinemateca de Buenos Aires: programa ciclos de autores, países y épocas junto a la Fundación Cinemateca Argentina. No todo es gratis; acá figuran solo las funciones gratuitas, y para esas las entradas se retiran en boletería desde dos horas antes."
   },
   {
     "id": "casapba",
@@ -138,7 +150,8 @@
     "e": "Gratis, sin reserva. Ciclo Cine Continuado: dos películas seguidas, martes y viernes desde las 15 h.",
     "u": "https://gba.gob.ar/casapba/agenda_cultural_casa_pba",
     "temporada": "Terminó su programación de 2026. El ciclo Cine Continuado vuelve en marzo.",
-    "oculta": false
+    "oculta": false,
+    "texto": "La Casa de la Provincia de Buenos Aires, sobre avenida Callao, tiene en la Sala Astor Piazzolla su clásico Cine Continuado: dos películas seguidas, martes y viernes desde las 15, con clásicos del cine argentino e internacional. Es gratis y sin reserva, por orden de llegada hasta completar la sala."
   },
   {
     "id": "memoria",
@@ -150,6 +163,7 @@
     "u": "https://buenosaires.gob.ar/descubrir/cine-bajo-las-estrellas-0",
     "temporada": "Su ciclo Cine bajo las estrellas tuvo ediciones en abril y en diciembre de 2026. La próxima, a confirmar.",
     "aire_libre": true,
-    "oculta": false
+    "oculta": false,
+    "texto": "El Parque de la Memoria está en la Costanera Norte, junto al río, y es un sitio de memoria dedicado a las víctimas del terrorismo de Estado. Su ciclo Cine bajo las estrellas, armado con Memoria Abierta y varias embajadas, proyecta al aire libre películas que dialogan con la memoria, la historia y el presente. Gratis y sin reserva; si llueve, se suspende."
   }
 ]

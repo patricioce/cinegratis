@@ -151,6 +151,7 @@ sedes = {
         F('z', 'Zona', 'select', required=True, options={'values': ['CABA', 'Conurbano']}),
         F('d', 'Dirección'),
         F('e', 'Cómo es la entrada', 'text'),
+        F('texto', 'Sobre la sala', 'text', description='Dos o tres oraciones propias: qué lugar es, qué programa, cuándo conviene llegar. Aparece en la página de la sede.'),
         F('u', 'Web de la sede'),
         F('temporada', 'Aviso de temporada', 'text',
           description='Se muestra cuando la sede no tiene funciones anunciadas. Ej.: Vuelve en marzo con su ciclo de los martes.'),

@@ -267,7 +267,8 @@ for k in ks:
     lugar = ', '.join(x for x in [s.get('d'), s.get('b')] if x)
     mapa = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(s.get('n', '') + ', ' + s.get('d', '') + ', Buenos Aires')
     cuerpo = ('<p class="kicker">Cine gratis en Buenos Aires</p><h1>' + E(s.get('n')) + '</h1><p class="n">' + E(lugar) + (' · Conurbano' if s.get('z') == 'Conurbano' else '') +
-              ' · <a href="' + E(mapa) + '" rel="noopener">Cómo llegar</a></p>'
+              ' · <a href="' + E(mapa) + '" rel="noopener">Cómo llegar</a></p>' +
+              ('<p class="sinopsis">' + E(s['texto']) + '</p>' if s.get('texto') else '') +
               '<p><b>Cómo se entra:</b> ' + E(s.get('e')) + '</p>' + ('<p><a href="' + E(s['u']) + '" rel="noopener">Web de la sede</a></p>' if str(s.get('u') or '').startswith('https://') else ''))
     if not prox and s.get('temporada'):
         cuerpo += '<p class="aviso">' + E(s['temporada']) + '</p>'
