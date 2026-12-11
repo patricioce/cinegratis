@@ -1,0 +1,30 @@
+{
+  "intro": "Cuando el calor aprieta, el cine sale de la sala: patios, plazas y parques de Buenos Aires se vuelven pantalla, gratis y casi siempre sin reserva. Acá juntamos todas las funciones al aire libre de CABA y el conurbano, apenas se anuncian.",
+  "consejos": "Llegá un rato antes para conseguir lugar y, si podés, llevá algo para sentarte. Al aire libre, la lluvia suspende la función: el mismo día, confirmá en la web de la sede.",
+  "ciclos": [
+    {
+      "nombre": "Cine bajo las estrellas",
+      "lugar": "Parque de la Memoria, Av. Costanera Rafael Obligado 6745",
+      "cuando": "Tuvo ediciones en abril y en diciembre de 2026, con películas que dialogan con la memoria y la historia. La próxima, a confirmar.",
+      "estado": "a confirmar",
+      "link": "https://buenosaires.gob.ar/descubrir/cine-bajo-las-estrellas-0",
+      "sede": "memoria"
+    },
+    {
+      "nombre": "Cine argentino en el patio",
+      "lugar": "Casa Nacional del Bicentenario, Riobamba 985",
+      "cuando": "En febrero de 2026: sábados y domingos a las 20, en el patio. Para 2027, a confirmar.",
+      "estado": "a confirmar",
+      "link": "https://compartiendo.com.ar/2026/01/22/cine-al-aire-libre-en-buenos-aires-donde-ver-peliculas-gratis-bajo-las-estrellas/",
+      "sede": "bicentenario"
+    },
+    {
+      "nombre": "Cine en la plaza de la Usina",
+      "lugar": "Usina del Arte, Agustín R. Caffarena 1, La Boca",
+      "cuando": "En veranos anteriores, los fines de semana de enero y febrero. Para 2027, a confirmar.",
+      "estado": "a confirmar",
+      "link": "https://buenosaires.gob.ar/gcaba_historico/node/cine-al-aire-libre",
+      "sede": ""
+    }
+  ]
+}

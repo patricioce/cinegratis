@@ -139,5 +139,17 @@
     "u": "https://gba.gob.ar/casapba/agenda_cultural_casa_pba",
     "temporada": "Terminó su programación de 2026. El ciclo Cine Continuado vuelve en marzo.",
     "oculta": false
+  },
+  {
+    "id": "memoria",
+    "n": "Parque de la Memoria",
+    "b": "Costanera Norte",
+    "z": "CABA",
+    "d": "Av. Costanera Rafael Obligado 6745",
+    "e": "Gratis, al aire libre y sin reserva.",
+    "u": "https://buenosaires.gob.ar/descubrir/cine-bajo-las-estrellas-0",
+    "temporada": "Su ciclo Cine bajo las estrellas tuvo ediciones en abril y en diciembre de 2026. La próxima, a confirmar.",
+    "aire_libre": true,
+    "oculta": false
   }
 ]

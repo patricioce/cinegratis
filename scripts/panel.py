@@ -121,6 +121,7 @@ funciones = {
         F('credito_foto', 'Crédito de la foto'),
         F('trailer', 'Tráiler (link de YouTube o Vimeo)'),
         F('duracion', 'Duración (minutos)', 'number', description='Para saber cuándo termina. Vacío: 110 minutos, o la que figure en "Datos extra".'),
+        B('aire_libre', 'Al aire libre', description='Marcala si se proyecta afuera (patio, plaza, parque). Aparece en la página de cine al aire libre.'),
         B('suspendida', 'Función suspendida', description='Queda en la agenda, en negro y con el sello "Suspendida".'),
         B('oculta', 'Ocultar del sitio', description='La función queda guardada pero no se muestra.'),
         B('manual', 'Editada a mano', description='La revisión automática de los jueves no la toca ni la vuelve a mostrar.'),
@@ -153,7 +154,26 @@ sedes = {
         F('u', 'Web de la sede'),
         F('temporada', 'Aviso de temporada', 'text',
           description='Se muestra cuando la sede no tiene funciones anunciadas. Ej.: Vuelve en marzo con su ciclo de los martes.'),
+        B('aire_libre', 'Sede al aire libre', description='Todas sus funciones van a la página de cine al aire libre (ej.: un parque).'),
         B('oculta', 'Apagar la sede', description='Oculta la sede y todas sus funciones del sitio, sin borrarlas.'),
+    ],
+}
+
+aire_libre = {
+    'name': 'aire_libre', 'label': 'Cine al aire libre', 'type': 'file', 'path': 'public/data/aire-libre.json',
+    'description': 'La página cinegratis.com.ar/aire-libre/. Las funciones aparecen solas (las marcadas "Al aire libre" '
+                   'y las de sedes al aire libre); acá se editan la presentación y la lista de ciclos de cada verano.',
+    'fields': [
+        F('intro', 'Presentación', 'text'),
+        F('consejos', 'Antes de ir', 'text'),
+        {'name': 'ciclos', 'label': 'Ciclos de la temporada', 'type': 'object', 'list': True, 'fields': [
+            F('nombre', 'Nombre del ciclo', required=True),
+            F('lugar', 'Lugar y dirección'),
+            F('cuando', 'Cuándo', 'text', description='Lo que se sabe. Ej.: En febrero de 2026: sábados y domingos a las 20.'),
+            F('estado', 'Estado', 'select', options={'values': ['confirmado', 'a confirmar', 'terminado']}),
+            F('link', 'Link a la fuente', description='Tiene que empezar con https://'),
+            F('sede', 'Código de la sede (opcional)', description='Si el ciclo es de una sede del sitio, enlaza a su página.'),
+        ]},
     ],
 }
 
@@ -225,7 +245,7 @@ impuntual_ajustes = {
 }
 
 conf = {'media': {'input': 'public/img', 'output': '/img'},
-        'content': [pendientes, sitio, funciones, elegidas, sedes, impuntual_tuits, impuntual_ajustes]}
+        'content': [pendientes, sitio, funciones, elegidas, sedes, aire_libre, impuntual_tuits, impuntual_ajustes]}
 head = ('# Panel de control de CINE GRATIS (Pages CMS: https://app.pagescms.org)\n'
         '# Generado por scripts/panel.py. Para sumar sedes a la lista desplegable,\n'
         '# editá public/data/sedes.json y corré: python3 scripts/panel.py\n')

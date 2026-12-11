@@ -188,7 +188,7 @@ CSS = ('body{margin:0;background:#f6f2ea;color:#1b1a18;font:16px/1.55 "Space Gro
        '.kicker{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#655f54;margin:28px 0 0}.kicker+h1{margin-top:6px}'
        'figure{margin:20px 0}figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#ebe5d8}'
        'figcaption{font-size:12px;color:#655f54;margin-top:4px}.sinopsis{font:italic 18px/1.5 Fraunces,serif}'
-       'li small a{font:inherit;text-decoration:underline}li b{font-weight:500}.fin{opacity:.55}.boton{display:inline-block;border:1px solid currentColor;padding:8px 14px;text-decoration:none;margin:12px 8px 0 0}')
+       'li small a{font:inherit;text-decoration:underline}.ciclo,.ciclo a{font:400 19px/1.25 Fraunces,serif}li b{font-weight:500}.fin{opacity:.55}.boton{display:inline-block;border:1px solid currentColor;padding:8px 14px;text-decoration:none;margin:12px 8px 0 0}')
 
 
 def foto_abs(f):
@@ -245,7 +245,7 @@ def pagina(ruta, titulo, desc, cuerpo, img=None, head=''):
            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
            '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">'
            '<style>' + CSS + '</style></head><body><main><a class="logo" href="/"><i>cine</i> <b>gratis</b></a>' + cuerpo +
-           '<p class="n" style="margin-top:40px"><a href="/">Ver la agenda de hoy</a> · <a href="/sedes/">Sedes</a> · <a href="/archivo/">Archivo</a></p>'
+           '<p class="n" style="margin-top:40px"><a href="/">Ver la agenda de hoy</a> · <a href="/aire-libre/">Al aire libre</a> · <a href="/sedes/">Sedes</a> · <a href="/archivo/">Archivo</a></p>'
            '</main></body></html>\n')
     carpeta = os.path.join(PUB, ruta.strip('/'))
     os.makedirs(carpeta, exist_ok=True)
@@ -254,7 +254,7 @@ def pagina(ruta, titulo, desc, cuerpo, img=None, head=''):
     return url
 
 
-for carpeta in ('sedes', 'archivo', 'pelicula'):
+for carpeta in ('sedes', 'archivo', 'pelicula', 'aire-libre'):
     shutil.rmtree(os.path.join(PUB, carpeta), ignore_errors=True)
 urls = [BASE + '/']
 
@@ -411,6 +411,55 @@ for k, fs in PELIS.items():
                        head=ld_json({'@context': 'https://schema.org', '@graph': grafo})))
 print('Páginas de películas:', len(PELIS))
 
+# Cine al aire libre: las funciones marcadas "aire_libre" y las de sedes al
+# aire libre, más la lista de ciclos de la temporada (public/data/aire-libre.json).
+try:
+    AL = json.load(open(os.path.join(PUB, 'data', 'aire-libre.json'), encoding='utf-8'))
+except (OSError, ValueError):
+    AL = {}
+
+
+def es_aire(f):
+    return bool(f.get('aire_libre') or S.get(f['sede'], {}).get('aire_libre'))
+
+
+_m, _y = int(hoy[5:7]), int(hoy[:4])
+temporada = ('verano ' + str(_y + 1)) if _m >= 10 else ('verano ' + str(_y)) if _m <= 3 else ''
+al_prox = [f for f in PROX if es_aire(f)]
+al_pas = [f for f in PAS if es_aire(f)]
+cuerpo = ('<p class="kicker">Cine gratis en Buenos Aires' + (' · ' + E(temporada) if temporada else '') + '</p>'
+          '<h1>Cine al aire libre gratis</h1>' + ('<p class="sinopsis">' + E(AL['intro']) + '</p>' if AL.get('intro') else ''))
+cuerpo += '<h2>Próximas funciones al aire libre</h2>'
+if al_prox:
+    cuerpo += '<ul>' + ''.join(item(f).replace('<li>', '<li data-fecha="' + E(f['fecha']) + '">', 1).replace('<small>', '<b></b><small>', 1) for f in al_prox) + '</ul>'
+else:
+    cuerpo += ('<p class="aviso">Por ahora no hay funciones al aire libre anunciadas. Los ciclos de verano suelen anunciarse '
+               'en enero: los sumamos apenas salen. Mientras tanto, mirá <a href="/">la agenda de hoy</a>.</p>')
+ciclos = [c for c in AL.get('ciclos', []) if c.get('nombre') and c.get('estado') != 'terminado']
+if ciclos:
+    cuerpo += '<h2>Los ciclos de la temporada</h2><ul>'
+    for c in ciclos:
+        nombre = E(c['nombre'])
+        if c.get('sede') in S:
+            nombre = '<a href="/sedes/' + E(c['sede']) + '/">' + nombre + '</a>'
+        partes = [E(c.get('lugar')), E(c.get('cuando'))]
+        if str(c.get('link') or '').startswith('https://'):
+            partes.append('<a href="' + E(c['link']) + '" rel="noopener">Fuente</a>')
+        cuerpo += ('<li><b class="ciclo">' + nombre + '</b>' + (' · <i>' + E(c['estado']) + '</i>' if c.get('estado') else '') +
+                   '<br><small>' + ' · '.join(x for x in partes if x) + '</small></li>')
+    cuerpo += '</ul>'
+if AL.get('consejos'):
+    cuerpo += '<h2>Antes de ir</h2><p>' + E(AL['consejos']) + '</p>'
+if al_pas:
+    cuerpo += '<h2>Ya pasaron al aire libre</h2><ul>' + ''.join(item(f) for f in al_pas[:30]) + '</ul>'
+cuerpo += ('<p class="n">¿Organizás funciones gratis al aire libre? <a href="/#sumar">Sumá tu función</a>.</p>' + (JS_PASADAS.replace('e.querySelector("b")', '(e.querySelector("b")||e)') if al_prox else ''))
+grafo = [evento(f, purl(f)) for f in al_prox[:40]]
+urls.append(pagina('/aire-libre/', 'Cine al aire libre gratis en Buenos Aires' + (' · ' + temporada if temporada else '') + ' · CINE GRATIS',
+                   'Todas las funciones de cine gratis al aire libre en CABA y el conurbano: patios, plazas y parques, '
+                   'con día, hora y cómo se entra. Los ciclos de ' + (temporada or 'cada temporada') + ', apenas se anuncian.',
+                   cuerpo, head=ld_json({'@context': 'https://schema.org', '@graph': grafo}) if grafo else ''))
+
+
 with open(os.path.join(PUB, 'sitemap.xml'), 'w', encoding='utf-8') as fh:
     fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
              ''.join('  <url><loc>' + E(u) + '</loc><lastmod>' + hoy + '</lastmod></url>\n' for u in urls) + '</urlset>\n')
@@ -432,7 +481,7 @@ if os.environ.get('CF_PAGES') or '--prerender' in sys.argv:
         dd = datetime.datetime.strptime(d, '%Y-%m-%d')
         pre += ('<h2 class="rollo">' + E((DN[dd.weekday()] + ' ' + str(dd.day) + ' de ' + MN[dd.month - 1]).capitalize()) + '</h2><ul>' +
                 ''.join(item(f) for f in PROX if f['fecha'] == d) + '</ul>').replace('<ul>', '<ul style="list-style:none;padding:0">')
-    pre += '<p><a href="/sedes/">Sedes</a> · <a href="/archivo/">Archivo</a> · <a href="/#calendario">Calendario</a></p></main>'
+    pre += '<p><a href="/aire-libre/">Cine al aire libre</a> · <a href="/sedes/">Sedes</a> · <a href="/archivo/">Archivo</a> · <a href="/#calendario">Calendario</a></p></main>'
     eventos = [evento(f, purl(f)) for f in PROX[:60]]
     ld = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': eventos}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
     import re as _re

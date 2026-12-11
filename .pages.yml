@@ -500,6 +500,10 @@
                 "label": "Palacio Libertad"
               },
               {
+                "value": "memoria",
+                "label": "Parque de la Memoria"
+              },
+              {
                 "value": "lugones",
                 "label": "Sala Leopoldo Lugones (Teatro San Martín)"
               }
@@ -564,6 +568,12 @@
           "label": "Duración (minutos)",
           "type": "number",
           "description": "Para saber cuándo termina. Vacío: 110 minutos, o la que figure en \"Datos extra\"."
+        },
+        {
+          "name": "aire_libre",
+          "label": "Al aire libre",
+          "type": "boolean",
+          "description": "Marcala si se proyecta afuera (patio, plaza, parque). Aparece en la página de cine al aire libre."
         },
         {
           "name": "suspendida",
@@ -687,10 +697,84 @@
           "description": "Se muestra cuando la sede no tiene funciones anunciadas. Ej.: Vuelve en marzo con su ciclo de los martes."
         },
         {
+          "name": "aire_libre",
+          "label": "Sede al aire libre",
+          "type": "boolean",
+          "description": "Todas sus funciones van a la página de cine al aire libre (ej.: un parque)."
+        },
+        {
           "name": "oculta",
           "label": "Apagar la sede",
           "type": "boolean",
           "description": "Oculta la sede y todas sus funciones del sitio, sin borrarlas."
+        }
+      ]
+    },
+    {
+      "name": "aire_libre",
+      "label": "Cine al aire libre",
+      "type": "file",
+      "path": "public/data/aire-libre.json",
+      "description": "La página cinegratis.com.ar/aire-libre/. Las funciones aparecen solas (las marcadas \"Al aire libre\" y las de sedes al aire libre); acá se editan la presentación y la lista de ciclos de cada verano.",
+      "fields": [
+        {
+          "name": "intro",
+          "label": "Presentación",
+          "type": "text"
+        },
+        {
+          "name": "consejos",
+          "label": "Antes de ir",
+          "type": "text"
+        },
+        {
+          "name": "ciclos",
+          "label": "Ciclos de la temporada",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "nombre",
+              "label": "Nombre del ciclo",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "lugar",
+              "label": "Lugar y dirección",
+              "type": "string"
+            },
+            {
+              "name": "cuando",
+              "label": "Cuándo",
+              "type": "text",
+              "description": "Lo que se sabe. Ej.: En febrero de 2026: sábados y domingos a las 20."
+            },
+            {
+              "name": "estado",
+              "label": "Estado",
+              "type": "select",
+              "options": {
+                "values": [
+                  "confirmado",
+                  "a confirmar",
+                  "terminado"
+                ]
+              }
+            },
+            {
+              "name": "link",
+              "label": "Link a la fuente",
+              "type": "string",
+              "description": "Tiene que empezar con https://"
+            },
+            {
+              "name": "sede",
+              "label": "Código de la sede (opcional)",
+              "type": "string",
+              "description": "Si el ciclo es de una sede del sitio, enlaza a su página."
+            }
+          ]
         }
       ]
     },
