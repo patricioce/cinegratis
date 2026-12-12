@@ -178,6 +178,12 @@
               "name": "compartir",
               "label": "Botón \"Compartir\" en cada película",
               "type": "boolean"
+            },
+            {
+              "name": "popup",
+              "label": "Invitación a suscribirse",
+              "type": "boolean",
+              "description": "Franja que sube desde abajo en la segunda o tercera página que ve cada visitante. No vuelve a salir por 30 días si la cierran, ni nunca si se suscriben."
             }
           ]
         },
@@ -272,6 +278,43 @@
             {
               "name": "talon",
               "label": "Texto del talón de la entrada",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "popup",
+          "label": "Invitación a suscribirse",
+          "type": "object",
+          "fields": [
+            {
+              "name": "kicker",
+              "label": "Rótulo chico de arriba",
+              "type": "string"
+            },
+            {
+              "name": "titulo",
+              "label": "Título",
+              "type": "string"
+            },
+            {
+              "name": "texto",
+              "label": "Texto",
+              "type": "text"
+            },
+            {
+              "name": "boton",
+              "label": "Texto del botón",
+              "type": "string"
+            },
+            {
+              "name": "cerrar",
+              "label": "Texto para cerrar",
+              "type": "string"
+            },
+            {
+              "name": "exito",
+              "label": "Mensaje al suscribirse",
               "type": "string"
             }
           ]

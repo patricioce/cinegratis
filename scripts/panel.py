@@ -57,6 +57,7 @@ sitio = {
             B('rollos', 'Cambio de rollo entre días'),
             B('fin', '"Fin" y créditos al final de cada página', description='Apagado: vuelve el pie de página de texto.'),
             B('compartir', 'Botón "Compartir" en cada película'),
+            B('popup', 'Invitación a suscribirse', description='Franja que sube desde abajo en la segunda o tercera página que ve cada visitante. No vuelve a salir por 30 días si la cierran, ni nunca si se suscriben.'),
         ]),
         obj('proyector', 'Proyector', [
             F('arranque', 'Cómo arranca la luz', 'select', options={'values': [
@@ -77,6 +78,10 @@ sitio = {
             F('titulo', 'Título'), F('texto', 'Texto', 'text'),
             F('boton', 'Texto del botón'), F('exito', 'Mensaje al suscribirse'),
             F('talon', 'Texto del talón de la entrada'),
+        ]),
+        obj('popup', 'Invitación a suscribirse', [
+            F('kicker', 'Rótulo chico de arriba'), F('titulo', 'Título'), F('texto', 'Texto', 'text'),
+            F('boton', 'Texto del botón'), F('cerrar', 'Texto para cerrar'), F('exito', 'Mensaje al suscribirse'),
         ]),
         obj('sumar', 'Sumá tu función', [
             F('titulo', 'Título'), F('bajada', 'Bajada', 'text'), F('exito', 'Mensaje al enviar', 'text'),

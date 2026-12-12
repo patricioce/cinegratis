@@ -187,7 +187,7 @@ form.f textarea{min-height:90px}
 {
 const BREVO='https://c1a74b14.sibforms.com/serve/MUIFADYSBNu0MZ0tgSG4dI0rDqScPvK3yTKwLsilNwqH2RHDL8lVmjcBFbC04U87Fq1mJae1CaBvXzdgVI0ZyK5svlvJhpURsUAUdk_jSfK824SU0dUnReYuJRpss3pr-lGnsk2mG0RVJo53UZ1WdtPYK62NIgj4itXnNIuUCi9iDC5Qr2I_x7zbPkFVsvcRyx6O3zWysm5o3-mg';
 const DEF={contacto:'hola@cinegratis.com.ar',instagram:'cinegratisok',aviso:{activo:false,texto:'',link:'',hasta:''},
-mostrar:{elegida:true,newsletter:true,sumar:true,calendarios:true,sedes:true,aviso_cambio:true,fotos:true,trailers:true,proyector:true,en_vivo:true,rollos:true,fin:true,compartir:true},
+mostrar:{elegida:true,newsletter:true,sumar:true,calendarios:true,sedes:true,aviso_cambio:true,fotos:true,trailers:true,proyector:true,en_vivo:true,rollos:true,fin:true,compartir:true,popup:true},
 proyector:{arranque:'auto'},
 portada:{bajada:'En la ciudad y el conurbano, de la siesta a la noche.',vacio:'Nada con esos filtros. Probá con otra zona, con cualquier entrada o mirá la semana.',guia:'Bajá y empieza la función. Tocá el punto de luz, arriba a la derecha, para prender o apagar el proyector.'},
 newsletter:{titulo:'Lo gratis de la semana, en tu correo',texto:'Una carta corta con las funciones que vienen y la elegida de cada día.',boton:'Suscribirme',exito:'Listo. Cada jueves te llega lo gratis de la semana.',talon:'ADMITE UNO · $0'},
@@ -341,8 +341,8 @@ app.querySelector('#fs').onchange=e=>{st.sede=e.target.value;saveF();render(true
 const nl=app.querySelector('#nl');if(!nl)return;const er=app.querySelector('#nle'),ml=app.querySelector('#mail');ml.oninput=()=>er.textContent='';
 nl.onsubmit=async e=>{e.preventDefault();const v=ml.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){er.textContent='Escribí un correo válido.';return}
 const btn=nl.querySelector('button');btn.disabled=true;btn.textContent='Enviando…';
-try{if(nl.querySelector('[name=bot-field]').value)throw new Error('bot');await fetch(BREVO,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({EMAIL:v,email_address_check:'',locale:'es'}).toString()});
-nl.hidden=true;const ok=app.querySelector('#nlok');ok.hidden=false;ok.textContent=T.newsletter.exito;app.querySelector('#tk').classList.add('torn')}
+try{if(nl.querySelector('[name=bot-field]').value)throw new Error('bot');await fetch(BREVO,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({EMAIL:v,ORIGEN:'recuadro',email_address_check:'',locale:'es'}).toString()});
+store.set('cg_suscripto','1');nl.hidden=true;const ok=app.querySelector('#nlok');ok.hidden=false;ok.textContent=T.newsletter.exito;app.querySelector('#tk').classList.add('torn')}
 catch(x){btn.disabled=false;btn.textContent=T.newsletter.boton;er.textContent='No se pudo enviar. Probá de nuevo en un rato.'}};
 }
 
@@ -479,5 +479,6 @@ render()})
 }
 </script>
 <!-- Cloudflare Web Analytics (sin cookies) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "50fcdabb482b44cfa82e944b955fbfc1"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/suscribir.js" defer></script>
 </body>
 </html>

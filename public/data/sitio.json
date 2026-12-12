@@ -17,7 +17,8 @@
     "en_vivo": true,
     "rollos": true,
     "fin": true,
-    "compartir": true
+    "compartir": true,
+    "popup": true
   },
   "proyector": {
     "arranque": "auto"
@@ -63,5 +64,13 @@
   "pie": {
     "texto": "cinegratis.com.ar · Todo el cine gratis de Buenos Aires y el conurbano. Antes de ir, confirmá con cada sede: los horarios pueden cambiar.",
     "creditos": "Afiches y fotogramas: de las sedes, de las distribuidoras y de The Movie Database (TMDB). Este sitio usa la API de TMDB, pero no está avalado ni certificado por TMDB."
+  },
+  "popup": {
+    "kicker": "LA CARTA DE LOS JUEVES",
+    "titulo": "Que no se te pase la próxima.",
+    "texto": "Cada jueves, lo gratis de la semana en tu correo. Una carta corta, gratis como todo acá.",
+    "boton": "Mandámela",
+    "cerrar": "Ahora no",
+    "exito": "Listo. El jueves te llega la primera."
   }
 }
