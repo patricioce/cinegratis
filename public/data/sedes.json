@@ -165,5 +165,45 @@
     "aire_libre": true,
     "oculta": false,
     "texto": "El Parque de la Memoria está en la Costanera Norte, junto al río, y es un sitio de memoria dedicado a las víctimas del terrorismo de Estado. Su ciclo Cine bajo las estrellas, armado con Memoria Abierta y varias embajadas, proyecta al aire libre películas que dialogan con la memoria, la historia y el presente. Gratis y sin reserva; si llueve, se suspende."
+  },
+  {
+    "id": "brandon",
+    "n": "Casa Brandon",
+    "b": "Villa Crespo",
+    "z": "CABA",
+    "d": "Luis María Drago 236",
+    "e": "A voluntad, por orden de llegada.",
+    "u": "https://faqfestival.com.ar/",
+    "oculta": false
+  },
+  {
+    "id": "deskomunal",
+    "n": "Deskomunal",
+    "b": "San Telmo",
+    "z": "CABA",
+    "d": "Carlos Calvo 855",
+    "e": "En las funciones del Festival de Arte Queer, entrada libre y gratuita.",
+    "u": "https://faqfestival.com.ar/",
+    "oculta": false
+  },
+  {
+    "id": "mochacelis",
+    "n": "Mocha Celis",
+    "b": "Balvanera",
+    "z": "CABA",
+    "d": "Av. Jujuy 748",
+    "e": "En las funciones del Festival de Arte Queer, entrada libre y gratuita.",
+    "u": "https://faqfestival.com.ar/",
+    "oculta": false
+  },
+  {
+    "id": "guchito",
+    "n": "Guchito",
+    "b": "Chacarita",
+    "z": "CABA",
+    "d": "Av. Jorge Newbery 3824",
+    "e": "En las funciones del Festival de Arte Queer, entrada libre y gratuita.",
+    "u": "https://faqfestival.com.ar/",
+    "oculta": false
   }
 ]

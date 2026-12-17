@@ -167,5 +167,103 @@
     "texto": "a las 18 memoria fotográfica en el york\nsalí ya que yo ya voy tarde",
     "estado": "listo",
     "funcion": "memoria-1217"
+  },
+  {
+    "fecha": "2026-12-17",
+    "momento": "hilo",
+    "texto": "última semana larga de cine gratis antes de las fiestas y yo todavía en la del 10\n---\nhoy jueves a las 18 memoria fotográfica en el york y a las 18 y media orgullo y prejuicio en munro\na las 20 sidosa en casa brandon y a las 20 y media machado en el york\n---\nviernes a las 18 los vencedores y a las 20 y media modelo 73 en el york\na las 21 la ciudad de las almas perdidas en deskomunal\n---\nsábado a las 16 tierra citrus y a las 18 los extraterrestres en el museo del cine\na las 20 y media el tren fluvial en el york\nlos extraterrestres van a llegar antes que yo\n---\ndomingo a las 16 y media toy story 5 en munro y a las 17 nueve reinas en el museo del cine\na las 18 cuando harry conoció a sally en el york\n---\ndespués un descanso hasta el sábado 26\na las 16 el hombre mosca en el museo del cine\nun tipo colgado de un reloj\nme representa",
+    "estado": "a revisar",
+    "funcion": ""
+  },
+  {
+    "fecha": "2026-12-17",
+    "momento": "noche",
+    "texto": "mañana a las 18 los vencedores en el york\nun documental sobre lo que dejó malvinas\nesta vez trato de llegar temprano",
+    "estado": "a revisar",
+    "funcion": "vencedores-1218"
+  },
+  {
+    "fecha": "2026-12-18",
+    "momento": "mañana",
+    "texto": "hoy a las 18 los vencedores en el york\nun director sale a buscar lo que quedó de una guerra\nes gratis y no espera a nadie",
+    "estado": "listo",
+    "funcion": "vencedores-1218"
+  },
+  {
+    "fecha": "2026-12-18",
+    "momento": "recordatorio",
+    "texto": "a las 18 los vencedores en el york\nfalta una hora y media\ndejá eso para mañana y andá",
+    "estado": "listo",
+    "funcion": "vencedores-1218"
+  },
+  {
+    "fecha": "2026-12-18",
+    "momento": "noche",
+    "texto": "mañana a las 20 y media el tren fluvial en el york\nun chico que zapatea malambo mejor de lo que yo camino",
+    "estado": "a revisar",
+    "funcion": "tren-fluvial-1219"
+  },
+  {
+    "fecha": "2026-12-19",
+    "momento": "mañana",
+    "texto": "hoy a las 20 y media el tren fluvial en el york\nes un tren así que no espera",
+    "estado": "listo",
+    "funcion": "tren-fluvial-1219"
+  },
+  {
+    "fecha": "2026-12-19",
+    "momento": "recordatorio",
+    "texto": "a las 20 y media el tren fluvial en el york\nyo lo corro desde el andén",
+    "estado": "listo",
+    "funcion": "tren-fluvial-1219"
+  },
+  {
+    "fecha": "2026-12-19",
+    "momento": "noche",
+    "texto": "mañana a las 18 cuando harry conoció a sally en el york\ndos que nunca coinciden en el momento justo\nlos entiendo",
+    "estado": "a revisar",
+    "funcion": "harry-sally-1220"
+  },
+  {
+    "fecha": "2026-12-20",
+    "momento": "mañana",
+    "texto": "hoy a las 18 cuando harry conoció a sally en el york\nllevá a esa persona que es solo amiga",
+    "estado": "listo",
+    "funcion": "harry-sally-1220"
+  },
+  {
+    "fecha": "2026-12-20",
+    "momento": "recordatorio",
+    "texto": "a las 18 cuando harry conoció a sally en el york\nsi salís ahora llegás antes que yo",
+    "estado": "listo",
+    "funcion": "harry-sally-1220"
+  },
+  {
+    "fecha": "2026-12-20",
+    "momento": "noche",
+    "texto": "mañana lunes no hay cine gratis en la agenda\nel cine también descansa",
+    "estado": "a revisar",
+    "funcion": ""
+  },
+  {
+    "fecha": "2026-12-21",
+    "momento": "noche",
+    "texto": "mañana martes tampoco hay nada en la agenda\nmiro una pared blanca a ver si arranca",
+    "estado": "a revisar",
+    "funcion": ""
+  },
+  {
+    "fecha": "2026-12-22",
+    "momento": "noche",
+    "texto": "el sábado 26 a las 16 vuelve el cine con el hombre mosca en el museo del cine\nte aviso con tiempo porque es lo único que no tengo",
+    "estado": "a revisar",
+    "funcion": "hombre-mosca-1226"
+  },
+  {
+    "fecha": "2026-12-23",
+    "momento": "noche",
+    "texto": "mañana es nochebuena y la agenda no tiene funciones\nyo llego al brindis cerca de reyes",
+    "estado": "a revisar",
+    "funcion": ""
   }
 ]
