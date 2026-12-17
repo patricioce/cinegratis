@@ -171,7 +171,7 @@
   {
     "fecha": "2026-12-17",
     "momento": "hilo",
-    "texto": "última semana larga de cine gratis antes de las fiestas y yo todavía en la del 10\n---\nhoy jueves a las 18 memoria fotográfica en el york y a las 18 y media orgullo y prejuicio en munro\na las 20 sidosa en casa brandon y a las 20 y media machado en el york\n---\nviernes a las 18 los vencedores y a las 20 y media modelo 73 en el york\na las 21 la ciudad de las almas perdidas en deskomunal\n---\nsábado a las 16 tierra citrus y a las 18 los extraterrestres en el museo del cine\na las 20 y media el tren fluvial en el york\nlos extraterrestres van a llegar antes que yo\n---\ndomingo a las 16 y media toy story 5 en munro y a las 17 nueve reinas en el museo del cine\na las 18 cuando harry conoció a sally en el york\n---\ndespués un descanso hasta el sábado 26\na las 16 el hombre mosca en el museo del cine\nun tipo colgado de un reloj\nme representa",
+    "texto": "última semana larga de cine gratis antes de las fiestas y yo todavía en la del 10\n---\nhoy jueves a las 18 memoria fotográfica en el york y a las 18 y media orgullo y prejuicio en munro\na las 20 sidosa en casa brandon y a las 20 y media machado en el york\n---\nviernes a las 18 los vencedores y a las 20 y media modelo 73 en el york\na las 21 la ciudad de las almas perdidas en deskomunal\n---\nsábado a las 16 tierra citrus y a las 18 los extraterrestres en el museo del cine\na las 20 y media el tren fluvial en el york\nlos extraterrestres van a llegar antes que yo\n---\ndomingo a las 16 y media toy story 5 en munro y a las 17 nueve reinas en el museo del cine\na las 18 cuando harry conoció a sally en el york\n---\nel miércoles 23 a las 14 y 20 alfredo arias en el borges\ny el sábado 26 a las 16 el hombre mosca en el museo del cine\nun tipo colgado de un reloj\nme representa",
     "estado": "a revisar",
     "funcion": ""
   },
@@ -255,9 +255,9 @@
   {
     "fecha": "2026-12-22",
     "momento": "noche",
-    "texto": "el sábado 26 a las 16 vuelve el cine con el hombre mosca en el museo del cine\nte aviso con tiempo porque es lo único que no tengo",
+    "texto": "mañana a las 14 y 20 el documental de alfredo arias en el borges\nhay otra a las 16 y 30 y otra a las 18 y 40\ntres oportunidades de llegar tarde",
     "estado": "a revisar",
-    "funcion": "hombre-mosca-1226"
+    "funcion": "alfredo-arias-1223"
   },
   {
     "fecha": "2026-12-23",
@@ -265,5 +265,19 @@
     "texto": "mañana es nochebuena y la agenda no tiene funciones\nyo llego al brindis cerca de reyes",
     "estado": "a revisar",
     "funcion": ""
+  },
+  {
+    "fecha": "2026-12-23",
+    "momento": "mañana",
+    "texto": "hoy a las 14 y 20 el documental de alfredo arias en el borges\nuna siesta con las luces apagadas pero despierto",
+    "estado": "listo",
+    "funcion": "alfredo-arias-1223"
+  },
+  {
+    "fecha": "2026-12-23",
+    "momento": "recordatorio",
+    "texto": "a las 14 y 20 alfredo arias en el borges\nla entrada se retira ahí mismo\nyo todavía estoy buscando los zapatos",
+    "estado": "listo",
+    "funcion": "alfredo-arias-1223"
   }
 ]
