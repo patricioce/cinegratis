@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "pelicula-sorpresa-1220",
+    "titulo": "Película sorpresa",
+    "fecha": "2026-12-20",
+    "sede": "Centro Cultural Recoleta",
+    "foto": "",
+    "link": "",
+    "credito_foto": ""
+  },
+  {
+    "id": "historia-sencilla-1227",
+    "titulo": "Una historia sencilla",
+    "fecha": "2026-12-27",
+    "sede": "Centro Cultural Recoleta",
+    "foto": "",
+    "link": "",
+    "credito_foto": ""
+  }
+]
