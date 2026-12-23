@@ -258,6 +258,14 @@ for carpeta in ('sedes', 'archivo', 'pelicula', 'aire-libre', 'director', 'direc
     shutil.rmtree(os.path.join(PUB, carpeta), ignore_errors=True)
 urls = [BASE + '/']
 
+def titulo_sede(s):
+    """Título para buscadores: como se busca la sala + cartelera, en ~65 caracteres."""
+    nm = s.get('seo') or ('Cine gratis en ' + s.get('n', ''))
+    op = [nm + ': cartelera y entradas gratis · CINE GRATIS', nm + ': cartelera gratis · CINE GRATIS',
+          nm + ': cartelera y entradas gratis', nm + ': cartelera gratis']
+    return next((x for x in op if len(x) <= 65), op[-1])
+
+
 # Una página por sede
 ks = sorted(S, key=lambda k: S[k].get('n', ''))
 for k in ks:
@@ -275,12 +283,12 @@ for k in ks:
     cuerpo += '<h2>Próximas funciones gratis</h2>' + ('<ul>' + ''.join(item(f, False) for f in prox) + '</ul>' if prox else '<p class="n">Sin funciones anunciadas por ahora.</p>')
     if pas:
         cuerpo += '<h2>Ya pasaron por acá</h2><ul>' + ''.join(item(f, False) for f in pas[:60]) + '</ul>'
-    desc = ('Cine gratis en ' + s.get('n', '') + ': ' + (str(len(prox)) + ' funciones anunciadas' if prox else 'programación') +
+    desc = ('Cartelera de cine gratis en ' + s.get('n', '') + ': ' + (str(len(prox)) + ' funciones anunciadas' if prox else 'programación') +
             ', horarios y cómo es la entrada.')
     sitio = dict(place_ld(s), **{'@context': 'https://schema.org', 'url': BASE + '/sedes/' + k + '/', 'hasMap': mapa})
     if str(s.get('u') or '').startswith('https://'):
         sitio['sameAs'] = s['u']
-    urls.append(pagina('/sedes/' + k + '/', 'Cine gratis en ' + s.get('n', '') + ': funciones y entradas · CINE GRATIS', desc, cuerpo,
+    urls.append(pagina('/sedes/' + k + '/', titulo_sede(s), desc, cuerpo,
                        head=ld_json(sitio)))
 
 lista = ''.join('<li><a href="/sedes/' + E(k) + '/">' + E(S[k].get('n')) + '</a><br><small>' +

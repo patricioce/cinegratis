@@ -745,6 +745,12 @@
           "type": "text"
         },
         {
+          "name": "seo",
+          "label": "Nombre como se busca",
+          "type": "string",
+          "description": "Cómo la busca la gente en Google, para el título de su página. Ej.: Cine Munro, Sala Lugones."
+        },
+        {
           "name": "texto",
           "label": "Sobre la sala",
           "type": "text",

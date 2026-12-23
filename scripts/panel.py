@@ -156,6 +156,7 @@ sedes = {
         F('z', 'Zona', 'select', required=True, options={'values': ['CABA', 'Conurbano']}),
         F('d', 'Dirección'),
         F('e', 'Cómo es la entrada', 'text'),
+        F('seo', 'Nombre como se busca', description='Cómo la busca la gente en Google, para el título de su página. Ej.: Cine Munro, Sala Lugones.'),
         F('texto', 'Sobre la sala', 'text', description='Dos o tres oraciones propias: qué lugar es, qué programa, cuándo conviene llegar. Aparece en la página de la sede.'),
         F('u', 'Web de la sede'),
         F('temporada', 'Aviso de temporada', 'text',
