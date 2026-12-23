@@ -233,6 +233,11 @@ def evento(f, url):
     return ev
 
 
+# Medición de visitas (Cloudflare Web Analytics), la misma que usa la portada
+BEACON = ('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+          'data-cf-beacon=\'{"token": "50fcdabb482b44cfa82e944b955fbfc1"}\'></script>')
+
+
 def pagina(ruta, titulo, desc, cuerpo, img=None, head=''):
     url = BASE + ruta
     doc = ('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -246,7 +251,7 @@ def pagina(ruta, titulo, desc, cuerpo, img=None, head=''):
            '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">'
            '<style>' + CSS + '</style></head><body><main><a class="logo" href="/"><i>cine</i> <b>gratis</b></a>' + cuerpo +
            '<p class="n" style="margin-top:40px"><a href="/">Ver la agenda de hoy</a> · <a href="/aire-libre/">Al aire libre</a> · <a href="/sedes/">Sedes</a> · <a href="/directores/">Directores</a> · <a href="/archivo/">Archivo</a></p>'
-           '</main><script src="/suscribir.js" defer></script></body></html>\n')
+           '</main><script src="/suscribir.js" defer></script>' + BEACON + '</body></html>\n')
     carpeta = os.path.join(PUB, ruta.strip('/'))
     os.makedirs(carpeta, exist_ok=True)
     with open(os.path.join(carpeta, 'index.html'), 'w', encoding='utf-8') as fh:

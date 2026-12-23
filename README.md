@@ -97,3 +97,8 @@ El bot de CINE GRATIS en X, Bluesky y Threads. Un porteño de humor seco y algo 
 - Bluesky y Threads: la acción **Impuntual** (`.github/workflows/impuntual.yml`) corre cada 20 minutos, publica lo que ya es hora y está `listo`, y anota lo publicado en `scripts/impuntual-estado.json` (no lo toques) con un commit `[skip ci]`. Necesita los secretos `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD` y `THREADS_TOKEN`. El token de Threads vence a los 60 días: hay que renovarlo.
 - X: su API es paga, así que se publica a mano desde **cinegratis.com.ar/impuntual/**, que muestra la cola con un botón "Publicar en X" por tuit (abre X con el texto escrito). La cola se arma en cada publicación del sitio (`scripts/build.py`).
 - Para ver la cola en la compu: `python3 scripts/impuntual.py` (o con una fecha: `python3 scripts/impuntual.py 2026-12-16`).
+
+## Medición y dominio
+
+- Todas las páginas (la portada y las que arma `scripts/build.py`) llevan el código de Cloudflare Web Analytics (`BEACON` en build.py).
+- `functions/_middleware.js` redirige con 301 `cinegratis.pages.dev` y `www.cinegratis.com.ar` a `cinegratis.com.ar`; las vistas previas (`xxxx.cinegratis.pages.dev`) no se tocan.
