@@ -279,5 +279,103 @@
     "texto": "a las 14 y 20 alfredo arias en el borges\nla entrada se retira ahí mismo\nyo todavía estoy buscando los zapatos",
     "estado": "listo",
     "funcion": "alfredo-arias-1223"
+  },
+  {
+    "fecha": "2026-12-24",
+    "momento": "hilo",
+    "texto": "semana de fiestas y el cine gratis se toma vacaciones a medias\nyo me las tomo enteras y sin avisar\n---\nsábado 26 a las 14 y 20 alfredo arias en el borges\na las 16 el hombre mosca y a las 18 el último cowboy en el museo del cine\ny a las 18 año 2000 carrera mortal en el recoleta\n---\ndomingo 27 a las 14 y 20 otra vez alfredo arias en el borges\na las 16 memorias de un cazador de fama mundial y a las 18 le wazzou polygame en el museo del cine\ny a las 18 una historia sencilla en el recoleta\n---\nmiércoles 30 a las 14 y 20 la última de alfredo arias del año en el borges\ndespués silencio hasta enero\nque es cuando yo pensaba llegar igual",
+    "estado": "a revisar",
+    "funcion": ""
+  },
+  {
+    "fecha": "2026-12-24",
+    "momento": "noche",
+    "texto": "mañana es navidad y no hay cine gratis en la agenda\nyo sigo buscando el pan dulce que dejé en la butaca",
+    "estado": "a revisar",
+    "funcion": ""
+  },
+  {
+    "fecha": "2026-12-25",
+    "momento": "noche",
+    "texto": "mañana a las 18 el último cowboy en el museo del cine\nun western filmado en mendoza con un sheriff que no quería serlo\nte aviso hoy porque mañana voy a llegar tarde",
+    "estado": "a revisar",
+    "funcion": "ultimo-cowboy-1226"
+  },
+  {
+    "fecha": "2026-12-26",
+    "momento": "mañana",
+    "texto": "hoy a las 18 el último cowboy en el museo del cine\nel lejano oeste queda en la boca y la entrada se retira ahí",
+    "estado": "listo",
+    "funcion": "ultimo-cowboy-1226"
+  },
+  {
+    "fecha": "2026-12-26",
+    "momento": "recordatorio",
+    "texto": "a las 18 el último cowboy en el museo del cine\nel duelo es al atardecer y yo todavía ensillo",
+    "estado": "listo",
+    "funcion": "ultimo-cowboy-1226"
+  },
+  {
+    "fecha": "2026-12-26",
+    "momento": "noche",
+    "texto": "mañana a las 18 le wazzou polygame en el museo del cine\ncine de níger de 1971 un domingo de diciembre\nandá pensando cómo zafar del almuerzo",
+    "estado": "a revisar",
+    "funcion": "wazzou-polygame-1227"
+  },
+  {
+    "fecha": "2026-12-27",
+    "momento": "mañana",
+    "texto": "hoy a las 18 le wazzou polygame en el museo del cine\nun marido con planes y una esposa con mejores planes",
+    "estado": "listo",
+    "funcion": "wazzou-polygame-1227"
+  },
+  {
+    "fecha": "2026-12-27",
+    "momento": "recordatorio",
+    "texto": "a las 18 le wazzou polygame en el museo del cine\nsi salís ahora llegás antes que yo",
+    "estado": "listo",
+    "funcion": "wazzou-polygame-1227"
+  },
+  {
+    "fecha": "2026-12-27",
+    "momento": "noche",
+    "texto": "mañana lunes no hay cine gratis en la agenda\npor una vez no me pierdo nada",
+    "estado": "a revisar",
+    "funcion": ""
+  },
+  {
+    "fecha": "2026-12-28",
+    "momento": "noche",
+    "texto": "mañana martes la agenda sigue vacía\naprovecho para llegar tarde a otra cosa",
+    "estado": "a revisar",
+    "funcion": ""
+  },
+  {
+    "fecha": "2026-12-29",
+    "momento": "noche",
+    "texto": "mañana a las 14 y 20 alfredo arias en el borges\nhay otra a las 16 y 30 y otra a las 18 y 40\nla última chance del año de llegar tarde a algo",
+    "estado": "a revisar",
+    "funcion": "alfredo-arias-1230"
+  },
+  {
+    "fecha": "2026-12-30",
+    "momento": "mañana",
+    "texto": "hoy a las 14 y 20 alfredo arias en el borges\nun hombre de mil cabezas para despedir el año con alguna",
+    "estado": "listo",
+    "funcion": "alfredo-arias-1230"
+  },
+  {
+    "fecha": "2026-12-30",
+    "momento": "recordatorio",
+    "texto": "a las 14 y 20 alfredo arias en el borges\nla entrada se retira ahí mismo\nyo estoy saliendo desde el año pasado",
+    "estado": "listo",
+    "funcion": "alfredo-arias-1230"
+  },
+  {
+    "fecha": "2026-12-30",
+    "momento": "noche",
+    "texto": "mañana es fin de año y la agenda no tiene funciones\nnos vemos en enero o un poco después",
+    "estado": "a revisar",
+    "funcion": ""
   }
 ]
