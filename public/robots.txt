@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /impuntual/
+Disallow: /api/
 Sitemap: https://cinegratis.com.ar/sitemap.xml
